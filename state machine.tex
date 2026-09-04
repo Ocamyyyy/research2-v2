@@ -1,0 +1,2159 @@
+\documentclass{article}
+\usepackage[UTF8]{ctex}
+\usepackage{graphicx}
+\usepackage{algorithmic,algorithm}
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{bbm}
+
+\usepackage{amsthm}
+
+\newtheorem{lemma}{Lemma}  % 定义 lemma 环境
+
+\title{运行时状态机}
+\author{毛宇露 }
+\date{May 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{模型}
+\subsection{任务模型}
+
+考虑一组运行在星载可重构异构计算平台上的混合实时 DAG 任务集合\(\mathcal T=\mathcal T^H\cup \mathcal T^S\)，其中\(\mathcal T^H=\{\tau_1^H,\tau_2^H,\ldots,\tau_{n_H}^H\}\)表示硬实时任务集合，\(\mathcal T^S=\{\tau_1^S,\tau_2^S,\ldots,\tau_{n_S}^S\}\)表示软实时任务集合。硬实时任务用于描述具有严格截止期约束的关键任务；软实时任务用于描述具有时效收益或吞吐收益、但允许延迟完成或丢弃的非关键任务。
+
+每个硬实时任务表示为\(\tau_i^H=(G_i^H,T_i^H,D_i^H,\pi_i)\)，其中 \(G_i^H=(V_i^H,E_i^H)\) 为 DAG，\(T_i^H\) 为周期，\(D_i^H\) 为相对截止期，\(\pi_i\) 为固定优先级。本文默认数值越小优先级越高，即\(\pi_a<\pi_i\)表示\(\tau_a^H\)的优先级高于\(\tau_i^H\)。为简化后续符号，本文默认硬实时任务下标已经按照固定优先级重新排序。也就是说，若\(a<i\)，则表示\(\pi_a<\pi_i\)，即硬实时任务 \(\tau_a^H\) 的优先级高于 \(\tau_i^H\)。因此，后文中将直接使用 \(a<i\) 表示高优先级硬实时任务集合，使用 \(a>i\) 表示低优先级硬实时任务集合，而不再反复写出 \(\pi_a<\pi_i\) 或 \(\pi_a>\pi_i\)。
+
+每个软实时任务表示为\(\tau_i^S=(G_i^S,T_i^S,\phi_i^S,N_i^{S,\max})\)，其中 \(G_i^S=(V_i^S,E_i^S)\) 为软实时任务的 DAG，\(T_i^S\) 为软实时 job 的到达周期，\(\phi_i^S\) 为初始相位，\(N_i^{S,\max}\) 为系统中允许同时维护的最大未完成 soft job 数量。若软实时任务 \(\tau_i^S\) 在某一时刻到达新 job 时，其系统内未完成 job 数量已经达到 \(N_i^{S,\max}\)，则该 job 不进入系统。
+
+对任意任务 \(\tau_i^\chi\)，其中 \(\chi\in\{H,S\}\)，其 DAG \(G_i^\chi=(V_i^\chi,E_i^\chi)\) 中的每个节点 \(v_{i,j}^\chi\) 表示一个子任务。边集合 \(E_i^\chi\) 表示节点间的前驱约束。若\((v_{i,j}^\chi,v_{i,k}^\chi)\in E_i^\chi\)，则节点 \(v_{i,k}^\chi\) 必须在 \(v_{i,j}^\chi\) 完成后才可执行。
+
+每个节点具有一个类型\(x(v_{i,j}^\chi)\in{\mathrm{CPU},\mathrm{FPGA}}\)，若 \(x(v_{i,j}^\chi)=\mathrm{CPU}\)，则该节点在 CPU 上执行，其执行时间为\(e(v_{i,j}^\chi)\)。若 \(x(v_{i,j}^\chi)=\mathrm{FPGA}\)，则该节点在执行前可能需要通过全局配置口完成一次配置，其配置时间为\(r(v_{i,j}^\chi)\)，配置完成后在其分配到的 RP 上执行，执行时间为\(e(v_{i,j}^\chi)\)。因此，定义节点在其处理资源上的完整占用时间为
+\[
+c(v)=\begin{cases}
+e(v), & x(v)=\mathrm{CPU},\\
+r(v)+e(v), & x(v)=\mathrm{FPGA}.
+\end{cases}
+\]
+
+记任务 \(\tau_i^\chi\) 中所有 FPGA 节点集合为\(F_i^\chi=\{v\in V_i^\chi\mid x(v)=\mathrm{FPGA}\}\)。对 FPGA 节点 \(v\)，记\(g(v)\)为其所需的 FPGA 功能或 bitstream 类型。若目标 RP 当前驻留功能已经等于 \(g(v)\)，则该节点或 batch 可避免重新配置；否则需要通过全局配置口执行一次重构。
+
+硬实时任务和软实时任务在运行时具有不同的调度语义。硬实时任务必须保证所有 job 在其截止期前完成，因此其调度表由硬实时可调度性分析和运行时重规划过程维护。软实时任务不参与硬实时可调度性证明，其 CPU 节点可在 CPU 空闲时机会式执行，并可被 hard CPU 节点抢占；其 FPGA 节点可由调度器组成 batch，在满足 hard-safe admission 条件后提交到 FPGA RP 上执行。
+\subsection{平台模型与调度规则}
+
+系统包含一组 CPU、一组 FPGA 可重构分区 RP，以及一个全局 FPGA 配置口。CPU 处理器集合为\(\mathcal U^C=\{u_1^C,u_2^C,\ldots,u_{m_C}^C\}\)，FPGA 可重构分区集合为\(\mathcal U^F=\{u_1^F,u_2^F,\ldots,u_{m_F}^F\}\)，全局配置口记为\(Rec\)。
+
+对任意 hard 节点 \(v\in V_i^H\)，其静态映射资源记为\(\gamma(v)\)。若 \(x(v)=\mathrm{CPU}\)，则\(\gamma(v)\in \mathcal U^C\)；若 \(x(v)=\mathrm{FPGA}\)，则\(\gamma(v)\in \mathcal U^F\)。本文中硬实时任务采用 partitioned scheduling，即每个 hard CPU 节点的 CPU 分配和每个 hard FPGA 节点的 RP 分配在分析前已经给定。因此，硬实时调度表生成和硬实时可调度性分析均基于固定的节点到资源映射 \(\gamma(v)\)。
+
+对于 soft 任务，本文区分 CPU 节点和 FPGA 节点处理。soft CPU 节点不预先固定到某一个 CPU，而是在运行时根据 CPU 空闲状态和调度策略机会式选择可用 CPU 执行。因此，对 soft CPU 节点 \(v\in V_i^S\) 且 \(x(v)=\mathrm{CPU}\)，其运行时实际执行 CPU 由调度动作决定，而不由静态映射函数 \(\gamma(v)\) 预先指定。
+
+对于 soft FPGA 节点，由于 FPGA RP 功能 bitstream 的生成需要在设计和布局布线阶段确定，其可执行的 RP 分区在系统运行前已经给定。因此，对 soft FPGA 节点 \(v\in V_i^S\) 且 \(x(v)=\mathrm{FPGA}\)，仍定义其静态映射资源为\(\gamma(v)\in\mathcal U^F\)。也就是说，本文仅对 hard 节点以及 soft FPGA 节点使用静态资源映射；soft CPU 节点的 CPU 分配由运行时 soft 调度动作决定。
+
+CPU 上采用可抢占调度。对于硬实时 CPU 节点，系统按照固定优先级执行；若一个高优先级 hard CPU 节点在低优先级 hard CPU 节点或 soft CPU 节点执行期间变为 ready，则该高优先级 hard CPU 节点可以抢占当前正在执行的节点。soft CPU 节点仅在不会影响 hard CPU 执行的前提下机会式执行，并且一旦对应 CPU 上出现 hard CPU 节点执行需求，soft CPU 节点立即停止并以剩余执行时间重新回到 soft CPU ready 队列。
+
+FPGA RP 上采用不可抢占执行。对任意 FPGA 节点或 soft FPGA batch，一旦其被提交到目标 RP，则会在目标 RP 上形成连续不可抢占占用区间。对于单个 FPGA 节点 \(v\)，若需要配置，则该区间长度为\(r(v)+e(v)=c(v)\)。对于 soft FPGA batch，其完整占用时间由配置时间和 batch 内节点实例执行时间共同决定。
+
+全局配置口是唯一共享资源。每个需要重构的 FPGA 节点或 soft FPGA batch 在执行前都会产生一次配置请求。配置口一次只能服务一个请求。若 FPGA 节点或 batch 已经 ready，但全局配置口忙，或目标 RP 当前不可用，则该节点或 batch 仅处于 pending 状态，不占用 RP。只有当其 ready、目标 RP 空闲且全局配置口空闲时，调度器才可以提交该节点或 batch。
+
+对于 hard FPGA 节点，一旦提交，则同时获得全局配置口和目标 RP，并在目标 RP 上形成从配置开始到执行完成的连续不可抢占占用区间。对于 soft FPGA batch，调度器只有在其满足 hard-safe admission 条件时才允许提交。也就是说，soft FPGA batch 的执行不能破坏任何 hard job 的截止期可满足性。
+
+对 FPGA RP \(u_q^F\)，记\(state(u_q^F,t)\)为其在时刻 \(t\) 当前驻留的 FPGA 功能。对 FPGA 节点 \(v\)，若\(state(\gamma(v),t)=g(v)\)，则该节点或对应 batch 不需要重新配置；否则需要通过全局配置口完成一次重构。
+
+对于路径\(p=(v_{i,p_1}^\chi,v_{i,p_2}^\chi,\ldots,v_{i,p_m}^\chi)\)，定义该路径使用的 CPU 资源集合为\(U^C(p)=\{\gamma(v_{i,p_l}^\chi)\mid v_{i,p_l}^\chi\in p,\ x(v_{i,p_l}^\chi)=\mathrm{CPU}\}\)，定义该路径使用的 FPGA RP 资源集合为\(U^F(p)=\{\gamma(v_{i,p_l}^\chi)\mid v_{i,p_l}^\chi\in p,\ x(v_{i,p_l}^\chi)=\mathrm{FPGA}\}\)。路径使用的全部处理资源集合为\(U(p)=U^C(p)\cup U^F(p)\)。同时，定义路径中的 FPGA 节点集合为\(F(p)=\{v_{i,p_l}^\chi\in p\mid x(v_{i,p_l}^\chi)=\mathrm{FPGA}\}\)。
+
+\section{硬实时任务可调度性分析}
+
+\subsection{路径级响应时间分析}
+
+本文首先对硬实时任务集合 \(\mathcal T^H\) 进行离线可调度性分析。对被分析硬实时任务 \(\tau_i^H\)，考虑其 DAG 中任意一条从 source 到 sink 的完整路径
+\[
+p=(v_{i,p_1}^H,v_{i,p_2}^H,\ldots,v_{i,p_m}^H).
+\]
+记 \(\mathcal P_i\) 为硬实时任务 \(\tau_i^H\) 的所有完整路径集合。任务响应时间上界由所有路径的响应时间上界取最大得到：
+\[
+R_i^H=\max_{p\in\mathcal P_i}R_i^H(p).
+\]
+路径 \(p\) 的基础长度定义为
+\[\mathrm{len}_i(p)=\sum_{l=1}^{m}c(v_{i,p_l}^H),\]其中，CPU 节点的 (c(v)) 为其执行时间，FPGA 节点的 (c(v)) 为其配置时间与 RP 执行时间之和。
+
+本文在离线硬实时响应时间分析中直接使用任务相对截止期 \(D_i^H\) 作为路径分析窗口，而不再通过固定点迭代寻找较紧的候选路径响应时间窗口。其原因在于，运行时 soft FPGA batch 可能在满足 hard-safe admission 条件的前提下推迟部分 hard 路径。如果离线阶段仅使用固定点迭代得到的较紧窗口 \(L<D_i^H\)，则当某条路径在运行时被 soft batch 推迟到超过 \(L\) 后，路径上的节点可能面临额外的高优先级任务干扰或低优先级不可抢占阻塞，从而使实际响应时间不再被原分析窗口覆盖。
+
+因此，本文采用截止期窗口 \(D_i^H\) 进行离线干扰与阻塞分析。这样得到的路径响应时间上界覆盖了路径在整个硬实时可调度区间内可能遭遇的 hard 任务干扰和不可抢占阻塞。后续运行时 soft FPGA batch 只能消耗该路径的剩余安全余量，且不能使其变为负值。
+
+在截止期窗口 \(D_i^H\) 下，路径 (p) 的响应时间上界写为
+\[
+\widehat R_i^H(p)=\mathrm{len}_i(p)+I_i^H(p,D_i^H)+I_i^{self}(p)+B_i^H(p,D_i^H)+B_i^{self}(p)+B_i^L(p,D_i^H).
+\]
+其中，\(I_i^H(p,D_i^H)\) 表示路径 \(p\) 在长度为 \(D_i^H\) 的窗口内受到的高优先级 hard 任务普通干扰；\(I_i^{self}(p)\) 表示同一 hard DAG 作业中路径外节点造成的自干扰；\(B_i^H(p,D_i^H)\) 表示高优先级 hard FPGA 节点通过全局配置口造成的阻塞；\(B_i^{self}(p)\) 表示同一 DAG 作业中路径外 FPGA 节点通过全局配置口造成的自阻塞；\(B_i^L(p,D_i^H)\) 表示低优先级 hard FPGA 节点由于 RP 或配置口不可抢占访问造成的阻塞。
+
+因此，路径响应时间满足\(R_i^H(p)\le \widehat R_i^H(p)\)，若对任意路径 \(p\in\mathcal P_i\)，均满足\(\widehat R_i^H(p)\le D_i^H\)，则硬实时任务 \(\tau_i^H\) 在当前分析下可调度，其任务级响应时间上界为
+\[
+R_i^H=\max_{p\in\mathcal P_i}\widehat R_i^H(p).
+\]
+
+\subsection{基于截止期的路径节点窗口}
+
+在分析阻塞时，需要判断其他 hard 节点是否可能在路径节点 \(v_{i,p_l}^H\) ready 时占用对应处理资源或全局配置口。本文直接基于任务截止期 \(D_i^H\) 构造路径节点的分析窗口。
+
+对硬实时任务 \(\tau_i^H\) 中的任意节点 \(v_{i,j}^H\)，其任务内最早开始时间定义为
+\[
+EST(v_{i,j}^H)=\begin{cases}
+0, & pred(v_{i,j}^H)=\emptyset,\\
+\max\limits_{v_{i,k}^H\in pred(v_{i,j}^H)}
+{EST(v_{i,k}^H)+c(v_{i,k}^H)}, & \text{otherwise}.
+\end{cases}
+\]
+该式表示在不考虑干扰和阻塞时，节点 \(v_{i,j}^H\) 需要等待其所有前驱节点完成后才能开始执行。定义节点 \(v_{i,j}^H\) 到 sink 的最长后缀长度为
+\[
+LB(v_{i,j}^H)=\begin{cases}
+c(v_{i,j}^H), & succ(v_{i,j}^H)=\emptyset,\\
+c(v_{i,j}^H)+\max\limits_{v_{i,k}^H\in succ(v_{i,j}^H)}LB(v_{i,k}^H),& \text{otherwise}.
+\end{cases}
+\]
+该式表示从节点 \(v_{i,j}^H\) 开始到 DAG 末端至少需要保留的最长后续执行长度。因此，在截止期窗口 \(D_i^H\) 下，节点 \(v_{i,j}^H\) 的最晚开始时间定义为
+\[
+LST_{D_i^H}(v_{i,j}^H)=D_i^H-LB(v_{i,j}^H).
+\]
+
+对于路径\(p=(v_{i,p_1}^H,v_{i,p_2}^H,\ldots,v_{i,p_m}^H)\)，路径节点 \(v_{i,p_l}^H\) 的开始窗口定义为
+\[
+\mathcal S_{p,D_i^H}(v_{i,p_l}^H)=[EST(v_{i,p_l}^H),LST_{D_i^H}(v_{i,p_l}^H)].
+\]
+对应的处理资源占用窗口为
+\[
+\mathcal O_{p,D_i^H}(v_{i,p_l}^H)=[EST(v_{i,p_l}^H),LST_{D_i^H}(v_{i,p_l}^H)+c(v_{i,p_l}^H)].
+\]
+若 \(v_{i,p_l}^H\) 为 FPGA 节点，其配置口占用窗口定义为
+\[
+\mathcal O^r_{p,D_i^H}(v_{i,p_l}^H)=[EST(v_{i,p_l}^H),LST_{D_i^H}(v_{i,p_l}^H)+r(v_{i,p_l}^H)].
+\]
+需要注意的是，虽然该窗口用于分析路径 \(p\) 上的节点，但 \(EST(v_{i,p_l}^H)\) 和 \(LST_{D_i^H}(v_{i,p_l}^H)\) 并不是只由路径 \(p\) 内部的前缀和后缀决定，而是由整个 DAG 的前驱约束和后继约束共同决定。这样可以避免低估路径节点的可能 ready 窗口，从而保证后续低优先级不可抢占阻塞分析的安全性。
+
+后续所有涉及路径节点 \(v_{i,p_l}^H\) 的窗口重叠判断，均使用\(\mathcal S_{p,D_i^H}(v_{i,p_l}^H)\)。这意味着，只要路径 \(p\) 的实际完成时间不超过 \(D_i^H\)，其节点 ready 时刻就已经被该截止期窗口覆盖。
+
+\subsection{其他 hard 任务节点实例窗口}
+
+在分析高优先级干扰和低优先级阻塞前，还需要将其他 hard 任务的节点窗口扩展到周期实例级别。对任意 hard 任务 \(\tau_a^H\)，其单个 DAG 实例中节点 \(v_{a,b}^H\) 的 \(EST(v_{a,b}^H)\)、\(LB(v_{a,b}^H)\) 和 \(LST(v_{a,b}^H)\) 按照前文相同方式定义。由此，节点 \(v_{a,b}^H\) 在单个 DAG 实例内的开始窗口、处理资源占用窗口和配置口占用窗口分别为\(\mathcal S(v_{a,b}^H)=[EST(v_{a,b}^H),LST(v_{a,b}^H)]\)，\(\mathcal O(v_{a,b}^H)=[EST(v_{a,b}^H),LST(v_{a,b}^H)+c(v_{a,b}^H)]\)，\(\mathcal O^r(v_{a,b}^H)=[EST(v_{a,b}^H),LST(v_{a,b}^H)+r(v_{a,b}^H)]\)。其中，\(\mathcal O^r(v_{a,b}^H)\) 仅对 FPGA 节点有意义。
+
+对于长度为 \(D_i^H\) 的被分析窗口，高优先级 hard 任务 \(\tau_a^H\) 可能产生普通执行干扰，并且可能存在一个在窗口开始前释放但尚未完成的 carry-in job。因此，其可能出现的实例数上界取为
+\[
+N_a(D_i^H)=\left\lceil\frac{D_i^H+R_a^H}{T_a^H}\right\rceil,\qquad a<i.
+\]
+低优先级 hard 任务不会作为普通执行干扰进入路径响应时间分析，而只可能在路径节点 ready 时作为已经开始的不可抢占 FPGA 区间形成 carry-in 阻塞。因此，低优先级 hard 任务实例数采用如下保守上界：
+\[
+N_a(D_i^H)=\left\lceil\frac{D_i^H+D_a^H}{T_a^H}\right\rceil,\qquad a>i.
+\]
+本文统一写作
+\[\overline{R}_a^H=\begin{cases} R_a^H,& a<i,\\
+D_a^H,& a>i
+\end{cases}
+\]
+\[
+N_a(D_i^H)=\left\lceil\dfrac{D_i^H+\overline{R}_a^H}{T_a^H}\right\rceil.
+\]
+
+对 hard 任务 \(\tau_a^H\) 的第 \(t\) 个实例中的节点 \(v_{a,b,t}^H\)，其最早开始时间和最晚开始时间分别定义为
+\[
+EST(v_{a,b,t}^H)=(t-1)T_a^H+EST(v_{a,b}^H)-\overline{R}_a^H,
+\]
+\[
+LST(v_{a,b,t}^H)=(t-1)T_a^H+LST(v_{a,b}^H).
+\]
+其中，\(-\overline{R}_a^H\) 用于覆盖可能在被分析窗口开始前释放但尚未完成的 carry-in job。
+
+由此，节点实例 \(v_{a,b,t}^H\) 的开始窗口、处理资源占用窗口和配置口占用窗口分别为
+\[
+\mathcal S(v_{a,b,t}^H)=[EST(v_{a,b,t}^H),LST(v_{a,b,t}^H)],
+\]
+\[
+\mathcal O(v_{a,b,t}^H)=[EST(v_{a,b,t}^H),LST(v_{a,b,t}^H)+c(v_{a,b}^H)],
+\]
+\[
+\mathcal O^r(v_{a,b,t}^H)=[EST(v_{a,b,t}^H),LST(v_{a,b,t}^H)+r(v_{a,b}^H)].
+\]
+其中，\(\mathcal O^r(v_{a,b,t}^H)\) 仅对 FPGA 节点有意义。
+
+对于 FPGA 节点，\(\mathcal O(v_{a,b,t}^H)\) 表示该节点实例可能已经提交并占用其目标 RP 的时间窗口；\(\mathcal O^r(v_{a,b,t}^H)\) 表示该节点实例可能占用全局配置口的时间窗口。FPGA 节点 ready 但 pending 等待配置口或等待目标 RP 的时间不计入 \(\mathcal O(v_{a,b,t}^H)\)。
+
+\subsection{高优先级 hard 任务干扰}
+
+对于高优先级 hard 任务 \(\tau_a^H\)，其在处理资源 \(u\) 上的工作负载之和记为
+\[
+C_a^u=\sum_{v_{a,b}^H\in V_a^H\land \gamma(v_{a,b}^H)=u}c(v_{a,b}^H).
+\]
+则高优先级 hard 任务对路径 \(p\) 的普通执行干扰上界为
+\[
+I_i^H(p,D_i^H)=\sum_{a<i}\sum_{u\in U(p)}N_a(D_i^H)\cdot C_a^u.
+\]
+该式只统计路径\(p\) 使用的处理资源集合 \(U(p)\) 上的高优先级工作量。若高优先级任务的某些节点映射到路径\(p\) 不使用的资源上，则这些节点不会直接推迟路径节点的执行，因此不计入 \(I_i^H(p,D_i^H)\)。
+
+\subsection{同任务自干扰}
+
+对于被分析任务 \(\tau_i^H\) 中的一个节点 \(v_{i,b}^H\)，可能对其执行产生普通资源自干扰的同一 DAG 作业节点集合定义为
+\[
+\mathrm{par}(v_{i,b}^H)=\left\{v_{i,l}^H\;\middle|\;
+\begin{array}{l}
+v_{i,l}^H\in V_i^H,\\
+\gamma(v_{i,l}^H)=\gamma(v_{i,b}^H),\\
+v_{i,l}^H\notin ance(v_{i,b}^H)\cup desc(v_{i,b}^H)
+\end{array}
+\right\}.
+\]
+
+对于路径 \(p\)，在处理资源 \(u\) 上可能造成自干扰的节点集合表示为
+\[
+\mathrm{ivs}(p,u)=\bigcup_{\substack{v_{i,b}^H\in p\\\gamma(v_{i,b}^H)=u}}\mathrm{par}(v_{i,b}^H).
+\]
+
+对路径 \(p\) 可能造成普通资源自干扰的节点集合为\[\mathrm{self}(p)=\bigcup_{u\in U(p)}\mathrm{ivs}(p,u).\]
+
+于是，同一 DAG 作业中路径外节点对路径 \(p\) 的普通资源自干扰上界为
+\[
+I_i^{self}(p)=\sum_{v_{i,q}^H\in \mathrm{self}(p)}c(v_{i,q}^H).
+\]
+
+\subsection{阻塞分析}
+
+由于 FPGA RP 上的执行不可抢占，且全局配置口 \(Rec\) 一次只能服务一个配置请求，因此路径 \(p\) 中的 FPGA 节点除了受到普通处理资源干扰外，还可能受到 FPGA 相关阻塞。本文将该部分阻塞分为三类：
+\[
+B_i(p,D_i^H)=B_i^H(p,D_i^H)+B_i^{self}(p)+B_i^L(p,D_i^H).
+\]
+其中，\(B_i^H(p,D_i^H)\) 表示高优先级 hard 任务通过全局配置口对路径 \(p\) 造成的阻塞；\(B_i^{self}(p)\) 表示同一 DAG 作业中路径外 FPGA 节点通过全局配置口造成的自阻塞；\(B_i^L(p,D_i^H)\) 表示低优先级 hard FPGA 节点由于已经开始的不可抢占 RP 执行或配置口访问造成的 carry-in 阻塞。
+
+需要注意的是，高优先级 hard 任务和同一 DAG 作业中的路径外节点在路径所用 RP 上造成的等待，已经分别作为普通资源干扰 \(I_i^H(p,D_i^H)\) 和自干扰 \(I_i^{self}(p)\) 计入。因此，本节中高优先级任务和同任务路径外节点额外需要考虑的主要是它们通过全局配置口对路径 FPGA 节点配置开始造成的推迟。
+
+\subsubsection{高优先级 hard 任务造成的配置口阻塞}
+
+高优先级 hard 任务造成的配置口阻塞只可能推迟路径中的 FPGA 节点。若路径 \(p\) 中不存在 FPGA 节点，即\(F(p)=\emptyset\)，则高优先级 hard 任务不会通过全局配置口对路径 \(p\) 形成阻塞，此时\(B_i^H(p,D_i^H)=0\)。若\(F(p)\ne\emptyset\)，则高优先级 hard 任务中不在路径所用 RP 集合 \(U^F(p)\) 上执行的 FPGA 节点，虽然不会在 RP 上直接阻塞路径节点，但可能通过竞争全局配置口推迟路径中 FPGA 节点的配置开始。因此，高优先级 hard 任务造成的配置口阻塞上界定义为
+\[
+B_i^H(p,D_i^H)=\sum_{a<i}\sum_{\substack{v_{a,b}^H\in F_a^H\\ \gamma(v_{a,b}^H)\notin U^F(p)}}N_a(D_i^H)\cdot r(v_{a,b}^H).\]
+
+综上，
+\[
+B_i^H(p,D_i^H)=
+\begin{cases}
+0,& F(p)=\emptyset,\\
+\sum_{a<i}\sum_{\substack{v_{a,b}^H\in F_a^H\\ \gamma(v_{a,b}^H)\notin U^F(p)}}N_a(D_i^H)\cdot r(v_{a,b}^H),& F(p)\ne\emptyset.
+\end{cases}
+\]
+
+\subsubsection{同一 DAG 作业中的配置口自阻塞}
+
+同一 DAG 作业中路径外 FPGA 节点也可能通过全局配置口推迟路径 \(p\) 中 FPGA 节点的配置开始。与普通资源自干扰类似，只有与路径中某个 FPGA 节点既不存在祖先关系也不存在后继关系的路径外 FPGA 节点，才可能在该路径节点 ready 时与其竞争配置口。
+
+对于路径中的 FPGA 节点 \(v_{i,p_l}^H\in F(p)\)，定义可能与其竞争配置口的同任务路径外 FPGA 节点集合为
+\[
+\mathrm{par}^r(v_{i,p_l}^H)=\left\{v_{i,q}^H\;\middle|\;
+\begin{array}{l}
+v_{i,q}^H\in F_i^H,\\
+\gamma(v_{i,q}^H)\notin U^F(p),\\
+v_{i,q}^H\notin p,\\
+v_{i,q}^H\notin ance(v_{i,p_l}^H)\cup desc(v_{i,p_l}^H)
+\end{array}
+\right\}.
+\]
+进一步定义路径 \(p\) 的配置口自阻塞候选节点集合为
+\[
+\mathrm{self}^r(p)=\bigcup_{v_{i,p_l}^H\in F(p)}\mathrm{par}^r(v_{i,p_l}^H).
+\]
+
+于是，同一 DAG 作业中路径外 FPGA 节点对路径 \(p\) 造成的配置口自阻塞上界可写为
+\[
+B_i^{self}(p)=
+\begin{cases}
+0,& F(p)=\emptyset,\\
+\sum_{v_{i,q}^H\in \mathrm{self}^r(p)}r(v_{i,q}^H),& F(p)\ne\emptyset.
+\end{cases}
+\]
+
+\subsubsection{低优先级 hard 任务造成的不可抢占阻塞}
+
+低优先级 hard 任务不会作为普通执行干扰进入路径响应时间分析。这是因为在固定优先级调度下，低优先级节点不能主动抢占或延迟高优先级路径节点。然而，由于 FPGA RP 执行和全局配置口访问均具有不可抢占性，低优先级 hard FPGA 节点若在路径 FPGA 节点 ready 之前已经开始占用相关资源，则路径节点仍必须等待该不可抢占区间结束。因此，低优先级阻塞包括以下两类：
+\begin{itemize}
+    \item RP 阻塞：低优先级 hard FPGA 节点已经占用路径节点所需的同一 RP；
+    \item 配置口阻塞：低优先级 hard FPGA 节点已经占用全局配置口 \(Rec\)。
+\end{itemize}
+
+本文使用 0-1 ILP 对低优先级不可抢占阻塞进行统一上界化。定义决策变量\(Y_{a,b,t,l}^{RP}\in\{0,1\}\)表示低优先级 hard FPGA 节点 \(v_{a,b}^H\) 的第 \(t\) 个实例是否在其映射 RP 上对路径节点 \(v_{i,p_l}^H\) 形成非抢占阻塞。
+定义决策变量\(Y_{a,b,t,l}^{r}\in\{0,1\}\)表示低优先级 hard FPGA 节点 \(v_{a,b}^H\) 的第 \(t\) 个实例是否在全局配置口上对路径节点 \(v_{i,p_l}^H\) 形成配置口阻塞。
+
+目标是最大化路径受到的低优先级不可抢占阻塞：
+\[
+\max B_i^L(p,D_i^H),
+\]
+其中
+\[
+B_i^L(p,D_i^H)
+=
+\sum_{l=1}^{|p|}
+\sum_{a>i}
+\sum_{v_{a,b}^H\in F_a^H}
+\sum_{t=1}^{N_a(D_i^H)}
+\left(
+Y_{a,b,t,l}^{RP}\cdot c(v_{a,b}^H)
++
+Y_{a,b,t,l}^{r}\cdot r(v_{a,b}^H)
+\right).
+\]
+对应约束如下。
+
+\paragraph{约束1：只有低优先级 FPGA 节点可能形成不可抢占阻塞}
+
+低优先级 hard 任务的 CPU 节点不会形成 FPGA RP 或配置口上的不可抢占阻塞：
+\[
+\forall a>i,\ \forall v_{a,b}^H\in V_a^H,\ x(v_{a,b}^H)=\mathrm{CPU},\ \forall t,l:\quad Y_{a,b,t,l}^{RP}=Y_{a,b,t,l}^{r}=0.
+\]
+
+\paragraph{约束2：路径 CPU 节点不受 FPGA 相关阻塞}
+
+路径 \(p\) 上的 CPU 节点不会受到 FPGA RP 或配置口不可抢占阻塞：
+\[\forall l\ \text{s.t.}\ x(v_{i,p_l}^H)=\mathrm{CPU},\ \forall a,b,t:\quad Y_{a,b,t,l}^{RP}=Y_{a,b,t,l}^{r}=0.
+\]
+
+\paragraph{约束3：每个路径 FPGA 节点最多选择一个直接低优先级阻塞源}
+
+对于路径 \(p\) 上的每个 FPGA 节点，最多选择一个低优先级 hard FPGA 节点实例作为其直接不可抢占阻塞源：
+\[
+\forall l:\sum_{a>i}\sum_{v_{a,b}^H\in F_a^H}\sum_{t=1}^{N_a(D_i^H)}\left(Y_{a,b,t,l}^{RP}+Y_{a,b,t,l}^{r}\right)\leq 1.
+\]
+若路径 FPGA 节点 ready 时 RP 与配置口同时被低优先级不可抢占区间占用，
+则该节点的直接等待时间由二者剩余占用时间中的较大者决定，而不是二者之和。
+因此，该约束令每个路径 FPGA 节点最多选择一个阻塞源，以得到直接低优先级阻塞的安全上界。
+
+\paragraph{约束4：每个低优先级 FPGA 节点实例最多形成一次阻塞}
+
+对于每个低优先级 hard FPGA 节点实例，最多对路径中的一个节点形成一种阻塞：
+\[
+\forall a>i,\ \forall v_{a,b}^H\in F_a^H,\ \forall t:\sum_{l=1}^{|p|}\left(Y_{a,b,t,l}^{RP}+Y_{a,b,t,l}^{r}\right)\leq 1.
+\]
+
+\paragraph{约束5：RP 阻塞必须发生在同一 RP 上}
+
+只有映射到同一 RP 的低优先级 hard FPGA 节点实例才可能在 RP 上阻塞路径 FPGA 节点：
+\[
+\forall a,b,l\ \text{s.t.}\ \gamma(v_{a,b}^H)\ne \gamma(v_{i,p_l}^H),\ \forall t:\quadY_{a,b,t,l}^{RP}=0.
+\]
+
+\paragraph{约束6：阻塞节点实例窗口必须与路径节点开始窗口重叠}
+
+能够对路径节点 \(v_{i,p_l}^H\) 形成阻塞的低优先级 hard FPGA 节点实例，
+必须满足其可能占用窗口与路径节点在截止期窗口下的开始窗口存在重叠。
+
+对于在 RP 上形成非抢占阻塞的低优先级 hard FPGA 节点，需要满足
+\[
+Y_{a,b,t,l}^{RP}\leq\mathbbm{1}\left[\mathcal O(v_{a,b,t}^H)\cap\mathcal S_{p,D_i^H}(v_{i,p_l}^H)\ne \emptyset\right].
+\]
+对于在全局配置口上形成阻塞的低优先级 hard FPGA 节点，需要满足
+\[
+Y_{a,b,t,l}^{r}\leq\mathbbm{1}\left[\mathcal O^r(v_{a,b,t}^H)\cap\mathcal S_{p,D_i^H}(v_{i,p_l}^H)\ne \emptyset\right].
+\]
+该约束表示：只有当低优先级 hard FPGA 节点实例可能在路径节点 ready 时已经占用对应 RP 或全局配置口时，该节点实例才可能作为 carry-in 阻塞被计入。
+
+\paragraph{约束7：同一 RP 上连续 FPGA 路径节点不产生新的低优先级 RP 阻塞}
+
+若路径 \(p\) 上两个相邻 FPGA 节点连续映射到同一 RP，则后一个节点不会受到新的低优先级同 RP 非抢占阻塞。具体而言，若
+\[
+x(v_{i,p_{l-1}}^H)=\mathrm{FPGA},\quad x(v_{i,p_l}^H)=\mathrm{FPGA},\quad\gamma(v_{i,p_{l-1}}^H)=\gamma(v_{i,p_l}^H),
+\]
+则在 \(v_{i,p_{l-1}}^H\) 完成并释放该 RP 后，\(v_{i,p_l}^H\) 已经成为同一 RP 上优先级更高的 pending FPGA 节点。低优先级 hard FPGA 节点不能在二者之间重新插入并形成新的同 RP 非抢占阻塞。因此，该约束可写为
+\[
+\forall l\in\{2,\ldots,|p|\},\ \forall a>i,\ \forall v_{a,b}^H\in F_a^H, \forall t:\left(
+\begin{array}{l}
+x(v_{i,p_{l-1}}^H)=\mathrm{FPGA},\\
+x(v_{i,p_l}^H)=\mathrm{FPGA},\\
+\gamma(v_{i,p_{l-1}}^H)=\gamma(v_{i,p_l}^H)
+\end{array}
+\right)\Rightarrow Y_{a,b,t,l}^{RP}=0.
+\]
+
+该约束只排除同一 RP 上新的低优先级非抢占阻塞，即只排除 \(Y_{a,b,t,l}^{RP}\)。
+由于全局配置口是所有 RP 共享的，低优先级 hard FPGA 节点仍可能通过已经开始的配置请求对 \(v_{i,p_l}^H\) 形成配置口阻塞。
+
+\section{基于硬实时调度窗口的软实时 FPGA batch 接纳}
+
+前文已经给出了硬实时任务的离线可调度性分析方法。该分析不仅用于判断硬实时任务集合 \(\mathcal T^H\) 是否可调度，还为运行时 soft FPGA batch 的安全接纳提供任务级路径安全余量。本节在该离线分析结果的基础上，进一步定义运行时 soft FPGA batch 的hard-safe admission 条件。该条件用于确定运行时软实时调度选择阶段中\(A^{S,F}(t)\) 的搜索空间，即只有满足接纳条件的 soft FPGA batch才允许作为候选动作被后续在线调度策略选择。
+
+\subsection{离线 hard 路径安全余量}
+
+对任意硬实时任务 \(\tau_i^H\)，考虑其 DAG 中一条完整路径\(p=(v_{i,p_1}^H,v_{i,p_2}^H,\ldots,v_{i,p_m}^H)\)，\(\qquad p\in\mathcal P_i\)。路径 \(p\) 的基础执行长度定义为\(\mathrm{len}_i(p)=\sum_{l=1}^{m}c(v_{i,p_l}^H)\)。其中，CPU 节点的 \(c(v)\) 为其执行时间，FPGA 节点的 \(c(v)\)为其配置时间与 RP 执行时间之和。
+
+本文在离线 hard 响应时间分析中直接使用任务相对截止期 \(D_i^H\)作为路径分析窗口，而不再通过固定点迭代寻找较紧的候选窗口。原因在于，运行时 soft FPGA batch 会在 hard-safe admission 条件下消耗部分路径安全余量。若离线分析只基于某个较紧窗口 \(L<D_i^H\)，则当路径在运行时被 soft batch 推迟到超过 \(L\) 后，该路径上的节点可能遭遇额外的 hard 任务干扰或不可抢占阻塞，从而不再被原分析窗口覆盖。因此，本文采用 \(D_i^H\) 作为保守窗口，以覆盖路径在整个截止期区间内可能遭遇的 hard 干扰和阻塞。
+
+在截止期窗口 \(D_i^H\) 下，路径 \(p\) 的响应时间上界写为
+\[
+\widehat R_i^H(p)=\mathrm{len}_i(p)+I_i^H(p,D_i^H)+I_i^{self}(p)+B_i^H(p,D_i^H)+B_i^{self}(p)+B_i^L(p,D_i^H).
+\]
+其中，\(I_i^H(p,D_i^H)\) 表示高优先级 hard 任务在路径所用资源上的普通干扰；\(I_i^{self}(p)\) 表示同一 DAG 作业中路径外节点造成的普通自干扰；\(B_i^H(p,D_i^H)\) 表示高优先级 hard FPGA 节点通过全局配置口造成的阻塞；\(B_i^{self}(p)\) 表示同一 DAG 作业中路径外 FPGA 节点通过全局配置口造成的自阻塞；\(B_i^L(p,D_i^H)\) 表示低优先级 hard FPGA 节点由于已经开始的 RP 执行或配置口访问造成的不可抢占 carry-in 阻塞。
+
+若对任意路径 \(p\in\mathcal P_i\) 均满足\(\widehat R_i^H(p)\le D_i^H\)，则硬实时任务 \(\tau_i^H\) 在离线分析下可调度。此时定义任务级的基础路径安全余量为
+\[
+\Delta_i^{base}(p)=D_i^H-\widehat R_i^H(p),\qquad p\in\mathcal P_i.
+\]
+该余量表示在已经考虑 hard 任务干扰、自干扰、配置口阻塞和低优先级不可抢占阻塞后，任务 \(\tau_i^H\) 的路径 \(p\) 在每个 job 中仍可承受的额外完成时间推迟量。
+
+需要注意的是，\(\Delta_i^{base}(p)\) 是由离线可调度性分析得到的任务级路径余量模板，而不是某一个具体 hard job 的运行时变量。在运行时，每当 hard job \(J_i^{H,h}\)进入硬实时调度表时，该 job 会继承所属任务的基础路径安全余量，即
+\[
+\Delta_i^h(p,t)\leftarrow\Delta_i^{base}(p),\qquad p\in\mathcal P_i.
+\]
+其中，\(\Delta_i^h(p,t)\) 表示 hard job \(J_i^{H,h}\) 在时刻 \(t\)对应路径 \(p\) 当前仍可承受的剩余安全余量。该初始化既适用于系统初始调度窗口中的 hard job，也适用于后续硬实时 job 更新阶段中新生成并加入调度表的 hard job。
+
+\subsection{运行时 hard 调度窗口}
+
+假设在当前时刻 \(t\)，系统已经维护所有 hard task 当前相关 job 的运行时调度表
+\[
+\mathscr S^H(t).
+\]
+该调度表记录 hard job 中各节点实例的调度区间，以及每个 hard job 自身携带的
+job 级路径安全余量
+\[
+\Delta_i^h(p,t),\qquad p\in\mathcal P_i.
+\]
+当 hard job \(J_i^{H,h}\) 被加入硬实时调度表时，其路径安全余量由任务级基础余量初始化：
+\[
+\Delta_i^h(p,t)\leftarrow \Delta_i^{base}(p), \qquad p\in\mathcal P_i.
+\]
+之后，若运行时 soft FPGA batch 被接纳并导致该 hard job 的预测完成时间后移，则只扣减该 job 自身携带的 \(\Delta_i^h(p,t)\)。
+
+对于任意尚未完成的 hard FPGA 节点实例 \(J_{i,l}^{H,h}\)，若其在当前 hard 调度表中的配置开始时刻为\(rs_{i,l}^{H,h}(t)\)，则其配置结束时刻和 RP 执行结束时刻分别为
+\[
+rf_{i,l}^{H,h}(t)=rs_{i,l}^{H,h}(t)+r(v_{i,l}^H),
+\]
+\[
+f_{i,l}^{H,h}(t)=rs_{i,l}^{H,h}(t)+c(v_{i,l}^H).
+\]
+因此，其配置口占用区间和 RP 完整占用区间分别为
+\[
+I_{i,l}^{r,H,h}(t)=[rs_{i,l}^{H,h}(t),rf_{i,l}^{H,h}(t)),
+\]
+\[
+I_{i,l}^{RP,H,h}(t)=[rs_{i,l}^{H,h}(t),f_{i,l}^{H,h}(t)).
+\]
+
+记当前 hard 调度表中已经被预测维护、但在时刻 \(t\) 尚未开始配置的hard FPGA 节点实例集合为\(\mathcal J^{H,F}_{unstart}(t)\)。该集合只包含未来仍可能受到当前 soft FPGA batch 推迟的 hard FPGA 节点实例。若某个 hard FPGA 节点实例在时刻 \(t\) 之前已经开始配置或已经进入 RP 执行阶段，则该节点已经形成不可抢占固定占用，不属于\(\mathcal J^{H,F}_{unstart}(t)\)。
+
+对于任意 RP \(u_q^F\)，定义映射到该 RP 的未开始 hard FPGA 节点实例集合为
+\[
+\mathcal J^{H,F}_{unstart}(t,q)=\left\{J_{i,l}^{H,h}\in\mathcal J^{H,F}_{unstart}(t)\;\middle|\;\gamma(v_{i,l}^H)=u_q^F\right\}.
+\]
+该集合既可以包含已经释放但尚未开始配置的 hard job 节点，也可以包含当前 hard 调度窗口中已经预测维护、但其所属 job 尚未释放的后续 hard FPGA 节点。这些节点共同构成当前时刻 \(t\) 之后需要被 soft FPGA batch 接纳条件保护的 future hard FPGA 调度窗口。
+
+对任意 \(J_{i,l}^{H,h}\in\mathcal J^{H,F}_{unstart}(t)\)，记\(rs_{i,l}^{H,h}(t)\)为该节点实例在当前 hard 调度表中预测得到的原配置开始时间。该时间不是静态最早开始时间，而是已经考虑当前 hard 调度表、前驱约束、资源占用、配置口占用以及此前已接纳 soft batch 后得到的计划配置开始时间。于是，RP \(u_q^F\) 上最早的 future hard FPGA 配置开始时间定义为
+\[
+rs_{\min}(t,q)=\min_{J_{i,l}^{H,h}\in\mathcal J^{H,F}_{unstart}(t,q)}rs_{i,l}^{H,h}(t).
+\]
+若\(\mathcal J^{H,F}_{unstart}(t,q)=\emptyset\)，则定义\(rs_{\min}(t,q)=+\infty\)。
+
+此外，记包含 hard 节点 \(v_{i,l}^H\) 的路径集合为\(\mathcal P(v_{i,l}^H)
+=\{p\in\mathcal P_i\mid v_{i,l}^H\in p\}\)。
+
+\subsection{候选 soft FPGA batch}
+
+考虑当前时刻 \(t\) 的一个候选 soft FPGA batch
+\[
+b=(s,k,u_{q_b}^F,\eta_b,\ell_b,\mathcal H_b),
+\]
+其中，\(s\) 表示 soft task 编号，\(k\) 表示 soft DAG 中的 FPGA 节点编号，\(u_{q_b}^F\) 表示该 batch 计划使用的目标 RP，\(\eta_b\in\{0,1\}\)表示该 batch 是否需要重新配置，\(\ell_b\) 表示 batch 大小，\(\mathcal H_b\) 表示被选入 batch 的 soft job 实例编号集合，并有\(\ell_b=|\mathcal H_b|\)。
+
+batch 中每个实例对应同一 soft FPGA 节点 \(v_{s,k}^S\)，该 batch 的配置口占用时间为\(R_b=\eta_b r(v_{s,k}^S)\)，其 RP 执行时间为\(E_b=\sum_{h\in\mathcal H_b}e(v_{s,k}^{S,h})\)。所有实例采用相同最坏执行时间，因此\(E_b=\ell_b e(v_{s,k}^S)\)。batch 从开始配置到执行完成期间在目标 RP 上的完整占用长度为\(C_b=R_b+E_b\)。
+
+若 batch \(b\) 在当前时刻 \(t\) 被提交，则其配置口占用区间和目标 RP 完整占用区间分别为
+\[
+I_b^r(t)=[t,t+R_b),
+\]
+\[
+I_b^{RP}(t)=[t,t+C_b).
+\]
+由于 \(I_b^{RP}(t)\) 包含配置阶段和执行阶段，因此若同一 RP 上未来某个 hard FPGA 节点原本计划在该区间内开始配置，则其配置和执行均可能被推迟。
+
+\subsection{soft FPGA batch 的基本启动条件}
+
+soft FPGA batch 只有在当前运行时资源状态允许时才可能被提交。由于本节的接纳判断发生在 soft 调度选择阶段，此时前序阶段已经完成 hard 调度表推进、hard job 更新以及当前时刻 hard 节点的资源占用更新。因此，本文直接使用运行时状态变量\(exe(\cdot,t)\) 判断资源是否空闲。
+
+对于候选 soft FPGA batch \(b\)，其目标 RP 为 \(u_{q_b}^F\)。该 batch 可在当前时刻 \(t\) 启动的基本条件为
+\[
+\mathrm{StartOK}(b,t)\Longleftrightarrow exe(Rec,t)=\emptyset\land exe(u_{q_b}^F,t)=\emptyset.
+\]
+其中，\(exe(Rec,t)=\emptyset\) 表示全局配置口当前空闲，\(exe(u_{q_b}^F,t)=\emptyset\) 表示目标 RP 当前空闲。
+
+若\(\mathrm{StartOK}(b,t)=0\)，则 batch \(b\) 不能在当前时刻提交，也不会进入当前时刻的可接纳 batch 集合。若\(\mathrm{StartOK}(b,t)=1\)，则继续根据路径级安全余量判断该 batch 是否满足 hard-safe admission 条件。
+
+\subsection{soft FPGA batch 对 hard 调度窗口的潜在推迟}
+
+soft batch \(b\) 在时刻 \(t\) 提交后，可能通过两种方式推迟后续 hard FPGA 调度窗口。第一种是通过占用全局配置口推迟其他 RP 上 hard FPGA 节点的配置开始；第二种是通过占用目标 RP 推迟同一 RP 上 hard FPGA 节点的配置和执行。
+
+首先，对于与 soft batch 不在同一 RP 上的 hard FPGA 节点，soft batch 不会占用其 RP，但可能通过全局配置口推迟其配置开始。对任意\(u_q^F\ne u_{q_b}^F\)，
+定义配置口方向对该 RP 上 hard FPGA 队列造成的潜在推迟上界为
+\[
+d_b^r(t,q)=
+\begin{cases}
+0,& R_b=0,\\
+\max\{0,\ t+R_b-rs_{\min}(t,q)\},& R_b>0.
+\end{cases}
+\]
+由全局配置口占用造成的最大潜在整体推迟上界为
+\[
+d_b^r(t)=\max_{u_q^F\ne u_{q_b}^F}d_b^r(t,q).
+\]
+若 \(R_b=0\)，则有 \(d_b^r(t)=0\)，表示该 batch 不会通过配置口方向推迟 hard 调度窗口。
+
+其次，对于与 soft batch 位于同一 RP \(u_{q_b}^F\) 上的 hard FPGA 节点，soft batch 会在目标 RP 上形成完整不可抢占占用。因此，同一 RP 上后续 hard FPGA节点队列的潜在整体推迟上界定义为
+\[
+d_b^{RP}(t)=\max\{0,\ t+C_b-rs_{\min}(t,q_b)\}.
+\]
+若\(rs_{\min}(t,q_b)\ge t+C_b\)，则\(d_b^{RP}(t)=0\)表示 soft batch 在目标 RP 上的完整占用不会推迟该 RP 上后续 hard FPGA 节点。
+
+需要注意的是，\(d_b^r(t)\) 和 \(d_b^{RP}(t)\) 并不表示每个 hard FPGA 节点实例的实际推迟量，而是在接纳判断阶段使用的潜在整体推迟上界。由于某个最早 hard FPGA 节点被推迟后，其后续同资源队列中的节点也可能随之发生调度窗口后移，因此在接纳阶段不只考虑与 soft batch 时间窗口直接重合的节点，而是将对应资源方向上未来unstart 的 hard FPGA 节点都视为潜在受影响对象。实际每个 hard job 的完成时间变化将在 batch 被接纳后通过 hard 调度表更新进一步计算。
+
+\subsection{基于 job 级路径安全余量的 batch 接纳集合}
+
+对于候选 soft FPGA batch \(b\)，其 hard-safe admission 需要同时检查
+全局配置口方向和目标 RP 方向的潜在推迟是否被 job 级路径安全余量覆盖。
+
+首先，对于所有可能因为全局配置口被推迟的 hard FPGA 节点，定义全局配置口方向潜在受影响的 hard job 路径集合为
+\[
+\mathcal Z_b^r(t)=\left\{(J_i^{H,h},p)\;\middle|\;
+\begin{array}{l}
+\exists u_q^F\ne u_{q_b}^F,\ 
+\exists J_{i,l}^{H,h}\in\mathcal J^{H,F}_{unstart}(t,q),\\
+p\in\mathcal P(v_{i,l}^H)
+\end{array}\right\}.
+\]
+若\(\mathcal Z_b^r(t)\ne\emptyset\)，则定义全局配置口方向的最小 job 级路径安全余量为
+\[
+\Delta_b^r(t)=\min_{(J_i^{H,h},p)\in\mathcal Z_b^r(t)}\Delta_i^h(p,t).
+\]
+若\(\mathcal Z_b^r(t)=\emptyset\)，则定义\(\Delta_b^r(t)=+\infty\)。于是，全局配置口方向的接纳条件为
+\[
+\mathrm{Admit}_b^r(t)=\mathbbm{1}\left[d_b^r(t)\le \Delta_b^r(t)\right].
+\]
+
+对于目标 RP \(u_{q_b}^F\) 上的 hard FPGA 节点，定义同 RP 方向潜在受影响的 hard job 路径集合为
+\[
+\mathcal Z_b^{RP}(t)=\left\{(J_i^{H,h},p)\;\middle|\;
+\begin{array}{l}
+\exists J_{i,l}^{H,h}\in\mathcal J^{H,F}_{unstart}(t,q_b),\\
+p\in\mathcal P(v_{i,l}^H)
+\end{array}\right\}.
+\]
+若\(\mathcal Z_b^{RP}(t)\ne\emptyset\)，则定义同 RP 方向的最小 job 级路径安全余量为
+\[
+\Delta_b^{RP}(t)=\min_{(J_i^{H,h},p)\in\mathcal Z_b^{RP}(t)}\Delta_i^h(p,t).
+\]
+若\(\mathcal Z_b^{RP}(t)=\emptyset\)，则定义\(\Delta_b^{RP}(t)=+\infty\)。于是，同 RP 方向的接纳条件为
+\[
+\mathrm{Admit}_b^{RP}(t)=\mathbbm{1}\left[d_b^{RP}(t)\le \Delta_b^{RP}(t)\right].
+\]
+
+最终，soft FPGA batch \(b\) 的 hard-safe 接纳条件为
+\[\mathrm{Admit}_b(t)=\mathrm{StartOK}(b,t)\land\mathrm{Admit}_b^r(t)\land\mathrm{Admit}_b^{RP}(t).
+\]
+只有满足\(\mathrm{Admit}_b(t)=1\)的 soft FPGA batch 才能进入当前时刻的候选动作集合。
+
+进一步地，对于某个 soft FPGA ready 队列 \(Q_{s,k}^F(t)\)，给定目标 RP \(u_q^F\)，调度器可以尝试不同 batch 大小\(\ell=1,2,\ldots,|Q_{s,k}^F(t)|\)，对每个 \(\ell\)，按照 FIFO 规则从 \(Q_{s,k}^F(t)\) 中选择实例编号最小的\(\ell\) 个 ready 实例，构造候选 batch
+\[
+b_\ell=(s,k,u_q^F,\eta_{b_\ell},\ell,\mathcal H_{b_\ell}),
+\qquad
+|\mathcal H_{b_\ell}|=\ell.
+\]
+其中
+\[
+\eta_{b_\ell}=
+\begin{cases}
+0,& state(u_q^F,t)=g(v_{s,k}^S),\\
+1,& state(u_q^F,t)\ne g(v_{s,k}^S).
+\end{cases}
+\]
+相应地，
+\[
+R_{b_\ell}=\eta_{b_\ell}r(v_{s,k}^S),
+\]
+\[
+E_{b_\ell}=\ell e(v_{s,k}^S),
+\]
+\[
+C_{b_\ell}=R_{b_\ell}+E_{b_\ell}.
+\]
+
+根据上述接纳条件，定义可接纳 batch 大小集合为
+\[
+\mathcal L_{s,k,q}(t)=\left\{\ell\;\middle|\;1\le \ell\le |Q_{s,k}^F(t)|,\ \mathrm{Admit}_{b_\ell}(t)=1\right\}.
+\]
+若\(\mathcal L_{s,k,q}(t)=\emptyset\)，则当前时刻不能在 RP \(u_q^F\) 上调度 \(Q_{s,k}^F(t)\) 对应的 soft batch。否则，定义最大可接纳 batch 大小为
+\[
+\ell_{s,k,q}^{\max}(t)=\max \mathcal L_{s,k,q}(t).
+\]
+
+由所有满足接纳条件的 batch 构成当前时刻 soft FPGA batch 候选动作集合：
+\[
+\mathcal C^{S,F}(t)=\left\{b_\ell\;\middle|\;\exists s,k,q,\ \ell\in\mathcal L_{s,k,q}(t)\right\}.
+\]
+后续在线调度策略只需要在 \(\mathcal C^{S,F}(t)\) 中选择实际提交的 batch 动作，从而保证 soft FPGA 调度不会破坏 hard 任务可调度性。
+
+\subsubsection{安全 soft FPGA batch 候选集合生成算法}
+
+根据上述接纳条件，运行时在每个 soft 调度选择阶段首先生成当前时刻的 hard-safe soft FPGA batch 候选集合。该集合只包含满足当前资源空闲条件、job 级路径安全余量约束以及 batch 构造规则的 soft FPGA batch。
+
+\begin{algorithm}[H]
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\caption{生成 hard-safe soft FPGA batch 候选集合}
+\label{alg:generate_safe_fpga_batch_candidates}
+\begin{algorithmic}[1]
+\REQUIRE 当前时刻 \(t\)，soft FPGA ready 队列集合 \(Q^F(t)\)，hard 调度表 \(\mathscr S^H(t)\)，资源占用状态 \(exe(\cdot,t)\)，RP 驻留状态 \(state(\cdot,t)\)
+\ENSURE hard-safe soft FPGA batch 候选集合 \(\mathcal C^{S,F}(t)\)
+\STATE \(\mathcal C^{S,F}(t)\leftarrow\emptyset\)
+\FOR{each soft FPGA ready queue \(Q_{s,k}^F(t)\)}
+    \IF{\(Q_{s,k}^F(t)=\emptyset\)}
+        \STATE continue
+    \ENDIF
+    \STATE \(u_q^F\leftarrow\gamma(v_{s,k}^S)\)
+    \IF{\(exe(u_q^F,t)\ne\emptyset\)}
+        \STATE continue
+    \ENDIF
+    \STATE Set \(\eta_{s,k,q}(t)\leftarrow\begin{cases}0,&state(u_q^F,t)=g(v_{s,k}^S),\\1,&state(u_q^F,t)\ne g(v_{s,k}^S).\end{cases}\)
+    \IF{\(\eta_{s,k,q}(t)=1\text{ and }exe(Rec,t)\ne\emptyset\)}
+        \STATE continue
+    \ENDIF
+    \FOR{\(\ell=1\) to \(|Q_{s,k}^F(t)|\)}
+        \STATE Select the first \(\ell\) ready instances from \(Q_{s,k}^F(t)\) according to FIFO order: \(\mathcal H_{b_\ell}\leftarrow\{h_1,h_2,\ldots,h_\ell\}\)
+        \STATE Construct candidate batch \(b_\ell=(s,k,u_q^F,\eta_{s,k,q}(t),\ell,\mathcal H_{b_\ell})\)
+        \STATE Set \(\eta_{b_\ell}\leftarrow\eta_{s,k,q}(t)\)
+        \STATE Compute \(R_{b_\ell}=\eta_{b_\ell}r(v_{s,k}^S),\qquad E_{b_\ell}=\ell e(v_{s,k}^S),\qquad C_{b_\ell}=R_{b_\ell}+E_{b_\ell}\)
+        \STATE Compute the potential delays \(d_{b_\ell}^r(t)\) and \(d_{b_\ell}^{RP}(t)\)
+        \STATE Construct the potentially affected hard job-path sets \(\mathcal Z_{b_\ell}^r(t)\) and \(\mathcal Z_{b_\ell}^{RP}(t)\)
+        \STATE Compute the minimum job-level path slack \(\Delta_{b_\ell}^r(t)\) and \(\Delta_{b_\ell}^{RP}(t)\)
+        \IF{\(\mathrm{Admit}_{b_\ell}(t)=1\)}
+            \STATE \(\mathcal C^{S,F}(t)\leftarrow\mathcal C^{S,F}(t)\cup\{b_\ell\}\)
+        \ENDIF
+    \ENDFOR
+\ENDFOR
+\RETURN \(\mathcal C^{S,F}(t)\)
+\end{algorithmic}
+\end{algorithm}
+
+其中，
+\[
+\mathrm{StartOK}(b_\ell,t)
+\Longleftrightarrow
+exe(u_q^F,t)=\emptyset
+\land
+\left(
+\eta_{b_\ell}=0
+\lor
+exe(Rec,t)=\emptyset
+\right),
+\]
+且
+\[
+\mathrm{Admit}_{b_\ell}(t)
+=
+\mathrm{StartOK}(b_\ell,t)
+\land
+\mathrm{Admit}_{b_\ell}^r(t)
+\land
+\mathrm{Admit}_{b_\ell}^{RP}(t).
+\]
+
+该算法生成的 \(\mathcal C^{S,F}(t)\) 仅表示 hard-safe 的 soft FPGA batch 搜索空间，并不直接决定最终执行哪个 batch。最终动作仍由后续在线调度策略在 \(\mathcal C^{S,F}(t)\) 内选择。
+
+\subsection{接纳后的 hard 调度表更新与安全余量扣减}
+
+当某个 soft FPGA batch \(b\) 在时刻 \(t\) 被接纳并提交后，本文将该 batch 作为固定的不可抢占资源占用加入运行时规划状态，并据此更新 hard 调度表 \(\mathscr{S}^{H}(t)\)。接纳阶段计算的 \(d_b^{r}(t,q)\) 和 \(d_b^{RP}(t)\)分别刻画 batch \(b\) 在共享重配置端口和目标 RP 方向上可能引入的直接资源推迟。然而，hard 调度表重新规划后观测到的 hard job 完成时间变化还可能包含 hard 节点之间执行顺序变化所引起的 hard--hard 干扰。该部分干扰已由离线 hard RTA 所给出的响应时间上界覆盖，因此不应被重复计入 soft batch 对路径安全余量的消耗。
+
+记接纳前 hard job \(J_i^{H,h}\) 的 sink 节点预测完成时间为\(f_{\mathrm{sink},i}^{H,h}(t),\)接纳 batch \(b\) 并更新 hard 调度表后，其新的 sink 节点预测完成时间为\(\widetilde{f}_{\mathrm{sink},i}^{H,h}(t).\)定义本次 hard 调度表更新中观测到的 job 完成时间后移量为
+\[
+\delta_i^{H,h}(t)=\max\left\{0,\,\widetilde{f}_{\mathrm{sink},i}^{H,h}(t)-f_{\mathrm{sink},i}^{H,h}(t)\right\}.
+\]
+其中，当更新后的 sink 完成时间未发生后移时，有 \(\delta_i^{H,h}(t)=0\)。
+
+对于 hard job \(J_i^{H,h}\)，定义 batch \(b\) 在共享重配置端口方向对该 job 产生的潜在推迟为\(d_{b,i}^{r}(t),\)在目标 RP 方向对该 job 产生的潜在推迟为\(d_{b,i}^{RP}(t).\)若该 hard job 不属于对应方向的受影响 job 集合，则相应的推迟量定义为 0。由此，batch \(b\) 对 hard job \(J_i^{H,h}\) 的直接 soft 延迟上界定义为
+\[
+d_{b,i}^{S}(t)=\max\left\{d_{b,i}^{r}(t),d_{b,i}^{RP}(t)\right\}.
+\]
+
+由于 \(\delta_i^{H,h}(t)\) 表示重规划后观测到的全部 sink 完成时间后移，
+其中可能包含已由 hard RTA 覆盖的 hard--hard 调度变化，
+而 \(d_{b,i}^{S}(t)\) 则刻画当前 soft FPGA batch 可归因的直接资源推迟上界，
+因此，本文将本次实际计入路径安全余量的扣减量定义为
+\[
+c_i^{H,h}(b,t)=\min\left\{\delta_i^{H,h}(t),d_{b,i}^{S}(t)\right\}.
+\]
+将 \(d_{b,i}^{S}(t)\) 展开，可得
+\[
+c_i^{H,h}(b,t)=\min\left\{\delta_i^{H,h}(t),\max\left(d_{b,i}^{r}(t),d_{b,i}^{RP}(t)\right)\right\}.
+\]
+
+该定义同时满足以下两点。一方面，当 hard 调度表更新后 job 的实际预测完成时间后移
+小于解析得到的直接 soft 延迟上界时，仅按照实际发生的后移量扣减安全余量；另一方面，当观测到的完成时间后移还包含 hard 节点重排所引起的hard--hard 干扰时，扣减量不会超过当前 batch 的直接 soft 延迟上界，从而避免对离线 hard RTA 已经覆盖的干扰进行重复扣减。
+
+由于同一个 hard job 的所有 source-to-sink 路径共享相同的 sink 完成时间，因此 hard job \(J_i^{H,h}\) 中所有路径的 job 级安全余量统一更新为
+\[
+\Delta_i^h(p,t^+)=\Delta_i^h(p,t)-c_i^{H,h}(b,t),\qquad p\in\mathcal{P}_i.
+\]
+若该 hard job 的 sink 完成时间没有后移，则有\(\delta_i^{H,h}(t)=0,\)进而\(c_i^{H,h}(b,t)=0,\)对应的所有路径安全余量保持不变。类似地，若 hard job \(J_i^{H,h}\) 既不受目标 RP 方向影响，也不受共享重配置端口方向影响，则\(d_{b,i}^{r}(t)=d_{b,i}^{RP}(t)=0,\)因此\(c_i^{H,h}(b,t)=0.\)
+
+接纳后的 hard 调度表更新表示为
+\[
+\mathscr{S}^{H}(t^+)=\operatorname{Replan}^{H}\left(\mathscr{S}^{H}(t),b,t\right).
+\]
+其中，\(\operatorname{Replan}^{H}(\cdot)\)表示在保持已经开始的不可抢占执行区间、已经提交且仍处于活动状态的 soft FPGA batch，以及当前 CPU、RP 和共享重配置端口占用状态不变的前提下，对尚未开始的 hard 节点执行区间进行重新规划。对于可重新规划的 hard 节点，其调度仍遵循本文定义的 hard 调度规则，因此其未来执行顺序可以随节点就绪状态和固定优先级关系发生变化。
+
+综上，soft FPGA batch 的接纳与安全余量维护包括两个阶段。在接纳前，利用 \(d_b^{r}(t,q)\)、\(d_b^{RP}(t)\)以及受影响 hard job 的剩余路径安全余量，判断候选 batch 是否满足 hard-safe admission 条件；在接纳后，将 batch 作为固定资源占用更新 hard 调度表，根据观测到的 sink 完成时间后移量\(\delta_i^{H,h}(t)\)和直接 soft 延迟上界\(d_{b,i}^{S}(t)\)计算实际安全余量扣减量\(c_i^{H,h}(b,t)\)，并统一更新该 hard job 的所有路径安全余量。
+
+由此，运行时可选的安全 soft FPGA batch 集合记为\(\mathcal{C}^{S,F}(t).\)下一节将在该安全接纳集合内进一步定义 soft 在线调度目标和动作选择策略，以在不破坏 hard schedulability 的前提下，优化 soft 任务的时效收益、队列积压和资源利用率。
+
+在运行时状态机初始化阶段以及 hard job 更新阶段，每个新生成的 hard job \(J_i^{H,h}\)均按照任务级基础路径安全余量\(\Delta_i^{\mathrm{base}}(p)\)初始化其 job 级路径安全余量，即
+\[
+\Delta_i^h(p,a_i^{H,h})=\Delta_i^{\mathrm{base}}(p),\qquad p\in\mathcal{P}_i,
+\]
+其中 \(a_i^{H,h}\) 为 hard job \(J_i^{H,h}\) 的释放时刻。
+
+\subsection{在线调度目标}
+
+本文将 soft 在线调度收益拆分为两部分：一部分是 soft job 完成时带来的 job 级时效收益；另一部分是 soft DAG 节点执行带来的进度推进收益。前者用于刻画最终输出结果对 AoI 的改善，后者用于引导调度器推进尚未完成的 soft DAG。
+
+对 soft job \(J_i^{S,h}\)，定义其完成进度函数为
+\[
+\Phi_i^h(t)\in[0,1],
+\]
+并按已完成节点工作量计算：
+\[
+\Phi_i^h(t)=\frac{\sum_{v_{i,l}\in V_i^S,\ J_{i,l}^{S,h}\ \text{已完成}} c(v_{i,l})}{\sum_{v_{i,l}\in V_i^S} c(v_{i,l})}.
+\]
+其中，\(\Phi_i^h(t)=0\) 表示该 soft job 尚未完成任何工作，\(\Phi_i^h(t)=1\) 表示该 soft job 已经完成。若某个调度动作 \(o\) 在当前时刻 \(t\) 被执行，记执行该动作后对应 soft job 的进度为
+\[
+\Phi_i^h(t^+;o).
+\]
+则该动作对 soft job \(J_i^{S,h}\) 带来的进度推进收益定义为
+\[
+G_i^{prog,h}(o,t)=\left[\Phi_i^h(t^+;o)-\Phi_i^h(t)\right]^+.
+\]
+
+另一方面，若动作 \(o\) 使得 soft job \(J_i^{S,h}\) 完成，则该 job 可能更新 soft task\(\tau_i^S\) 的最新有效结果。记该 job 的释放时刻为 \(a_i^{S,h}\)，soft task\(\tau_i^S\) 当前 AoI 为
+\[
+A_i(t)=t-u_i(t),
+\]
+其中 \(u_i(t)\) 表示系统最近一次完成并采纳的 \(\tau_i^S\) 的 job 释放时刻。若动作 \(o\) 的预计完成时刻为 \(t+C_o\)，并且\(a_i^{S,h}>u_i(t)\)，则该 job 完成后可以带来 AoI 改善，其收益定义为
+\[
+G_i^{AoI,h}(o,t)=\left[A_i(t+C_o)-(t+C_o-a_i^{S,h})\right]^+.
+\]
+由于\(A_i(t+C_o)=t+C_o-u_i(t)\)，上述 AoI 改善收益也可以写为
+\[
+G_i^{AoI,h}(o,t)=\left[a_i^{S,h}-u_i(t)\right]^+.
+\]
+该收益只有在动作 \(o\) 使 \(J_i^{S,h}\) 完成时才会生效。若动作 \(o\)不会使 \(J_i^{S,h}\) 完成，或者完成的是已经过旧的 job，即\(a_i^{S,h}\le u_i(t)\)，
+则令\(G_i^{AoI,h}(o,t)=0\)。
+
+因此，一个 soft 调度动作的收益由 job 级 AoI 改善、DAG 进度推进和队列积压缓解共同组成。下面分别定义 soft CPU 动作和 soft FPGA batch 动作的得分。
+
+\subsection{soft CPU 动作得分}
+
+对任意 soft CPU 候选动作 \(a=(u_q^C,J_{i,l}^{S,h})\in\mathcal C^{S,C}(t)\)，其中 \(x(v_{i,l}^S)=\mathrm{CPU}\)，\(u_q^C\) 为目标 CPU，\(J_{i,l}^{S,h}\) 为对应的 soft CPU 节点实例。
+
+soft CPU 候选动作在当前时间片内至多推进一个单位执行时间。为刻画该动作可能占用的后续 CPU 服务量，本文使用节点实例当前的剩余执行时间定义其预计 CPU 工作量，即
+\[
+C_a=\zeta(J_{i,l}^{S,h}).
+\]
+因此，\(C_a\) 表示若该节点实例从当前时刻开始持续获得 CPU 服务，直至完成所需的剩余执行时间。若 \(\zeta(J_{i,l}^{S,h})=1\)，则该动作在当前时间片执行后将完成对应 CPU 节点，并可能触发后继节点进入 ready 状态，甚至使相应 soft job 完成；否则，该动作主要带来部分进度推进收益。CPU 工作量惩罚定义为
+\[
+\bar C_a=\frac{C_a}{C_{\max}^C}.
+\]
+其中，\(C_{\max}^C\) 表示任意 soft CPU 节点实例可能具有的最大执行时间，可定义为
+\[
+C_{\max}^C=\max_{\tau_i^S\in\mathcal T^S}\max_{\substack{v_{i,l}^S\in V_i^S,x(v_{i,l}^S)=\mathrm{CPU}}}e(v_{i,l}^S).
+\]
+由于任意 CPU 节点实例均满足 \(0<\zeta(J_{i,l}^{S,h})\le e(v_{i,l}^S)\)，因此有 \(0<\bar C_a\le 1\)。
+
+对于候选动作 \(a\)，记其原始 AoI 改善收益为 \(G_i^{AoI,h,\mathrm{raw}}(a,t)\)。该收益仅在当前动作执行后能够使 soft job \(J_i^{S,h}\) 完成并产生新的有效结果时为正。由于原始 AoI 收益以时间为单位，其数值尺度可能明显大于其他评分项，因此本文在当前 soft CPU 候选集合内对其进行归一化。定义当前时刻的最大 CPU AoI 收益为
+\[
+G_{C,\max}^{AoI}(t)=\max_{a'\in\mathcal C^{S,C}(t)}G_{i'}^{AoI,h',\mathrm{raw}}(a',t).
+\]
+归一化后的 CPU AoI 改善收益定义为
+\[
+\bar G_i^{AoI,h}(a,t)=\begin{cases}0,&G_{C,\max}^{AoI}(t)=0,\\ \dfrac{G_i^{AoI,h,\mathrm{raw}}(a,t)}{G_{C,\max}^{AoI}(t)},&G_{C,\max}^{AoI}(t)>0.\end{cases}
+\]
+由此有 \(0\le \bar G_i^{AoI,h}(a,t)\le 1\)。
+
+若 \(J_{i,l}^{S,h}\) 来自 ready 队列 \(Q_{i,l}^C(t)\)，则其原始队列积压收益可以定义为
+\[
+G_a^{Q,\mathrm{raw}}(t)=|Q_{i,l}^C(t)|.
+\]
+记当前全部 soft CPU ready 队列的最大长度为
+\[
+Q_{\max}^C(t)=\max_{\tau_j^S\in\mathcal T^S}\max_{\substack{v_{j,k}^S\in V_j^S,x(v_{j,k}^S)=\mathrm{CPU}}}|Q_{j,k}^C(t)|.
+\]
+归一化后的 CPU 队列积压收益定义为
+\[
+G_a^Q(t)=\begin{cases}0,&Q_{\max}^C(t)=0,\\ \dfrac{|Q_{i,l}^C(t)|}{Q_{\max}^C(t)},&Q_{\max}^C(t)>0.\end{cases}
+\]
+
+soft CPU 动作的得分定义为
+\[
+Score_C(a,t)=\omega_A\bar G_i^{AoI,h}(a,t)+\omega_PG_i^{prog,h}(a,t)+\omega_QG_a^Q(t)-\omega_C\bar C_a.
+\]
+其中，\(\bar G_i^{AoI,h}(a,t)\) 表示归一化后的 AoI 改善收益，\(G_i^{prog,h}(a,t)\) 表示该动作对 soft DAG 的进度推进收益，\(G_a^Q(t)\) 表示队列积压缓解收益，\(\bar C_a\) 表示归一化后的 CPU 剩余工作量惩罚。各权重满足
+\[
+\omega_A,\ \omega_P,\ \omega_Q,\ \omega_C\ge 0,
+\]
+用于调节 AoI 改善、进度推进、队列积压和 CPU 工作量之间的权衡。
+
+\subsection{soft FPGA batch 动作得分}
+
+对任意 hard-safe soft FPGA batch 候选动作\(b=(s,k,u_{q_b}^F,\eta_b,\ell_b,\mathcal H_b)\in\mathcal C^{S,F}(t),\)其中，\(v_{s,k}^S\) 为对应的 soft FPGA 节点，\(u_{q_b}^F\) 为目标 RP，\(\eta_b\in{0,1}\) 表示是否需要重新配置，\(\ell_b\) 为 batch 大小，\(\mathcal H_b\) 为 batch 中包含的 soft job 实例编号集合。
+
+该 batch 的配置口占用时间、FPGA 执行时间和完整 RP 占用时间分别为
+\[
+R_b=\eta_b r(v_{s,k}^S),
+\]
+\[
+E_b=\ell_b e(v_{s,k}^S),
+\]
+\[
+C_b=R_b+E_b.
+\]
+
+对于 batch \(b\)，其原始 job-level AoI 改善收益定义为
+\[
+G_b^{AoI,\mathrm{raw}}(t)=\sum_{h\in\mathcal H_b}G_s^{AoI,h,\mathrm{raw}}(b,t),
+\]
+其中，\(G_s^{AoI,h,\mathrm{raw}}(b,t)\) 仅在该 batch 执行完成后能够使 soft job \(J_s^{S,h}\) 完成并更新有效结果时为正。与 CPU 动作类似，原始 FPGA AoI 收益以时间为单位，因此在当前 hard-safe FPGA batch 候选集合内进行归一化。定义
+\[
+G_{F,\max}^{AoI}(t)=\max_{b'\in\mathcal C^{S,F}(t)}G_{b'}^{AoI,\mathrm{raw}}(t).
+\]
+归一化后的 FPGA AoI 改善收益为
+\[
+\bar G_b^{AoI}(t)=\begin{cases}0,&G_{F,\max}^{AoI}(t)=0,\\ \dfrac{G_b^{AoI,\mathrm{raw}}(t)}{G_{F,\max}^{AoI}(t)},&G_{F,\max}^{AoI}(t)>0.\end{cases}
+\]
+因此有 \(0\le \bar G_b^{AoI}(t)\le 1\)。CPU 与 FPGA 的 AoI 收益分别在各自候选集合内归一化，二者不共享归一化分母。
+
+为刻画 batch 对多个 soft DAG jobs 的推进作用，首先定义节点 \(v_{s,k}^S\) 对单个 soft DAG job 的基础进度占比为
+\[
+g_{s,k}^{prog}=\frac{c(v_{s,k}^S)}{\sum_{v_{s,j}^S\in V_s^S}c(v_{s,j}^S)},
+\]
+其中，\(c(v_{s,k}^S)\) 表示节点的工作量。对 FPGA 节点，有
+\[
+c(v_{s,k}^S)=r(v_{s,k}^S)+e(v_{s,k}^S).
+\]
+原有线性 batch 进度收益会使进度项随 \(\ell_b\) 线性增长，从而过度偏向最大 batch。为体现 batching 收益的边际递减特性，定义当前 hard-safe FPGA 候选集合中的最大 batch 大小为
+\[
+B_{\max}(t)=\max_{b'\in\mathcal C^{S,F}(t)}\ell_{b'}.
+\]
+进一步定义 batch-size 收益函数为
+\[
+\phi(\ell_b,t)=\frac{\log(1+\ell_b)}{\log(1+B_{\max}(t))}.
+\]
+由于 \(\ell_b\ge 1\) 且 \(B_{\max}(t)\ge 1\)，有\(0<\phi(\ell_b,t)\le 1.\)
+于是，batch 的进度推进收益定义为
+\[
+\bar G_b^{prog}(t)=g_{s,k}^{prog}\phi(\ell_b,t)=\frac{c(v_{s,k}^S)}{\sum_{v_{s,j}^S\in V_s^S}c(v_{s,j}^S)}\frac{\log(1+\ell_b)}{\log(1+B_{\max}(t))}.
+\]
+该定义仍然鼓励形成较大的 batch，但其收益随 batch 大小增长呈凹函数变化，即 batch 大小增加带来的边际进度收益逐渐降低。当所有候选 batch 的大小均为 1 时，\(B_{\max}(t)=1\)，从而有 \(\phi(1,t)=1\)。
+
+对于 soft FPGA 节点 \(v_{s,k}^S\)，其 ready 队列长度为 \(|Q_{s,k}^F(t)|\)。为了避免 batch size 同时在线性进度项和队列项中被重复奖励，本文将 FPGA 队列积压收益仅定义为对应 ready 队列的积压程度，而不再乘以 batch 大小。
+定义当前 FPGA 候选集合所涉及 ready 队列的最大长度为
+\[
+Q_{\max}^F(t)=\max_{b'\in\mathcal C^{S,F}(t)}|Q_{s',k'}^F(t)|,
+\]
+其中，\(b'\) 对应节点 \(v_{s',k'}^S\)。归一化后的 FPGA 队列积压收益定义为
+\[
+\bar G_b^Q(t)=\begin{cases}0,&Q_{\max}^F(t)=0,\\ \dfrac{|Q_{s,k}^F(t)|}{Q_{\max}^F(t)},&Q_{\max}^F(t)>0.\end{cases}
+\]
+因此，同一个 ready 队列所产生的不同 batch-size 候选具有相同的队列积压收益。batch size 的影响仅通过凹函数 \(\phi(\ell_b,t)\)、实际执行时间和资源占用惩罚体现。
+
+为了体现 bitstream 复用带来的优势，定义 bitstream 复用收益为
+\[
+G_b^{reuse}(t)=\mathbbm{1}[\eta_b=0].
+\]
+
+于是，soft FPGA batch 的得分定义为
+\[
+Score_F(b,t)=\omega_A\bar G_b^{AoI}(t)+\omega_P\bar G_b^{prog}(t)+\omega_Q\bar G_b^Q(t)+\omega_BG_b^{reuse}(t)-\omega_R\bar R_b-\omega_C\bar C_b.
+\]
+其中，\(\omega_B\ge 0\) 表示 bitstream 复用奖励权重，\(\omega_R\ge 0\) 表示配置口占用惩罚权重，\(\bar R_b\) 和 \(\bar C_b\) 分别表示归一化后的配置口占用时间和 RP 连续占用时间：
+\[
+\bar R_b=\frac{R_b}{R_{\max}},\qquad \bar C_b=\frac{C_b}{C_{\max}^F}.
+\]
+其中，\(R_{\max}\) 表示 soft FPGA batch 可能产生的最大配置口占用时间，可定义为
+\[
+R_{\max}=\max_{\tau_i^S\in\mathcal T^S}\max_{\substack{v_{i,l}^S\in V_i^S,x(v_{i,l}^S)=\mathrm{FPGA}}}r(v_{i,l}^S).
+\]
+若所有当前候选 batch 均复用已有 bitstream，则这些候选满足 \(R_b=0\)，但 \(R_{\max}\) 仍由 soft FPGA 节点的最大潜在重配置时间确定。
+\(C_{\max}^F\) 表示 soft FPGA batch 在目标 RP 上可能产生的最大连续不可抢占占用时间。记 \(\ell_{i,l}^{\max}\) 为 soft FPGA 节点 \(v_{i,l}^S\) 在线调度中允许考虑的最大 batch 大小，则定义
+\[
+C_{\max}^F=\max_{\tau_i^S\in\mathcal T^S}\max_{\substack{v_{i,l}^S\in V_i^S\x(v_{i,l}^S)=\mathrm{FPGA}}}\left(r(v_{i,l}^S)+\ell_{i,l}^{\max}e(v_{i,l}^S)\right).
+\]
+若某个 batch 复用目标 RP 上已有的 bitstream，则其实际占用时间 \(C_b\) 中的配置项为 0；上述归一化常数则采用需要重配置时的最坏情况连续占用长度。
+
+\subsection{在线动作选择策略}
+
+在每个 soft 调度选择阶段，在线策略分别从 soft CPU 候选动作集合\(\mathcal C^{S,C}(t)\) 和 hard-safe soft FPGA batch 候选集合\(\mathcal C^{S,F}(t)\) 中选择本时刻实际执行的 soft 动作。
+
+对于 soft CPU，不同 CPU 可以同时执行不同的 soft CPU 节点实例。因此，策略可以为每个当前空闲 CPU 选择至多一个候选动作，但同一个 soft CPU 节点实例在同一时刻最多只能被分配给一个 CPU。
+
+对于 soft FPGA，尽管映射到不同 RP 且无需重构的多个 batch 在资源层面可能具备并行启动条件，多个分别满足 hard-safe 接纳条件的 batch 联合提交后，仍可能对同一 hard job-path 产生累积推迟。若允许一次选择多个 batch，则需要在每次选择后重新计算 hard 调度窗口和剩余 job 级路径安全余量，显著增加在线决策与 hard 调度表重规划的复杂度。因此，本文在策略层引入如下保守约束：\(|A^{S,F}(t)|\le 1.\)即每个 soft 调度选择阶段至多选择并提交一个 soft FPGA batch。该限制属于在线调度策略的设计约束，并不表示平台硬件不支持不同 RP 上的 soft FPGA batch并行执行。已经在此前时刻提交且尚未完成的 soft FPGA batch 仍可在不同 RP 上并行存在。
+
+记 soft 在线调度策略为
+\[
+\Pi^S:\left(\mathcal C^{S,C}(t),\mathcal C^{S,F}(t),\Sigma(t)\right)\longrightarrow\left(A^{S,C}(t),A^{S,F}(t)\right),
+\]
+其中\(A^{S,C}(t)\subseteq\mathcal C^{S,C}(t)\)表示当前时刻选中的 soft CPU 动作集合，而\(A^{S,F}(t)\subseteq\mathcal C^{S,F}(t)\)，\(|A^{S,F}(t)|\le 1\)表示当前时刻选中的 soft FPGA batch 候选集合。
+
+\begin{algorithm}[H]
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\caption{基于安全接纳集合的 soft 在线动作选择策略}
+\label{alg:online_soft_action_selection}
+\begin{algorithmic}[1]
+\REQUIRE 当前时刻 \(t\)，soft CPU 候选动作集合 \(\mathcal C^{S,C}(t)\)，hard-safe soft FPGA batch 候选集合 \(\mathcal C^{S,F}(t)\)，运行时状态 \(\Sigma(t)\)
+\ENSURE soft CPU 动作集合 \(A^{S,C}(t)\)，soft FPGA batch 动作集合 \(A^{S,F}(t)\)
+\STATE \(A^{S,C}(t)\leftarrow\emptyset\)
+\STATE \(A^{S,F}(t)\leftarrow\emptyset\)
+\STATE \(\mathcal C_{\mathrm{rem}}^{S,C}(t)\leftarrow\mathcal C^{S,C}(t)\)
+\FOR{each idle CPU \(u_q^C\in\mathcal U^C\)}
+    \STATE \(\mathcal C_q^{S,C}(t)\leftarrow\{a\in\mathcal C_{\mathrm{rem}}^{S,C}(t)\mid a=(u_q^C,J_{s,k}^{S,h})\}\)
+    \IF{\(\mathcal C_q^{S,C}(t)=\emptyset\)}
+        \STATE continue
+    \ENDIF
+    \STATE \(a_q^*(t)\leftarrow\arg\max_{a\in\mathcal C_q^{S,C}(t)}Score_C(a,t)\)
+    \STATE \(A^{S,C}(t)\leftarrow A^{S,C}(t)\cup\{a_q^*(t)\}\)
+    \STATE Let \(J^*(a_q^*)\) denote the soft CPU node instance selected by \(a_q^*(t)\)
+    \STATE Remove from \(\mathcal C_{\mathrm{rem}}^{S,C}(t)\) all actions that use CPU \(u_q^C\)
+    \STATE Remove from \(\mathcal C_{\mathrm{rem}}^{S,C}(t)\) all actions whose execution object is \(J^*(a_q^*)\)
+\ENDFOR
+\IF{\(\mathcal C^{S,F}(t)\ne\emptyset\)}
+    \STATE \(b^*(t)\leftarrow\arg\max_{b\in\mathcal C^{S,F}(t)}Score_F(b,t)\)
+    \STATE \(A^{S,F}(t)\leftarrow\{b^*(t)\}\)
+\ENDIF
+\RETURN \(A^{S,C}(t),A^{S,F}(t)\)
+\end{algorithmic}
+\end{algorithm}
+
+其中，soft CPU 候选动作 \(a\) 的评分定义为
+\[
+Score_C(a,t)=\omega_A G_a^{AoI}(t)+\omega_P G_a^{prog}(t)+\omega_Q G_a^Q(t)-\omega_C \overline C_a(t),
+\]
+soft FPGA batch 候选 \(b\) 的评分定义为
+\[
+Score_F(b,t)=\omega_A G_b^{AoI}(t)+\omega_P G_b^{prog}(t)+\omega_Q G_b^Q(t)+\omega_B G_b^{reuse}(t)-\omega_R \overline R_b(t)-\omega_C \overline C_b(t).
+\]
+
+当多个 soft CPU 候选动作具有相同评分时，依次按照以下确定性规则进行选择：\(
+\left(Score_C(a,t),-\operatorname{task\_id}(a),-\operatorname{job\_id}(a),-\operatorname{node\_id}(a),-\operatorname{cpu\_id}(a)\right)\)的字典序最大者优先。等价地，在评分相同的情况下，优先选择 task id、job id、node id 和 CPU id 较小的动作。
+当多个 soft FPGA batch 候选具有相同评分时，依次按照以下规则进行选择：\(\left(
+Score_F(b,t),-|b|,-\operatorname{task\_id}(b),-\operatorname{node\_id}(b),-\operatorname{rp\_id}(b)\right)\)的字典序最大者优先。即评分相同时，优先选择 batch size 较大的候选，以提高单次 FPGA 调度的处理吞吐量再优先选择 task id、node id 和目标 RP id较小的候选。
+
+算法输出的 \(A^{S,F}(t)\) 中保存的是被策略选中的、尚未提交的soft FPGA batch 候选。策略本身只负责动作选择，不直接修改 ready 队列、资源占用状态、soft FPGA 调度表或 hard 调度表。若\(A^{S,F}(t)=\{b^*(t)\},\)则运行时提交阶段为 \(b^*(t)\) 分配唯一 batch 标识，并根据当前时刻和soft FPGA 节点参数构造实际提交 batch：
+\[
+\widehat b^*=\left(id_{b^*},s,k,u_{q_{b^*}}^F,\eta_{b^*},\ell_{b^*},\mathcal H_{b^*},t,rf(b^*),f(b^*)\right),
+\]
+其中
+\[
+rf(b^*)=t+\eta_{b^*}r(v_{s,k}^S),
+\]
+\[
+f(b^*)=rf(b^*)+\ell_{b^*}e(v_{s,k}^S).
+\]
+随后，运行时将 \(\widehat b^*\) 加入 soft FPGA 调度表\(\mathscr S^{S,F}(t)\)，更新目标 RP 和必要时的全局配置口占用状态，并以该 batch 为固定占用重新规划未来 hard 调度表。因此，一个 soft 调度选择阶段最多触发一次 soft FPGA batch 提交和一次对应的 hard 调度表重规划。该约束避免了同一阶段内多个 batch 联合提交造成的路径安全余量累积分析，同时保持候选生成、策略选择和运行时提交三个模块之间清晰的职责边界。
+
+\section{运行时状态机}
+\subsection{状态变量}
+定义\(t\)时刻的状态变量：
+\[
+\Sigma(t)=(\mathscr{S}^H(t),\mathscr{S}^{S,F}(t),\mathcal{J}^S(t),Q^C(t),Q^F(t),exe(u_q,t),exe(Rec,t),state(u_q^F,t)).
+\]
+\subsubsection{硬实时任务调度表}
+\(\mathscr{S}^H(t)\)为每个硬实时任务当前考虑的job\(J_i^{H,h}\)组成的调度表，其构成如下所示：
+\[\mathscr{S}^H(t)=\{J_1^{H,h_1}:\{\dots\},\dots,J_{|\tau^H|}^{H,h_{|\tau^H|}}\}:\{\dots\}\}\]
+
+其中每个job\(J_i^{H,h}\)包含两类属性。第一类是节点调度区间。CPU 节点实例表示为
+\(J^{H,h}_{i,l}:\{[x_1,y_1),\dots,[x_o,y_o)\}\)，CPU 的一个节点实例可能产生多个调度区间，是因为 CPU 执行可抢占。当低优先级 CPU 节点执行过程中出现更高优先级 ready 节点时，该低优先级节点被抢占。
+FPGA 节点实例表示为\(J^{H,h}_{i,l}:\{[x,y,z)\}\)，其中 \(x\) 表示配置开始时间，\(y\) 表示配置结束时间，\(z\) 表示执行结束时间。
+
+第二类是路径级安全余量。该余量不是由当前运行时调度表中的 sink 完成时间直接计算得到，而是由前述离线可调度性分析得到的路径响应时间上界初始化而来。具体而言，对 hard task \(\tau_i\) 的任意完整路径 \(p\in\mathcal P_i\)，若离线分析得到路径响应时间上界\(R_i(p)\)，则该路径的初始安全余量定义为\(\Delta(p,t_0)=D_i-R_i(p)\)。该余量表示在已经证明 hard task 可调度的前提下，路径 \(p\) 还可以承受的额外推迟量。当 soft FPGA batch 被接纳并导致 hard 调度表更新后，\((p,\Delta(p,t))\) 会被扣减。也就是说，\((p,\Delta(p,t))\) 是该 hard job 当前仍可承受的剩余安全预算。
+
+因此，\(J_i^{H,h}\)表示为
+\[
+J_i^{H,h}=\left\{\{J_{i,1}^{H,h}:\{\dots\},\dots,J_{i,|V_i|}^{H,h}:\{\dots\}\},
+\{(p_1,\Delta(p_1,t)),\dots,(p_{|\mathcal P_i|},\Delta(p_{|\mathcal P_i|},t))\}\right\}.
+\]
+\subsubsection{软实时FPGA batch调度表}
+\(\mathscr{S}^{S,F}(t)\)为软实时FPGA batch的调度表。我们定义FPGA batch表示为\(b=(i,l,u_{q_b},\eta_b,\ell_b,\mathcal{H}_b)\)，其中，\(i\)为软实时任务编号，\(l\)为batch对应的FPGA节点在\(\tau_i^S\)中的节点编号，\(u_{q_b}\)为映射的FPGA RP，\(\eta_b\)表征当前FPGA batch是否需要在\(u_{q_b}\)上配置后才能执行，\(\ell_b\)表示当前batch包含的FPGA节点实例个数，\(\mathcal{H}_b=\{h_1,\dots,h_{\ell_b}\}\)表示FPGA节点实例所属的job的编号集合。\(\mathscr{S}^{S,F}(t)\)中的每个元素表示为一个三元组\((b,rf(b),f(b))\)，若调度决策时时间为\(t_0\)，则\(rf(b)=t_0+\eta_b\cdot r(v_{i,l})\)，\(f(b)=rf(b)+\ell_b\cdot e(v_{i,l})\)。
+\subsubsection{软实时任务job集合}
+\(\mathcal{J}^S(t)\)表示当前系统中被维护的、已经进入系统但尚未完成也尚未丢弃的 soft job 集合。每个 \(J_i^{S,h}\)维护其尚未 ready 的节点实例及其未完成前驱数量。其中，\(\mathcal{J}_i^S\)由软实时任务\(\tau_i^S\)的job\(J_i^{S,h}\)组成，每个\(J_i^{S,h}\)由已执行完毕的节点个数\(n_i^{S,h}\)和未就绪的节点实例组成，具体表示为：
+\[
+\mathcal{J}_i^S=\{\dots,J_i^{S,h}:n_i^{S,h},\{\dots,(J_{i,l}^{S,h},|\mathrm{pred(J_{i,l}^{S,h})}|),\dots\},\dots\},
+\]
+\(|\mathrm{pred(J_{i,l}^{S,h})}|\)为运行时\(J_{i,l}^{S,h}\)未完成的前继节点的数量，当\(|\mathrm{pred(J_{i,l}^{S,h})}|=0\)时，\(J_{i,l}^{S,h}\)就会被移入对应的软实时节点实例就绪队列。当\(J_i^{S,h}\)的所有节点全部执行完毕时，\(J_i^{S,h}\)会从\(\mathcal{J}_i^S\)中移出。我们控制运行时每个\(\mathcal{J}_i^S\)集合内元素（job个数）上限，也就是说当一个软实时job\(J_i^{S,h}\)到达时，若\(\mathcal{J}_i^S\)中job个数已达上限，则新的\(J_i^{S,h}\)不允许进入。对每个 soft task \(\tau_i^S\)，记其在系统中允许同时维护的最大未完成 job 数量为\(N_i^{S,\max}\)。因此，当 soft job \(J_i^{S,h}\) 在时刻 \(t=a_i^{S,h}\) 到达时，只有在\(|\mathcal J_i^S(t)| < N_i^{S,\max}\)成立时，才进入系统；否则，该 job 不进入 \(\mathcal J_i^S(t)\)，并直接标记为 dropped。
+\subsubsection{软实时节点实例就绪队列}
+\(Q_{i,l}^C(t)\)为软实时CPU节点\(v_{i,l}\)的就绪实例\(J_{i,l}^{S,h}\)（\(|\mathrm{pred(J_{i,l}^{S,h})}|=0\)）组成的队列，其中的每个元素表示为\((J_{i,l}^{S,h},\zeta(J_{i,l}^{S,h}))\)。\(\zeta(J_{i,l}^{S,h})\)表示节点实例\(J_{i,l}^{S,h}\)的剩余执行时间，队列内元素排列顺序按照实例编号\(h\)从小到大排列。
+
+\(Q_{i,l}^F(t)\)为软实时FPGA节点\(v_{i,l}\)的就绪实例\(J_{i,l}^{S,h}\)（\(|\mathrm{pred(J_{i,l}^{S,h})}|=0\)）组成的队列，由于FPGA节点是非抢占式执行的，所以队列的每个元素直接由\(J_{i,l}^{S,h}\)表示，无需记录剩余执行时间，队列内元素排列顺序按照实例编号\(h\)从小到大排列。
+\subsubsection{资源占用情况}
+\(exe(u_q,t)\)表示CPU/RP\(u_q\)上正在执行的节点或batch，如果是CPU\(u_q^C\)，其值可能是\(J_{i,l}^{S,h}\)或\(J_{i,l}^{H,h}\)，如果是RP\(u_q^F\)，其值可能是\(J_{i,l}^{H,h}\)或\(b\)，当没有正在执行的节点或batch时为\(\emptyset\)。
+
+\(exe(Rec,t)\)表示全局配置口上正在执行的节点或batch，其值可能是\(J_{i,l}^{H,h}\)或\(b\)，当没有正在执行的节点或batch时为\(\emptyset\)。
+
+在每个调度时刻，\(exe(u_q,t)\)和\(exe(Rec,t)\)都会先继承上个时刻的取值，然后经过当前时刻的状态转移函数发生变化。
+\subsubsection{FPGA RP功能}
+\(state(u_q^F,t)\)表示 RP\(u_q^F\)在时刻\(t\)当前驻留的 FPGA 功能或 bitstream 类型。若尚未配置有效功能，则为\(\emptyset\)。对 FPGA 节点 \(v_{i,l}\)，定义\(g(v_{i,l})\)为其所需的 FPGA 功能类型。后续判断 soft FPGA batch 是否需要重构时：
+\[
+\eta_b=
+\begin{cases}
+0, & state(u_{q_b}^F,t)=g(v_{i,l}),\\
+1, & state(u_{q_b}^F,t)\ne g(v_{i,l}).
+\end{cases}
+\]
+
+\subsection{事件集合}
+在运行时状态机中，事件表示由当前时刻 \(t\) 与运行时状态变量共同触发的状态变化条件。
+本文将事件集合划分为硬实时任务事件、软实时任务事件：
+\[
+\mathcal E(t)=\mathcal E^H(t)\cup\mathcal E^S(t).
+\]
+
+\subsubsection{硬实时任务事件}
+硬实时任务事件由当前硬实时任务调度表 \(\mathscr S^H(t)\) 触发。对 hard job \(J_i^{H,h}\) 中的节点实例 \(J_{i,l}^{H,h}\)，若其为 CPU 节点，则其调度区间表示为\([x,y)\in J_{i,l}^{H,h}\)。若其为 FPGA 节点，则其调度区间表示为\([x,y,z)\in J_{i,l}^{H,h}\)。
+
+硬实时任务事件集合为
+\[
+\mathcal E^H(t)=\left\{E_{start}^{H,C},E_{finish}^{H,C},E_{start}^{H,F},E_{cfg}^{H,F},E_{finish}^{H,F},E_{job}^H
+\right\}.
+\]
+\paragraph{hard CPU节点开始事件}
+当 hard CPU 节点实例 \(J_{i,l}^{H,h}\) 的某个执行区间在时刻 \(t\) 开始时，触发 hard CPU 节点开始事件：
+\[
+E_{start}^{H,C}(J_{i,l}^{H,h},t).
+\]
+其触发条件为
+\[
+x(v_{i,l})=\mathrm{CPU},\qquad[x,y)\in J_{i,l}^{H,h},\qquad t=x.
+\]
+\paragraph{hard CPU节点结束事件}
+当 hard CPU 节点实例 \(J_{i,l}^{H,h}\) 的某个执行区间在时刻 \(t\) 结束时，触发 hard CPU 节点结束事件：
+\[
+E_{finish}^{H,C}(J_{i,l}^{H,h},t).
+\]
+其触发条件为
+\[
+x(v_{i,l})=\mathrm{CPU},\qquad[x,y)\in J_{i,l}^{H,h},\qquad t=y.
+\]
+\paragraph{hard FPGA节点开始事件}
+当 hard FPGA 节点实例 \(J_{i,l}^{H,h}\) 在时刻 \(t\) 开始配置并占用其目标 RP 时，
+触发 hard FPGA 节点开始事件：
+\[
+E_{start}^{H,F}(J_{i,l}^{H,h},t).
+\]
+其触发条件为
+\[
+x(v_{i,l})=\mathrm{FPGA},\qquad[x,y,z)\in J_{i,l}^{H,h},\qquad t=x.
+\]
+\paragraph{hard FPGA节点配置结束事件}
+当 hard FPGA 节点实例 \(J_{i,l}^{H,h}\) 在时刻 \(t\) 完成配置时，触发 hard FPGA 配置结束事件：
+\[
+E_{cfg}^{H,F}(J_{i,l}^{H,h},t).
+\]
+其触发条件为
+\[
+x(v_{i,l})=\mathrm{FPGA},\qquad[x,y,z)\in J_{i,l}^{H,h},\qquad t=y.
+\]
+\paragraph{hard FPGA节点结束事件}
+当 hard FPGA 节点实例 \(J_{i,l}^{H,h}\) 在时刻 \(t\) 完成 RP 执行时，
+触发 hard FPGA 执行结束事件：
+\[
+E_{finish}^{H,F}(J_{i,l}^{H,h},t).
+\]
+其触发条件为
+\[
+x(v_{i,l})=\mathrm{FPGA},\qquad[x,y,z)\in J_{i,l}^{H,h},\qquad t=z.
+\]
+\paragraph{hard job完成事件}
+当 hard job \(J_i^{H,h}\) 中所有节点实例均已完成，并且该 job 不再包含未完成节点时，
+触发 hard job 完成事件：
+\[
+E_{job}^H(J_i^{H,h},t).
+\]
+其触发条件为
+\[
+J_i^{H,h}=\emptyset.
+\]
+该事件表示需要为 hard task \(\tau_i^H\) 加入下一 job，并触发硬实时任务调度表更新。
+
+\subsubsection{软实时任务事件}
+软实时任务事件描述 soft job 到达、soft CPU 节点执行推进、soft CPU 节点完成、soft FPGA batch配置结束事件、soft FPGA batch结束事件以及soft job 完成等状态变化。
+软实时任务事件集合为
+\[
+\mathcal E^S(t)=\left\{E_{arr}^S,E_{exe}^{S,C},E_{finish}^{S,C},E_{cfg}^{S,F},E_{finish}^{S,F},E_{job}^S
+\right\}.
+\]
+\paragraph{soft job 到达事件}
+对 soft task \(\tau_i^S\)，其第 \(h\) 个 job 的到达时刻为\(a_i^{S,h}=\phi_i^S+(h-1)T_i^S\)。当运行时时刻 \(t\)满足\(t=a_i^{S,h}\)，触发 soft job 到达事件：
+\[
+E_{arr}^S(J_i^{S,h},t).
+\]
+若\(J_i^{S,h}\)到达时其所属的\(\mathcal{J}_i^S\)超过了容量上限，则不准予进入。
+\paragraph{soft CPU 节点执行推进事件}
+若某个 soft CPU 节点实例 \(J_{i,l}^{S,h}\) 在时刻 \(t\) 正在 CPU \(u_q^C\) 上执行，则触发 soft CPU 节点执行推进事件：
+\[
+E_{exe}^{S,C}(J_{i,l}^{S,h},t).
+\]
+其触发条件为
+\[
+exe(u_q^C,t)=J_{i,l}^{S,h}.
+\]
+该事件表示该 soft CPU 节点在当前离散时间片内执行一个单位时间，其剩余执行时间 \(\zeta(J_{i,l}^{S,h})\) 将减少 1。
+\paragraph{soft CPU 节点完成事件}
+当 soft CPU 节点实例 \(J_{i,l}^{S,h}\) 的剩余执行时间变为 0 时，触发 soft CPU 节点完成事件：
+\[
+E_{finish}^{S,C}(J_{i,l}^{S,h},t).
+\]
+其触发条件为
+\[
+\zeta(J_{i,l}^{S,h})=0.
+\]
+\paragraph{soft FPGA batch配置结束事件}
+当 soft FPGA batch \(b\) 在时刻 \(t\) 完成配置时，触发 soft FPGA batch 配置结束事件：
+\[
+E_{cfg}^{S,F}(b,t).
+\]
+其触发条件为
+\[
+(b,rf(b),f(b))\in\mathscr S^{S,F}(t),\qquad t=rf(b).
+\]
+若 \(\eta_b=0\)，则该 batch 不需要配置，此时可令 \(rf(b)=t_0\)，
+因此不产生实际的配置口占用。
+\paragraph{soft FPGA batch结束事件}
+当 soft FPGA batch \(b\) 在时刻 \(t\) 完成执行时，
+触发 soft FPGA batch 执行结束事件：
+\[
+E_{finish}^{S,F}(b,t).
+\]
+其触发条件为
+\[
+(b,rf(b),f(b))\in\mathscr S^{S,F}(t),\qquad t=f(b).
+\]
+\paragraph{soft job 完成事件}
+当 soft job \(J_i^{S,h}\) 中所有节点均已完成时，
+触发 soft job 完成事件：
+\[
+E_{job}^S(J_i^{S,h},t).
+\]
+若使用已完成节点计数 \(n_i^{S,h}(t)\)，其触发条件为
+\[
+n_i^{S,h}(t)=|V_i^S|.
+\]
+该事件表示 soft job \(J_i^{S,h}\) 完成，可以用于更新 soft task 的 AoI 或时效收益状态。
+
+\subsection{动作集合}
+
+事件集合 \(\mathcal E(t)\) 表示由当前时刻 \(t\) 和运行时状态变量自动触发的状态变化；与之不同，动作集合表示调度器在当前状态下主动做出的调度决策。在每个调度时刻，调度器首先根据当前 ready 队列、资源状态以及 hard-safe admission 条件从候选动作中选择实际执行的动作集合。本文将选定后的动作集合记为
+\[
+A(t)=A^{S,C}(t)\cup A^{S,F}(t).
+\]
+其中，\(A^{S,C}(t)\) 表示当前时刻已经选定的 soft CPU 节点执行动作集合，\(A^{S,F}(t)\) 表示当前时刻已经选定的 soft FPGA batch 提交动作集合。具体候选动作的生成方式、评分函数以及动作选择策略将在后续在线调度目标中进一步定义；本节只给出动作的形式及其在状态转移中的含义。
+
+\subsubsection{软实时 CPU 节点选择动作}
+
+soft CPU 节点选择动作表示：调度器选择某个 soft CPU 节点实例在指定 CPU 上执行。对 CPU \(u_q^C\)，一个 soft CPU 动作表示为
+\[
+a^{S,C}(t)=(u_q^C,J_{i,l}^{S,h}),
+\]
+其含义是在时刻 \(t\) 将 soft CPU 节点实例 \(J_{i,l}^{S,h}\) 调度到 CPU \(u_q^C\) 上执行。
+因此，当前时刻选定的 soft CPU 动作集合可写为
+\[
+A^{S,C}(t)=\{a_1^{S,C}(t),a_2^{S,C}(t),\dots\}.
+\]
+
+\subsubsection{软实时 FPGA batch 选择动作}
+
+soft FPGA batch 选择动作表示：调度器将若干个 soft FPGA ready 节点实例组成 batch，并将该 batch 提交到某个 FPGA RP 上执行。一个 soft FPGA batch 动作表示为
+\[
+b(t)=(i,l,u_{q_b}^F,\eta_b,\ell_b,\mathcal H_b),
+\]
+其中 \(i\) 表示 soft task 编号，\(l\) 表示 soft FPGA 节点编号，\(u_{q_b}^F\) 表示目标 RP，\(\mathcal H_b\) 表示被选入 batch 的 job 实例编号集合，
+\[
+\ell_b=|\mathcal H_b|.
+\]
+当前阶段采用 FIFO 规则，因此 \(\mathcal H_b\) 由 \(Q_{i,l}^F(t)\) 中实例编号最小的\(\ell_b\) 个 ready 实例组成。batch 是否需要重新配置由目标 RP 当前驻留功能决定：
+\[
+\eta_b=
+\begin{cases}
+0, & state(u_{q_b}^F,t)=g(v_{i,l}),\\
+1, & state(u_{q_b}^F,t)\ne g(v_{i,l}).
+\end{cases}
+\]
+
+当前时刻选定的 soft FPGA batch 动作集合可写为
+\[
+A^{S,F}(t)=\{b_1(t),b_2(t),\dots\}.
+\]
+本文默认 \(A^{S,F}(t)\) 已经由在线调度策略选定，并且满足资源互斥与
+hard-safe admission 条件。也就是说，同一时刻不会有两个 batch 使用同一个 RP，
+且若某个 batch 需要重新配置，则全局配置口在该 batch 提交时可用。
+
+对于任意\(b(t)=(i,l,u_{q_b}^F,\eta_b,\ell_b,\mathcal H_b)\in A^{S,F}(t),\)其配置口占用时间和完整 RP 占用时间分别为\(R_b=\eta_b r(v_{i,l}),\qquad C_b=R_b+\ell_b e(v_{i,l}).\)若该 batch 在当前时刻 \(t\) 被提交，则其配置结束时间和执行结束时间分别为\(rf(b)=t+R_b,\qquad f(b)=t+C_b.\)
+
+\subsection{运行时状态初始化}
+
+在给出运行时状态转移之前，首先说明初始状态
+\[
+\Sigma(0)=(\mathscr S^H(0),\mathscr S^{S,F}(0),\mathcal J^S(0),Q^C(0),Q^F(0),exe(u_q,0),exe(Rec,0),state(u_q^F,0))
+\]
+的构造方式。
+
+除硬实时调度表 \(\mathscr S^H(0)\) 外，其余运行时状态变量均可以直接初始化为空。
+具体而言，初始时刻尚未有 soft job 进入系统，因此
+\[
+\mathcal J^S(0)=\emptyset,\qquad Q^C(0)=\emptyset,\qquad Q^F(0)=\emptyset.
+\]
+初始时刻尚未提交 soft FPGA batch，因此
+\[
+\mathscr S^{S,F}(0)=\emptyset.
+\]
+所有 CPU、FPGA RP 以及全局配置口的运行时占用状态初始化为
+\[
+exe(u_q,0)=\emptyset,\qquad \forall u_q\in \mathcal U^C\cup\mathcal U^F,
+\]
+\[
+exe(Rec,0)=\emptyset.
+\]
+对于每个 FPGA RP \(u_q^F\)，其初始驻留功能由平台初始配置给定；若系统启动时该 RP 尚未配置有效功能，则记为
+\[
+state(u_q^F,0)=\emptyset.
+\]
+
+因此，运行时初始化的关键在于生成初始硬实时调度表 \(\mathscr S^H(0)\)。本文将该过程视为对通用静态 hard 调度表生成算法的一次调用。该算法使用临时事件表、临时 ready 队列和临时资源占用变量完成初始 hard job 的调度规划，并将得到的节点执行区间写入 \(\mathscr S^H(0)\)。
+
+记硬实时任务 \(\tau_i^H\) 的第一个 job 释放时刻为\(a_i^{H,1}=\phi_i^H\)，若未显式给出硬实时任务初始相位，则默认\(\phi_i^H=0\)。在初始化阶段，对每个硬实时任务 \(\tau_i^H\)，创建其第一个 hard job\(J_i^{H,1}\)，该 job 中节点实例记为 \(J_{i,l}^{H,1}\)。同时，为该 job 中每条路径\(p\in\mathcal P_i\) 初始化 job 级路径安全余量：
+\[
+\Delta_i^1(p,0)\leftarrow\Delta_i^{base}(p),\qquad p\in\mathcal P_i.
+\]
+其中，\(\Delta_i^{base}(p)\) 由前文离线 hard 响应时间分析给出，即
+\[
+\Delta_i^{base}(p)=D_i^H-\widehat R_i^H(p).
+\]
+
+为避免与运行时状态变量混淆，初始化 hard 调度表时使用以下临时变量：
+\[
+\widehat{\mathscr T},\qquad\widehat Q^H(u_q),\qquad\widehat{exe}(u_q),\qquad\widehat{exe}(Rec).
+\]
+其中，\(\widehat{\mathscr T}\) 为临时 hard 事件表，其元素为 \((time,event)\)；\(\widehat Q^H(u_q)\) 为临时 hard ready 队列；\(\widehat{exe}(u_q)\) 和 \(\widehat{exe}(Rec)\) 为临时资源占用状态。
+这些变量只用于生成初始 hard 调度表，不作为运行时状态的一部分保留。
+
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\begin{algorithm}[H]
+    \caption{通用静态 hard 调度表生成算法}
+    \begin{algorithmic}[1]
+        \REQUIRE 临时时间事件列表 \(\widehat{\mathscr T}\)；
+        临时 hard 就绪队列 \(\widehat Q(u_q)\)；
+        临时资源占用状态 \(\widehat{exe}(u_q)\)、\(\widehat{exe}(Rec)\)；
+        hard 调度表 \(\mathscr S^H\)；
+        起始时间 \(t_0\)
+        \ENSURE 更新后的 hard 调度表 \(\mathscr S^H\)
+
+        \STATE \(t'\leftarrow t_0\)
+
+        \WHILE{\(\widehat{\mathscr T}\ne\emptyset\)}
+            \STATE 从 \(\widehat{\mathscr T}\) 中取出 time 最小的所有元素，记其时刻为 \(t_{now}\)，事件集合为 \(\widehat{\mathscr E}\)
+            \STATE \(t'\leftarrow t_{now}\)
+
+            \FOR{\(e\in\widehat{\mathscr E}\)}
+                \IF{\(e=A(Rec)\)}
+                    \STATE \(\widehat{exe}(Rec)\leftarrow\emptyset\)
+                \ENDIF
+
+                \IF{\(e=A(J_i^{H,h})\)}
+                    \FOR{\(J_{i,l}^{H,h}\in J_i^{H,h}\)}
+                        \IF{\(\mathrm{pred}(J_{i,l}^{H,h})=\emptyset\)}
+                            \IF{\(x(v_{i,l})=\mathrm{CPU}\)}
+                                \STATE \(\widehat{\zeta}(J_{i,l}^{H,h})\leftarrow c(v_{i,l})\)
+                                \STATE \(\widehat Q(\gamma(v_{i,l}))\leftarrow\widehat Q(\gamma(v_{i,l}))\cup
+                                \{(J_{i,l}^{H,h},\widehat{\zeta}(J_{i,l}^{H,h}))\}\)
+                            \ELSE
+                                \STATE \(\widehat Q(\gamma(v_{i,l}))\leftarrow\widehat Q(\gamma(v_{i,l}))\cup\{J_{i,l}^{H,h}\}\)
+                            \ENDIF
+                        \ENDIF
+                    \ENDFOR
+                \ENDIF
+
+                \IF{\(e=F(J_{i,l}^{H,h})\)}
+                    \STATE \(\widehat{exe}(\gamma(v_{i,l}))\leftarrow\emptyset\)
+                    \IF{\(J_{i,l}^{H,h}\notin \widehat Q(\gamma(v_{i,l}))\)}
+                        \FOR{\(J_{i,q}^{H,h}\in succ(J_{i,l}^{H,h})\)}
+                            \STATE \(\mathrm{pred}(J_{i,q}^{H,h})\leftarrow\mathrm{pred}(J_{i,q}^{H,h})\setminus\{J_{i,l}^{H,h}\}\)
+                            \IF{\(\mathrm{pred}(J_{i,q}^{H,h})=\emptyset\)}
+                                \IF{\(x(v_{i,q})=\mathrm{CPU}\)}
+                                    \STATE \(\widehat{\zeta}(J_{i,q}^{H,h})\leftarrow c(v_{i,q})\)
+                                    \STATE \(\widehat Q(\gamma(v_{i,q}))\leftarrow\widehat Q(\gamma(v_{i,q}))\cup\{(J_{i,q}^{H,h},\widehat{\zeta}(J_{i,q}^{H,h}))\}\)
+                                \ELSE
+                                    \STATE \(\widehat Q(\gamma(v_{i,q}))\leftarrow\widehat Q(\gamma(v_{i,q}))\cup\{J_{i,q}^{H,h}\}\)
+                                \ENDIF
+                            \ENDIF
+                        \ENDFOR
+                    \ENDIF
+                \ENDIF
+
+                \IF{\(e=F(b)\)}
+                    \STATE 令 \(b=(i,l,u_{q_b},\eta_b,\ell_b,\mathcal H_b)\)
+                    \STATE \(\widehat{exe}(u_{q_b}^F)\leftarrow\emptyset\)
+                \ENDIF
+            \ENDFOR
+
+            \FOR{\(u_q^C\in\mathcal U^C\)}
+                \IF{\(\widehat{exe}(u_q^C)\ne\emptyset\text{ 且 }\widehat Q(u_q^C)\text{中存在优先级更高的 hard CPU 节点}\)}
+                    \STATE 设 \(\widehat{exe}(u_q^C)=J_{i,l}^{H,h}\)
+                    \STATE 计算 \(J_{i,l}^{H,h}\) 的剩余执行时间 \(\widehat{\zeta}(J_{i,l}^{H,h})\)
+                    \STATE \(\widehat Q(u_q^C)\leftarrow
+                    \widehat Q(u_q^C)\cup\{(J_{i,l}^{H,h},\widehat{\zeta}(J_{i,l}^{H,h}))\}\)
+                    \STATE 从 \(\widehat{\mathscr T}\) 中删除 \(J_{i,l}^{H,h}\) 原完成事件
+                    \STATE 将 \(\mathscr S^H\) 中 \(J_{i,l}^{H,h}\) 最后一个 CPU 区间截断到 \(t'\)
+                    \STATE \(\widehat{exe}(u_q^C)\leftarrow\emptyset\)
+                \ENDIF
+
+                \IF{\(\widehat{exe}(u_q^C)=\emptyset\text{ 且 }\widehat Q(u_q^C)\ne\emptyset\)}
+                    \STATE 从 \(\widehat Q(u_q^C)\) 中取出优先级最高的 hard CPU 节点 \(J_{i,l}^{H,h}\)
+                    \STATE \(\widehat{exe}(u_q^C)\leftarrow J_{i,l}^{H,h}\)
+                    \STATE 往 \(\mathscr S^H\) 中 \(J_{i,l}^{H,h}\) 加入 CPU 区间\([t',t'+\widehat{\zeta}(J_{i,l}^{H,h}))\)
+                    \STATE \(\widehat{\mathscr T}\) add\((t'+\widehat{\zeta}(J_{i,l}^{H,h}),F(J_{i,l}^{H,h}))\)
+                \ENDIF
+            \ENDFOR
+
+            \IF{\(\widehat{exe}(Rec)=\emptyset\)}
+                \STATE 构造当前可提交的 hard FPGA 节点集合\(\widehat{\mathcal E}_F^H(t')=\left\{J_{i,l}^{H,h}\middle|
+                \begin{array}{l}
+                J_{i,l}^{H,h}\in\widehat Q(\gamma(v_{i,l})),\\
+                x(v_{i,l})=\mathrm{FPGA},\\
+                \widehat{exe}(\gamma(v_{i,l}))=\emptyset
+                \end{array}\right\}.
+                \)
+                \IF{\(\widehat{\mathcal E}_F^H(t')\ne\emptyset\)}
+                    \STATE 选择全局优先级最高的 hard FPGA 节点\(J_{i^\star,l^\star}^{H,h}=\arg\min_{J_{i,l}^{H,h}\in\widehat{\mathcal E}_F^H(t')}\pi_i\)
+                    \STATE 令 \(u_{q^\star}^F=\gamma(v_{i^\star,l^\star})\)
+                    \STATE \(\widehat Q(u_{q^\star}^F)\leftarrow\widehat Q(u_{q^\star}^F)\backslash \{J_{i^\star,l^\star}^{H,h}\}\)
+                    \STATE \(\widehat{exe}(u_{q^\star}^F)\leftarrow J_{i^\star,l^\star}^{H,h}\)
+                    \STATE \(\widehat{exe}(Rec)\leftarrow J_{i^\star,l^\star}^{H,h}\)
+                    \STATE 往 \(\mathscr S^H\) 中 \(J_{i^\star,l^\star}^{H,h}\) 加入 FPGA 区间\([t',t'+r(v_{i^\star,l^\star}),t'+c(v_{i^\star,l^\star}))\)
+                    \STATE \(\widehat{\mathscr T}\) add\((t'+r(v_{i^\star,l^\star}),A(Rec))\)
+                    \STATE \(\widehat{\mathscr T}\) add\((t'+c(v_{i^\star,l^\star}),F(J_{i^\star,l^\star}^{H,h}))\)
+                \ENDIF
+            \ENDIF
+        \ENDWHILE
+    \end{algorithmic}
+    \label{alg:static-hard-schedule-generation}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\renewcommand{\algorithmicrequire}{\textbf{输入:}}
+\renewcommand{\algorithmicensure}{\textbf{输出:}}
+\caption{运行时状态初始化算法}
+\label{alg:runtime_initialization}
+\begin{algorithmic}[1]
+\REQUIRE 硬实时任务集合 \(\mathcal T^H\)，软实时任务集合 \(\mathcal T^S\)，
+平台资源集合 \(\mathcal U^C,\mathcal U^F,Rec\)，任务级基础路径安全余量
+\(\Delta_i^{base}(p)\)
+\ENSURE 初始运行时状态 \(\Sigma(0)\)
+
+\STATE \(\mathscr S^{S,F}(0)\leftarrow\emptyset\)
+\STATE \(\mathcal J^S(0)\leftarrow\emptyset\)
+\STATE \(Q^C(0)\leftarrow\emptyset\)
+\STATE \(Q^F(0)\leftarrow\emptyset\)
+
+\FOR{每个资源 \(u_q\in\mathcal U^C\cup\mathcal U^F\)}
+    \STATE \(exe(u_q,0)\leftarrow\emptyset\)
+\ENDFOR
+\STATE \(exe(Rec,0)\leftarrow\emptyset\)
+
+\FOR{每个 FPGA RP \(u_q^F\in\mathcal U^F\)}
+    \STATE 根据平台初始配置初始化 \(state(u_q^F,0)\)
+    \IF{\(u_q^F\) 初始无有效驻留功能}
+        \STATE \(state(u_q^F,0)\leftarrow\emptyset\)
+    \ENDIF
+\ENDFOR
+
+\STATE \(\widehat{\mathscr T}\leftarrow\emptyset\)
+\FOR{每个资源 \(u_q\in\mathcal U^C\cup\mathcal U^F\)}
+    \STATE \(\widehat Q^H(u_q)\leftarrow\emptyset\)
+    \STATE \(\widehat{exe}(u_q)\leftarrow\emptyset\)
+\ENDFOR
+\STATE \(\widehat{exe}(Rec)\leftarrow\emptyset\)
+
+\STATE \(\mathscr S^H(0)\leftarrow\emptyset\)
+
+\FOR{每个 hard task \(\tau_i^H\in\mathcal T^H\)}
+    \STATE 创建初始 hard job \(J_i^{H,1}\)
+    \STATE 将 \(J_i^{H,1}\) 加入 \(\mathscr S^H(0)\)
+    \FOR{每个节点 \(v_{i,l}^H\in V_i^H\)}
+        \STATE 创建节点实例 \(J_{i,l}^{H,1}\)
+        \STATE 初始化其未完成前驱集合
+        \STATE 在 \(\mathscr S^H(0)\) 中为 \(J_{i,l}^{H,1}\) 创建空调度区间
+    \ENDFOR
+    \FOR{每条路径 \(p\in\mathcal P_i\)}
+        \STATE 初始化 job 级路径安全余量：\(\Delta_i^1(p,0)\leftarrow \Delta_i^{base}(p)\)
+        \STATE 将 \((p,\Delta_i^1(p,0))\) 记录到 \(J_i^{H,1}\) 的路径安全余量表中
+    \ENDFOR
+    \STATE 将初始 hard job 到达事件加入临时事件表：\(\widehat{\mathscr T}\leftarrow\widehat{\mathscr T}\cup\{(a_i^{H,1},A(J_i^{H,1}))\}\)
+\ENDFOR
+
+\STATE 调用算法~\ref{alg:static-hard-schedule-generation} 生成初始 hard 调度表：\(\mathscr S^H(0)\leftarrow\text{算法~\ref{alg:static-hard-schedule-generation}}\left(\widehat{\mathscr T},\widehat Q^H,\widehat{exe},\widehat{exe}(Rec),\mathscr S^H(0),0\right)\)
+
+\RETURN \(\Sigma(0)=(\mathscr S^H(0),\mathscr S^{S,F}(0),\mathcal J^S(0),Q^C(0),Q^F(0),exe(u_q,0),exe(Rec,0),state(u_q^F,0)).\)
+\end{algorithmic}
+\end{algorithm}
+
+需要说明的是，算法~\ref{alg:runtime_initialization} 中的
+\(\widehat{\mathscr T}\)、\(\widehat Q^H\)、\(\widehat{exe}\) 和
+\(\widehat{exe}(Rec)\) 均为初始化 hard 调度表时使用的临时变量。
+它们与运行时状态变量 \(Q^C(t)\)、\(Q^F(t)\)、\(exe(u_q,t)\) 和
+\(exe(Rec,t)\) 不同。初始化完成后，运行时状态只保留
+\(\mathscr S^H(0)\) 中预测得到的 hard 节点调度区间以及每个 hard job 携带的
+job 级路径安全余量。
+
+若某个 hard 节点的执行区间从 \(t=0\) 开始，则该节点的实际资源占用将在后续
+\(F_{\mathrm{exec}}\) 调度表推进阶段根据 \(\mathscr S^H(0)\) 中的开始事件写入
+\(exe(\cdot,0)\)。因此，初始化阶段不需要手动将这些节点写入运行时
+\(exe(\cdot,0)\)，只需要保证初始 hard 调度表中已经包含对应的调度区间。
+
+\subsection{状态转移规则与阶段转移函数}
+对任意事件或动作 \(o\)，其转移规则统一写作
+\[
+\mathcal R_o:\quad o\in\mathcal E(t)\cup A(t) \Rightarrow \Sigma'(t)=F_o(\Sigma(t)).
+\]
+其中，若 \(o\) 为事件，则其触发条件已在事件集合定义中给出；若 \(o\) 为动作，则其可行条件已在动作集合定义中给出。因此，转移规则部分不再重复事件触发条件或动作可行条件，而重点描述该事件或动作对运行时状态变量的更新。未被显式更新的状态变量默认保持不变。
+
+由于同一运行时时刻 \(t\) 可能同时触发多个事件，本文将一个时刻内的运行时更新划分为若干阶段，分别为调度表推进阶段（对应阶段转移函数\(F_{exec}\)）、硬实时 job 更新阶段（对应阶段转移函数\(F_{renew}^H\)）、软实时 job 到达阶段（对应阶段转移函数\(F_{arr}^S\)）、软实时调度选择阶段（对应阶段转移函数\(F_{sel}^S\)）、软实时 CPU 推进阶段（对应阶段转移函数\(F_{cpu}^S\)）。更新阶段每个阶段处理一类事件或动作，并产生一个中间状态。记
+\[
+\Sigma_0(t)=\Sigma(t).
+\]
+\subsubsection{调度表推进阶段}
+首先执行调度表推进阶段：
+\[
+\Sigma_1(t)=F_{\mathrm{exec}}(\Sigma_0(t),\mathcal E_{\mathrm{exec}}(t)).
+\]
+其中
+\[
+\mathcal E_{\mathrm{exec}}(t)=\left\{E_{start}^{H,C},E_{finish}^{H,C},E_{start}^{H,F},E_{cfg}^{H,F},E_{finish}^{H,F},E_{cfg}^{S,F},E_{finish}^{S,F},E_{job}^S\right\}
+\]
+表示由 hard 调度表 \(\mathscr S^H(t)\) 和 soft FPGA batch 调度表
+\(\mathscr S^{S,F}(t)\) 在时刻 \(t\) 触发的执行推进事件。
+
+该阶段的作用是根据已经安排好的执行区间更新资源占用状态，包括占用CPU、占用配置口、占用FPGA RP、释放 CPU、释放配置口、释放 FPGA RP、删除已经完成的执行区间、更新 RP 上驻留的 FPGA 功能、以及在 soft FPGA batch完成后推进对应 soft job 的后继节点 ready 状态等。
+
+为了防止\(t\) 触发的开始类事件和结束类事件前后反复修改状态变量造成错误，我们把这一阶段又细分为三层。第一层是节点结束事件，事件类型为\(E_{finish}^{H,C}\)、\(E_{cfg}^{H,F}\)、\(E_{finish}^{H,F}\)、\(E_{cfg}^{S,F}\)、\(E_{finish}^{S,F}\)，这些事件实现的状态转移主要是资源的释放和执行区间的删除；第二层是软实时job结束事件，事件类型为\(E_{job}^S\)；第三层是 hard 调度表上节点执行开始事件，事件类型为\(E_{start}^{H,C}\)和\(E_{start}^{H,F}\)，这些事件改变的主要是资源的占用状态。
+
+在第一层，需要遍历\(\mathscr{S}^H(t)\)和\(\mathscr{S}^{S,F}(t)\)中的所有硬实时节点实例的首个调度区间（因为CPU可能有多个调度区间），完成可能发生的\(E_{finish}^{H,C}\)、\(E_{cfg}^{H,F}\)、\(E_{finish}^{H,F}\)事件下的状态转移。
+
+\paragraph{\(E_{finish}^{H,C}\)事件的转移规则}
+以事件\(E_{finish}^{H,C}(J_{i,l}^{H,h},t)\)为例，当事件触发时当前时刻\(t\)等于\(\mathscr{S}^H(t)\)中该节点实例当前剩余执行区间中第一个区间\([x,y)\)的\(y\)值。其转移规则\(\mathcal{R}_{finish}^{H,C}\)对运行时状态变量的更新包括：（1）从\(\mathscr{S}^H(t)\)中删除该执行区间，即\(\mathscr{S}^H(t)[J_i^{H,h}][J_{i,l}^{H,h}]\leftarrow\mathscr{S}^H(t)[J_i^{H,h}][J_{i,l}^{H,h}]\backslash\{(x,y]\}\)；（2）若\(J_{i,l}^{H,h}\)的执行区间为空，从\(\mathscr{S}^H(t)\)中删除该节点实例，即\(\mathscr{S}^H(t)[J_i^{H,h}]\leftarrow\mathscr{S}^H(t)[J_i^{H,h}]\backslash\{[J_{i,l}^{H,h}]\}\)；（3）将\(J_{i,l}^{H,h}\)所在处理器的执行状态置为空，即\(exe(\gamma(v_{i,l}),t)\leftarrow\emptyset\)。
+\paragraph{\(E_{cfg}^{H,F}\)事件的转移规则}
+以事件\(E_{cfg}^{H,F}(J_{i,l}^{H,h},t)\)为例，当事件触发时当前时刻\(t\)等于\(\mathscr{S}^H(t)\)中该FPGA节点实例执行区间\([x,y,z)\)的配置结束时刻\(y\)。其转移规则\(\mathcal{R}_{cfg}^{H,F}\)对运行时状态变量的更新为：（1）释放全局配置口，即\(exe(Rec,t)\leftarrow\emptyset\)。
+\paragraph{\(E_{finish}^{H,F}\)事件的转移规则}
+以事件\(E_{finish}^{H,F}(J_{i,l}^{H,h},t)\)为例，当事件触发时当前时刻\(t\)等于\(\mathscr{S}^H(t)\)中该FPGA节点实例执行区间\([x,y,z)\)的执行结束时刻\(z\)。其转移规则\(\mathcal{R}_{finish}^{H,F}\)对运行时状态变量的更新包括：（1）由于该FPGA节点实例已经完成配置和RP执行，从\(\mathscr{S}^H(t)\)中删除该节点实例，即\(\mathscr{S}^H(t)[J_i^{H,h}]\leftarrow\mathscr{S}^H(t)[J_i^{H,h}]\backslash\{J_{i,l}^{H,h}\}\)；（2）将该节点实例所在RP的执行状态置为空，即\(exe(\gamma(v_{i,l}),t)\leftarrow\emptyset\)。
+\paragraph{\(E_{cfg}^{S,F}\)事件的转移规则}
+以事件\(E_{cfg}^{S,F}(b,t)\)为例，其中\(b=(i,l,u_{q_b},\eta_b,\ell_b,\mathcal H_b)\)，当事件触发时当前时刻\(t\)等于\(\mathscr{S}^{S,F}(t)\)中该soft FPGA batch三元组\((b,rf(b),f(b))\)的配置结束时刻\(rf(b)\)。其转移规则\(\mathcal{R}_{cfg}^{S,F}\)对运行时状态变量的更新为释放全局配置口，即\(exe(Rec,t)\leftarrow\emptyset\)。
+\paragraph{\(E_{finish}^{S,F}\)事件的转移规则}
+以事件\(E_{finish}^{S,F}(b,t)\)为例，其中\(b=(i,l,u_{q_b},\eta_b,\ell_b,\mathcal H_b)\)，当事件触发时当前时刻\(t\)等于\(\mathscr{S}^{S,F}(t)\)中该soft FPGA batch三元组\((b,rf(b),f(b))\)的执行结束时刻\(f(b)\)。其转移规则\(\mathcal{R}_{finish}^{S,F}\)对运行时状态变量的更新包括：
+（1）从\(\mathscr{S}^{S,F}(t)\)中删除该batch，即\(\mathscr{S}^{S,F}(t)\leftarrow\mathscr{S}^{S,F}(t)\backslash\{(b,rf(b),f(b))\}\)；
+（2）释放该batch占用的目标RP，即\(exe(u_{q_b}^{F},t)\leftarrow\emptyset\)；
+（3）对于任意\(h\in\mathcal H_b\)，节点实例\(J_{i,l}^{S,h}\)完成执行，因此更新其所属soft job的已完成节点数量，即\(n_i^{S,h}\leftarrow n_i^{S,h}+1\)。同时，对于\(v_{i,l}\)的每个后继节点\(v_{i,l'}\)，更新其未完成前驱数量，即\(|\mathrm{pred}(J_{i,l'}^{S,h})|\leftarrow|\mathrm{pred}(J_{i,l'}^{S,h})|-1\)；
+（4）若更新后满足\(|\mathrm{pred}(J_{i,l'}^{S,h})|=0\)，则将\((J_{i,l'}^{S,h},|\mathrm{pred}(J_{i,l'}^{S,h})|)\)从\(J_i^{S,h}\)维护的未就绪节点集合中移出，并根据节点类型将其加入对应的软实时节点实例就绪队列，若\(x(v_{i,l'})=\mathrm{CPU}\)，则\(Q_{i,l'}^C(t)\leftarrow Q_{i,l'}^C(t)\cup\{(J_{i,l'}^{S,h},\zeta(J_{i,l'}^{S,h}))\}\)，若\(x(v_{i,l'})=\mathrm{FPGA}\)，则\(Q_{i,l'}^F(t)\leftarrow Q_{i,l'}^F(t)\cup\{J_{i,l'}^{S,h}\}\)。
+
+在第二层，需要遍历\(\mathcal{J}^S(t)\)，从中删去已经执行完毕的软实时job。
+\paragraph{\(E_{job}^{S}\)事件的转移规则}
+以事件\(E_{job}^{S}(J_i^{S,h},t)\)为例，当事件触发时说明soft job \(J_i^{S,h}\)中的所有节点实例均已执行完毕，即\(n_i^{S,h}=|V_i^S|\)。其转移规则\(\mathcal{R}_{job}^{S}\)对运行时状态变量的更新包括：（1）从\(\mathcal{J}_i^S(t)\)中删除该soft job，即\(\mathcal{J}_i^S(t)\leftarrow\mathcal{J}_i^S(t)\backslash\{J_i^{S,h}\}\)；（2）根据该soft job的完成情况更新对应soft task的时效收益或AoI状态。具体而言，若该job的释放时刻\(a_i^{S,h}\)晚于当前已采纳的最新soft job释放时刻，则将该job作为新的有效输出，并更新soft task \(\tau_i^S\)的最新结果时间\(u_i(t)\)；否则，该job虽然完成，但不更新soft task的最新有效结果。
+
+在第三层，需要遍历\(\mathscr{S}^H(t)\)中的所有硬实时节点实例的首个调度区间（因为CPU可能有多个调度区间），完成可能发生的\(E_{start}^{H,C}\)和\(E_{start}^{H,F}\)事件下的状态转移。
+\paragraph{\(E_{start}^{H,C}\)事件的转移规则}
+以事件\(E_{start}^{H,C}(J_{i,l}^{H,h},t)\)为例，当事件触发时当前时刻\(t\)等于\(\mathscr{S}^H(t)\)中该hard CPU节点实例当前剩余执行区间中第一个区间\([x,y)\)的开始时刻\(x\)。其转移规则\(\mathcal{R}_{start}^{H,C}\)对运行时状态变量的更新包括：（1）若该节点实例所在CPU当前正在执行某个soft CPU节点实例，即\(exe(\gamma(v_{i,l}),t)=J_{s,k}^{S,h'}\)，则由于hard CPU节点优先级高于soft CPU节点，需要抢占该soft CPU节点，并将其按照当前剩余执行时间重新加入对应的soft CPU就绪队列，即\(Q_{s,k}^C(t)\leftarrow Q_{s,k}^C(t)\cup\{(J_{s,k}^{S,h'},\zeta(J_{s,k}^{S,h'}))\}\)；（2）将该CPU的执行状态更新为当前hard CPU节点实例，即\(exe(\gamma(v_{i,l}),t)\leftarrow J_{i,l}^{H,h}\)。由于本文采用离散时间片语义，被抢占的soft CPU节点在当前时刻尚未继续消耗执行时间，因此其剩余执行时间\(\zeta(J_{s,k}^{S,h'})\)无需在该转移规则中额外修正。
+\paragraph{\(E_{start}^{H,F}\)事件的转移规则}
+以事件\(E_{start}^{H,F}(J_{i,l}^{H,h},t)\)为例，当事件触发时当前时刻\(t\)等于\(\mathscr{S}^H(t)\)中该hard FPGA节点实例执行区间\([x,y,z)\)的配置开始时刻\(x\)。其转移规则\(\mathcal{R}_{start}^{H,F}\)对运行时状态变量的更新包括：（1）将该FPGA节点实例所在RP的执行状态更新为当前hard FPGA节点实例，即\(exe(\gamma(v_{i,l}),t)\leftarrow J_{i,l}^{H,h}\)；（2）将全局配置口的执行状态更新为当前hard FPGA节点实例，即\(exe(Rec,t)\leftarrow J_{i,l}^{H,h}\)；（3）由于该hard FPGA节点实例开始配置后会覆盖目标RP上原有的bitstream功能，因此更新该RP上当前驻留的FPGA功能，即\(state(\gamma(v_{i,l}),t)\leftarrow g(v_{i,l})\)。
+
+因此，调度表推进阶段内部可表示为三个子阶段的复合：
+\[
+F_{\mathrm{exec}}=F_{\mathrm{start}}\circ F_{\mathrm{sjob}}\circ F_{\mathrm{finish}}.
+\]
+也就是说，先执行算法\ref{alg:exec-finish-transition}，再执行算法\ref{alg:exec-soft-job-transition}，最后执行算法\ref{alg:exec-start-transition}。
+
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\begin{algorithm}[H]
+    \caption{执行推进阶段：结束与释放事件处理}
+    \begin{algorithmic}[1]
+        \REQUIRE 当前时刻 \(t\)；硬实时任务调度表 \(\mathscr S^H(t)\)；
+        soft FPGA batch 调度表 \(\mathscr S^{S,F}(t)\)；
+        soft job 集合 \(\mathcal J^S(t)\)；
+        soft CPU/FPGA 就绪队列 \(Q^C(t),Q^F(t)\)；
+        资源执行状态 \(exe(u_q,t)\)、\(exe(Rec,t)\)
+        \ENSURE 处理结束与释放事件后的中间状态
+        \FOR{\(J_i^{H,h}\in\mathscr S^H(t)\)}
+            \FOR{\(J_{i,l}^{H,h}\in J_i^{H,h}\)}
+                \IF{\(x(v_{i,l})=\mathrm{CPU}\)}
+                    \STATE 令\([x,y)\)为\(J_{i,l}^{H,h}\)当前剩余执行区间中的第一个区间
+                    \IF{\(t=y\)}
+                        \STATE \(\mathscr S^H(t)[J_i^{H,h}][J_{i,l}^{H,h}]
+                        \leftarrow
+                        \mathscr S^H(t)[J_i^{H,h}][J_{i,l}^{H,h}]
+                        \backslash\{[x,y)\}\)
+                        \STATE \(exe(\gamma(v_{i,l}),t)\leftarrow\emptyset\)
+                        \IF{\(J_{i,l}^{H,h}\)的执行区间集合为空}
+                            \STATE \(\mathscr S^H(t)[J_i^{H,h}]
+                            \leftarrow
+                            \mathscr S^H(t)[J_i^{H,h}]
+                            \backslash\{J_{i,l}^{H,h}\}\)
+                        \ENDIF
+                    \ENDIF
+                \ELSE
+                    \STATE 令\([x,y,z)\)为\(J_{i,l}^{H,h}\)的 FPGA 执行区间
+                    \IF{\(t=y\)}
+                        \STATE \(exe(Rec,t)\leftarrow\emptyset\)
+                    \ENDIF
+                    \IF{\(t=z\)}
+                        \STATE \(\mathscr S^H(t)[J_i^{H,h}]
+                        \leftarrow
+                        \mathscr S^H(t)[J_i^{H,h}]
+                        \backslash\{J_{i,l}^{H,h}\}\)
+                        \STATE \(exe(\gamma(v_{i,l}),t)\leftarrow\emptyset\)
+                    \ENDIF
+                \ENDIF
+            \ENDFOR
+        \ENDFOR
+        \FOR{\((b,rf(b),f(b))\in\mathscr S^{S,F}(t)\)}
+            \STATE 令\(b=(i,l,u_{q_b},\eta_b,\ell_b,\mathcal H_b)\)
+            \IF{\(t=rf(b)\text{ 且 }exe(Rec,t)=b\)}
+                \STATE \(exe(Rec,t)\leftarrow\emptyset\)
+                \STATE \(state(u_{q_b}^F,t) \leftarrow g(v_{i,l})\)
+            \ENDIF
+            \IF{\(t=f(b)\)}
+                \STATE \(\mathscr S^{S,F}(t)
+                \leftarrow
+                \mathscr S^{S,F}(t)\backslash\{(b,rf(b),f(b))\}\)
+                \STATE \(exe(u_{q_b}^F,t)\leftarrow\emptyset\)
+                \FOR{\(h\in\mathcal H_b\)}
+                    \STATE \(n_i^{S,h}\leftarrow n_i^{S,h}+1\)
+                    \FOR{\(v_{i,l'}\in succ(v_{i,l})\)}
+                        \IF{\((J_{i,l'}^{S,h},|\mathrm{pred}(J_{i,l'}^{S,h})|)\)仍在\(J_i^{S,h}\)维护的未就绪节点集合中}
+                            \STATE \(|\mathrm{pred}(J_{i,l'}^{S,h})| \leftarrow |\mathrm{pred}(J_{i,l'}^{S,h})|-1\)
+                            \IF{\(|\mathrm{pred}(J_{i,l'}^{S,h})|=0\)}
+                                \STATE 从\(J_i^{S,h}\)维护的未就绪节点集合中移出
+                                \((J_{i,l'}^{S,h},|\mathrm{pred}(J_{i,l'}^{S,h})|)\)
+                                \IF{\(x(v_{i,l'})=\mathrm{CPU}\)}
+                                    \STATE \(Q_{i,l'}^C(t)\leftarrow Q_{i,l'}^C(t)\cup\{(J_{i,l'}^{S,h},\zeta(J_{i,l'}^{S,h}))\}\)
+                                \ELSE
+                                    \STATE \(Q_{i,l'}^F(t)\leftarrow Q_{i,l'}^F(t)\cup\{J_{i,l'}^{S,h}\}\)
+                                \ENDIF
+                            \ENDIF
+                        \ENDIF
+                    \ENDFOR
+                \ENDFOR
+            \ENDIF
+        \ENDFOR
+
+        \FOR{\(u_q^C\in\mathcal U^C\)} 
+            \IF{\(\exists J_{i,l}^{S,h}\text{ s.t. } exe(u_q^C,t)=J_{i,l}^{S,h} \land \zeta(J_{i,l}^{S,h})=0\)}
+                \STATE \(exe(u_q^C,t)\leftarrow\emptyset\) 
+                \STATE \(n_i^{S,h}\leftarrow n_i^{S,h}+1\) 
+                \FOR{\(v_{i,l'}\in succ(v_{i,l})\)} 
+                    \IF{\(J_{i,l'}^{S,h}\) 尚未完成且仍维护剩余前驱计数}
+                        \STATE \(|\mathrm{pred}(J_{i,l'}^{S,h})| \leftarrow |\mathrm{pred}(J_{i,l'}^{S,h})|-1\)
+                        \IF{\( |\mathrm{pred}(J_{i,l'}^{S,h})|=0 \)}
+                            \IF{\(x(v_{i,l'})=\mathrm{CPU}\)} 
+                                \STATE \(\zeta(J_{i,l'}^{S,h}) \leftarrow c(v_{i,l'})\) 
+                                \STATE \(Q_{i,l'}^C(t) \leftarrow Q_{i,l'}^C(t) \cup \{(J_{i,l'}^{S,h}, \zeta(J_{i,l'}^{S,h}))\}\) 
+                            \ELSE 
+                                \STATE \(Q_{i,l'}^F(t) \leftarrow Q_{i,l'}^F(t) \cup \{J_{i,l'}^{S,h}\}\) 
+                            \ENDIF 
+                        \ENDIF 
+                    \ENDIF 
+                \ENDFOR 
+            \ENDIF
+        \ENDFOR
+    \end{algorithmic}
+    \label{alg:exec-finish-transition}
+\end{algorithm}
+
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\begin{algorithm}[H]
+    \caption{执行推进阶段：soft job 完成事件处理}
+    \begin{algorithmic}[1]
+        \REQUIRE 当前时刻 \(t\)；soft job 集合 \(\mathcal J^S(t)\)；
+        soft task 最新有效结果时间 \(u_i(t)\)
+        \ENSURE 删除已完成 soft job 后的中间状态
+        \FOR{\(\tau_i^S\in\mathcal T^S\)}
+            \FOR{\(J_i^{S,h}\in\mathcal J_i^S(t)\)}
+                \IF{\(n_i^{S,h}=|V_i^S|\)}
+                    \STATE \(\mathcal J_i^S(t)\leftarrow\mathcal J_i^S(t)\backslash\{J_i^{S,h}\}\)
+                    \IF{\(a_i^{S,h}>u_i(t)\)}
+                        \STATE \(u_i(t)\leftarrow a_i^{S,h}\)
+                    \ENDIF
+                \ENDIF
+            \ENDFOR
+        \ENDFOR
+    \end{algorithmic}
+    \label{alg:exec-soft-job-transition}
+\end{algorithm}
+
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\begin{algorithm}[H]
+    \caption{执行推进阶段：hard 节点开始事件处理}
+    \begin{algorithmic}[1]
+        \REQUIRE 当前时刻 \(t\)；硬实时任务调度表 \(\mathscr S^H(t)\)；
+        soft CPU 就绪队列 \(Q^C(t)\)；
+        资源执行状态 \(exe(u_q,t)\)、\(exe(Rec,t)\)；
+        RP 驻留功能状态 \(state(u_q^F,t)\)
+        \ENSURE 处理 hard 节点开始事件后的状态
+        \FOR{\(J_i^{H,h}\in\mathscr S^H(t)\)}
+            \FOR{\(J_{i,l}^{H,h}\in J_i^{H,h}\)}
+                \IF{\(x(v_{i,l})=\mathrm{CPU}\)}
+                    \STATE 令\([x,y)\)为\(J_{i,l}^{H,h}\)当前剩余执行区间中的第一个区间
+                    \IF{\(t=x\)}
+                        \IF{\(exe(\gamma(v_{i,l}),t)=J_{s,k}^{S,h'}\)}
+                            \STATE \(Q_{s,k}^C(t)\leftarrow
+                            Q_{s,k}^C(t)\cup\{(J_{s,k}^{S,h'},\zeta(J_{s,k}^{S,h'}))\}\)
+                        \ENDIF
+                        \STATE \(exe(\gamma(v_{i,l}),t)\leftarrow J_{i,l}^{H,h}\)
+                    \ENDIF
+                \ELSE
+                    \STATE 令\([x,y,z)\)为\(J_{i,l}^{H,h}\)的 FPGA 执行区间
+                    \IF{\(t=x\)}
+                        \STATE \(exe(\gamma(v_{i,l}),t)\leftarrow J_{i,l}^{H,h}\)
+                        \STATE \(exe(Rec,t)\leftarrow J_{i,l}^{H,h}\)
+                        \STATE \(state(\gamma(v_{i,l}),t)\leftarrow g(v_{i,l})\)
+                    \ENDIF
+                \ENDIF
+            \ENDFOR
+        \ENDFOR
+    \end{algorithmic}
+    \label{alg:exec-start-transition}
+\end{algorithm}
+\subsubsection{硬实时 job 更新阶段}
+
+在完成调度表推进阶段后，若某个 hard job 已经不再包含任何未完成节点实例，则触发 hard job 完成事件
+\(E_{job}^H(J_i^{H,h},t)\)，随后执行硬实时 job 更新阶段：
+\[
+\Sigma_2(t)=F_{\mathrm{renew}}\bigl(\Sigma_1(t),\mathcal E_{\mathrm{renew}}(t)\bigr),
+\]
+其中
+\[
+\mathcal E_{\mathrm{renew}}(t)=\left\{E_{job}^H(J_i^{H,h},t)\mid J_i^{H,h}\text{ 在时刻 }t\text{ 已完成}\right\}.
+\]
+
+该阶段的作用是根据当前已经完成的 hard job，为相应 hard task 引入下一周期的 hard job，并更新后续 hard 调度区间。具体而言，当\(E_{job}^H(J_i^{H,h},t)\) 触发时，说明\(J_i^{H,h}\) 已经完成执行。系统将其从当前 hard 调度表\(\mathscr S^H(t)\) 中移除，并生成任务\(\tau_i^H\) 的下一 hard job\(J_i^{H,h+1}\)。其释放时刻为
+\[
+a_i^{H,h+1}=a_i^{H,h}+T_i^H.
+\]
+
+记本轮 hard job 更新阶段新生成的 hard job 集合为\(\mathcal J_{\mathrm{new}}^H(t)\)，若该集合非空，则定义本轮 hard 调度表重规划的起始时刻为
+\[
+t_{\mathrm{renew}}=\min_{J_i^{H,h+1}\in\mathcal J_{\mathrm{new}}^H(t)}a_i^{H,h+1}.
+\]
+
+因此，hard job 完成事件虽然在当前时刻 \(t\) 被处理，但调度表并不一定从\(t\) 开始重新生成。原 hard 调度表中位于区间\([t,t_{\mathrm{renew}})\) 内的调度行为仍然保持不变，只有从\(t_{\mathrm{renew}}\) 开始的 hard 调度区间需要重新规划。当\(t_{\mathrm{renew}}=t\) 时，该过程退化为从当前时刻立即进行的 hard 调度表重规划。
+
+需要注意的是，hard job 更新阶段中的临时规划状态表示系统在\(t_{\mathrm{renew}}\) 时刻的预测规划状态，而运行时状态\(\Sigma_1(t)\) 仍然表示当前时刻 \(t\) 的真实状态。因而，在构造临时规划状态时，需要首先复制当前各 remaining hard job 的真实 DAG 状态，再根据原 hard 调度表推演\((t,t_{\mathrm{renew}}]\) 内必然发生的 hard 节点完成事件。该推演只更新临时辅助变量，不会提前修改\(J_i^{H,h}\) 中节点实例的真实完成状态、完成节点数量或未完成前驱数量；这些真实状态仍由后续时刻的调度表推进阶段更新。
+
+对于任意仍保留在\(\mathscr S^H(t)\) 中的 hard job\(J_i^{H,h}\)，令\(\widehat d_{i,l}^{h}\)表示节点实例\(J_{i,l}^{H,h}\) 在临时规划状态中的未完成前驱数量。初始化时有
+\[
+\widehat d_{i,l}^{h}\leftarrow d_{i,l}^{h}(t),
+\]
+其中\(d_{i,l}^{h}(t)\) 为当前真实 hard job 状态中记录的未完成前驱数量。
+
+随后按照 DAG 拓扑顺序检查原 hard 调度表。若某个尚未在当前真实状态中标记完成的 hard 节点实例将在\(t_{\mathrm{renew}}\) 时刻之前或恰好于该时刻完整执行完毕，则在临时状态中将其视为已经完成，并对其每个后继节点执行
+\[
+\widehat d_{i,k}^{h}\leftarrow\widehat d_{i,k}^{h}-1.
+\]
+该递减操作只作用于临时辅助状态，用于恢复\(t_{\mathrm{renew}}\) 时刻的 hard DAG ready 关系。
+
+对于 hard CPU 节点实例\(J_{i,l}^{H,h}\)，其可能包含多个执行区间
+\[
+[x_1,y_1),[x_2,y_2),\ldots,[x_m,y_m).
+\]
+若其最后一个执行区间满足\(y_m\le t_{\mathrm{renew}}\)，则该节点在重规划起点之前已经完整执行完成，其所有原执行区间均保持不变，并在临时 DAG 状态中向后继节点传播一次完成事件。若该 CPU 节点仍有部分执行区间位于\(t_{\mathrm{renew}}\) 之后，则所有满足\(x_j\ge t_{\mathrm{renew}}\)的执行区间不再直接沿用，而是从原 hard 调度表中删除，其长度累计为该节点在重规划过程中的剩余执行时间
+\[
+\widehat\zeta(J_{i,l}^{H,h})=\sum_{j:x_j\ge t_{\mathrm{renew}}}(y_j-x_j).
+\]
+若存在执行区间
+\[
+[x_j,y_j)\quad\text{满足}\quad x_j<t_{\mathrm{renew}}<y_j,
+\]
+则该节点在重规划起点处仍在 CPU 上执行。若不存在新加入的更高优先级 hard job 可能在该 CPU 上执行，则该 CPU 区间保持不变，并作为固定占用写入临时执行状态。否则，该区间在\(t_{\mathrm{renew}}\) 处被截断，其剩余执行时间\(y_j-t_{\mathrm{renew}}\)加入\(\widehat\zeta(J_{i,l}^{H,h})\)，并由后续静态 hard 调度表生成算法重新安排。将该节点实例加入目标 RP 对应的临时 hard ready 队列。
+
+对于 hard FPGA 节点实例\(J_{i,l}^{H,h}\)，令其原调度区间为
+\[
+[x,y,z),
+\]
+其中\([x,y)\) 为配置阶段，\([y,z)\) 为执行阶段。若
+\[
+z\le t_{\mathrm{renew}},
+\]
+则该 FPGA 节点在重规划起点之前已经执行完成，其原调度区间保持不变，并在临时 DAG 状态中向后继节点传播一次完成事件。若
+\[
+x<t_{\mathrm{renew}}<z,
+\]
+则该 FPGA 节点在重规划起点处仍然占用目标 RP。由于 FPGA 节点不可抢占，其完整原调度区间保持不变，并作为固定占用写入临时规划状态。若进一步满足
+\[
+t_{\mathrm{renew}}<y,
+\]
+则其在重规划起点处仍占用全局配置口 Rec，因而 Rec 也作为固定占用加入临时规划状态。若
+\[
+x\ge t_{\mathrm{renew}},
+\]
+则该 FPGA 节点尚未开始执行，其原调度区间从 \(\mathscr S^H(t)\) 中删除。将该节点实例加入目标 RP 对应的临时 hard ready 队列。
+
+各处理资源的临时 hard ready 队列记为\(\widehat Q(u_q)\)。若\(u_q\in\mathcal U^C\)，由于 hard CPU 节点可以被抢占，一个节点实例可能产生多个执行区间，因此队列元素表示为\(\left(J_{i,l}^{H,h},\widehat\zeta(J_{i,l}^{H,h})\right)\)，其中\(\widehat\zeta(J_{i,l}^{H,h})\) 表示该节点在\(t_{\mathrm{renew}}\) 时刻的剩余执行时间。若\(u_q\in\mathcal U^F\)，由于 FPGA 节点不可抢占，临时队列元素仅表示为\(J_{i,l}^{H,h}\)。
+
+对于已经提交的 soft FPGA batch，其是否形成固定占用也应在\(t_{\mathrm{renew}}\) 时刻判断。对于任意\((b,rf(b),f(b))\in\mathscr S^{S,F}(t),\)若\(t_{\mathrm{renew}}<f(b),\)则该 batch 在重规划起点处仍占用目标 RP，应将其作为固定不可抢占占用写入\(\widehat{exe}(u_{q_b}^F)\)，并在临时事件表中加入其执行结束事件。若该 batch 需要重新配置且满足\(t_{\mathrm{renew}}<rf(b),\)则其在重规划起点处仍占用 Rec，应同时更新\(\widehat{exe}(Rec)\)，并加入对应的配置结束事件。
+
+临时规划状态中的\(\widehat{exe}(u_q)\)、\(\widehat{exe}(Rec)\)、\(\widehat Q(u_q)\) 和\(\widehat{\mathscr T}\)仅用于从\(t_{\mathrm{renew}}\) 开始生成新的 hard 调度区间，不属于当前时刻\(t\) 的真实运行时状态。
+
+特别地，soft CPU 节点的处理取决于\(t_{\mathrm{renew}}\) 与当前时刻 \(t\) 的关系。若\(t_{\mathrm{renew}}>t,\)则 hard 调度表仅在未来时刻发生改变，当前正在执行的 soft CPU 节点不需要立即停止，也不需要在当前时刻重新放入 soft CPU ready 队列。系统继续按照当前运行时状态执行，直至后续调度表推进阶段在\(t_{\mathrm{renew}}\) 处理新生成的 hard CPU 区间开始边界。若届时某个 CPU 上正在执行 soft CPU 节点，则该节点按照其当时的真实剩余执行时间被抢占并重新放回对应的 soft CPU ready 队列。
+若\(t_{\mathrm{renew}}=t,\)则重规划从当前时刻立即生效。此时，正在执行的 soft CPU 节点不进入 hard 静态规划过程，而是立即停止执行，并按照当前剩余执行时间重新放回对应的 soft CPU ready 队列：
+\[
+exe(u_q^C,t)\leftarrow\emptyset,
+\]
+\[
+Q_{i,l}^C(t)\leftarrow Q_{i,l}^C(t)\cup\left\{\left(J_{i,l}^{S,h},\zeta(J_{i,l}^{S,h})\right)\right\}.
+\]
+
+类似地，hard 调度表重规划结束后的运行时现场恢复也只在\(t_{\mathrm{renew}}=t\) 时执行。当\(t_{\mathrm{renew}}>t\) 时，新生成的 hard 调度区间均属于未来调度，当前运行时变量\(exe(u_q,t)\)、\(exe(Rec,t)\) 和\(state(u_q^F,t)\)保持不变。当\(t_{\mathrm{renew}}=t\) 时，若某个未被固定占用的 CPU 上产生新的 hard CPU 区间开始事件，则更新对应\(exe(u_q^C,t)\)；若某个空闲 RP 上产生新的 hard FPGA 区间开始事件，则更新对应\(exe(u_q^F,t)\)，并在确实存在非零配置阶段时更新\(exe(Rec,t)\)。已经开始执行的 hard FPGA 节点以及已经提交的 soft FPGA batch 所占用的 RP 或 Rec 均属于固定资源集合\(\mathcal X\)，重规划结束后不得被新生成的 hard 调度区间覆盖。
+
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\begin{algorithm}[H]
+    \caption{硬实时 job 更新与 hard 调度表重规划算法}
+    \begin{algorithmic}[1]
+        \REQUIRE 当前时刻 \(t\)；
+        当前 hard 调度表 \(\mathscr S^H(t)\)；
+        当前 soft FPGA batch 调度表 \(\mathscr S^{S,F}(t)\)；
+        运行时资源状态 \(exe(u_q,t)\)、\(exe(Rec,t)\)；
+        soft CPU ready 队列 \(Q^C(t)\)
+        \ENSURE 更新后的 hard 调度表 \(\mathscr S^H(t)\)；
+        运行时资源状态 \(exe(u_q,t)\)、\(exe(Rec,t)\)；
+        soft CPU ready 队列 \(Q^C(t)\)
+
+        \STATE \(\mathcal J_{\mathrm{new}}^H(t)\leftarrow\emptyset\)
+        \FOR{\(J_i^{H,h}\in\mathscr S^H(t)\)}
+            \IF{\(J_i^{H,h}\) 中已无未完成节点实例}
+                \STATE \(\mathscr S^H(t)\leftarrow\mathscr S^H(t)\setminus\{J_i^{H,h}\}\)
+                \STATE 生成\(\tau_i^H\) 的下一 hard job\(J_i^{H,h+1}\)
+                \STATE \(a_i^{H,h+1}\leftarrow a_i^{H,h}+T_i^H\)
+                \STATE \(\mathcal J_{\mathrm{new}}^H(t)\leftarrow\mathcal J_{\mathrm{new}}^H(t)\cup\{J_i^{H,h+1}\}\)
+            \ENDIF
+        \ENDFOR
+        \IF{\(\mathcal J_{\mathrm{new}}^H(t)=\emptyset\)}
+            \STATE \textbf{return}\(\mathscr S^H(t)\)
+        \ENDIF
+
+        \STATE \(t_{\mathrm{renew}}\leftarrow\displaystyle\min_{J_i^{H,h+1}\in\mathcal J_{\mathrm{new}}^H(t)}a_i^{H,h+1}\)
+        \FOR{\(u_q\in\mathcal U^C\cup\mathcal U^F\)}
+            \STATE \(\widehat{exe}(u_q)\leftarrow\emptyset\)
+            \STATE \(\widehat Q(u_q)\leftarrow\emptyset\)
+        \ENDFOR
+        \STATE \(\widehat{exe}(Rec)\leftarrow\emptyset\)
+        \STATE \(\widehat{\mathscr T}\leftarrow\emptyset\)
+        \STATE \(\mathcal X\leftarrow\emptyset\)
+
+        \FOR{\(J_i^{H,h}\in\mathscr S^H(t)\)}
+            \FOR{\(J_{i,l}^{H,h}\in J_i^{H,h}\)}
+                \STATE \(\widehat d_{i,l}^{h}\leftarrow d_{i,l}^{h}(t)\)
+            \ENDFOR
+        \ENDFOR
+
+        \FOR{\(J_i^{H,h}\in\mathscr S^H(t)\)}
+            \FOR{\(J_{i,l}^{H,h}\in J_i^{H,h}\)按 DAG 拓扑顺序}
+                \IF{\(x(v_{i,l})=\mathrm{CPU}\)}
+                    \STATE 令\([x_1,y_1),\ldots,[x_m,y_m)\)为该节点当前保留的 CPU 执行区间
+                    \IF{\(y_m\le t_{\mathrm{renew}}\)}
+                        \FOR{\(v_{i,k}\in\mathrm{succ}(v_{i,l})\)}
+                            \STATE \(\widehat d_{i,k}^{h}\leftarrow\widehat d_{i,k}^{h}-1\)
+                        \ENDFOR
+                    \ENDIF
+                \ELSE
+                    \STATE 令\([x,y,z)\)为该节点的 FPGA 调度区间
+                    \IF{\(z\le t_{\mathrm{renew}}\)}
+                        \FOR{\(v_{i,k}\in\mathrm{succ}(v_{i,l})\)}
+                            \STATE\(\widehat d_{i,k}^{h}\leftarrow\widehat d_{i,k}^{h}-1\)
+                        \ENDFOR
+                    \ENDIF
+                \ENDIF
+            \ENDFOR
+        \ENDFOR
+
+        \FOR{\(J_i^{H,h}\in\mathscr S^H(t)\)}
+            \IF{\(a_i^{H,h}>t_{\mathrm{renew}}\)}
+                \STATE \(\widehat{\mathscr T}\) add \((a_i^{H,h},A(J_i^{H,h}))\)
+            \ENDIF
+            \FOR{\(J_{i,l}^{H,h}\in J_i^{H,h}\)}
+                \STATE \(\widehat\zeta(J_{i,l}^{H,h})\leftarrow0\)
+                \IF{\(x(v_{i,l})=\mathrm{CPU}\)}
+                    \FOR{\([x,y)\in J_{i,l}^{H,h}\text{ 的执行区间集合}\)}
+                        \IF{\(x\ge t_{\mathrm{renew}}\)}
+                            \STATE \(\widehat\zeta(J_{i,l}^{H,h})\leftarrow\widehat\zeta(J_{i,l}^{H,h})+(y-x)\)
+                            \STATE 从\(\mathscr S^H(t)[J_i^{H,h}][J_{i,l}^{H,h}]\)中删除区间\([x,y)\)
+                        \ELSIF{\(x<t_{\mathrm{renew}}<y\)}
+                            \IF{\(a_i^{H,h}>t_{\mathrm{renew}}\)}
+                                \STATE \textbf{error}: 尚未释放的 hard job 不得在\(t_{\mathrm{renew}}\)时刻占用 CPU
+                            \ELSIF{\(\nexists J_a^{H,h_a+1}\in\mathcal J_{\mathrm{new}}^H(t)\text{ s.t. }\pi_a<\pi_i\text{ and }\gamma(v_{i,l})\in U^C(\tau_a^H)\)}
+                                \STATE \(\widehat{exe}(\gamma(v_{i,l}))\leftarrow J_{i,l}^{H,h}\)
+                                \STATE \(\widehat{\mathscr T}\) add \((y,F(J_{i,l}^{H,h}))\)
+                                \STATE \(\mathcal X\leftarrow\mathcal X\cup\{\gamma(v_{i,l})\}\)
+                            \ELSE
+                                \STATE \(\widehat\zeta(J_{i,l}^{H,h})\leftarrow\widehat\zeta(J_{i,l}^{H,h})+(y-t_{\mathrm{renew}})\)
+                                \STATE 将该区间的结束时刻截断为\(t_{\mathrm{renew}}\)
+                            \ENDIF
+                        \ENDIF
+                    \ENDFOR
+                    \IF{\(a_i^{H,h}\le t_{\mathrm{renew}}\text{ 且 }\widehat d_{i,l}^{h}=0\text{ 且 }\widehat\zeta(J_{i,l}^{H,h})>0\)}
+                        \STATE \(\widehat Q(\gamma(v_{i,l}))\leftarrow\widehat Q(\gamma(v_{i,l}))\cup\{(J_{i,l}^{H,h},\widehat\zeta(J_{i,l}^{H,h}))\}\)
+                    \ENDIF
+                \ELSE
+                    \STATE 令\([x,y,z)\)为\(J_{i,l}^{H,h}\)的 FPGA 调度区间
+                    \IF{\(x\ge t_{\mathrm{renew}}\)}
+                        \STATE 从\(\mathscr S^H(t)[J_i^{H,h}]\)中删除该 FPGA 调度区间
+                        \IF{\(a_i^{H,h}\le t_{\mathrm{renew}}\text{ 且 }\widehat d_{i,l}^{h}=0\)}
+                            \STATE \(\widehat Q(\gamma(v_{i,l}))\leftarrow\widehat Q(\gamma(v_{i,l}))\cup\{J_{i,l}^{H,h}\}\)
+                        \ENDIF
+                    \ELSIF{\(x<t_{\mathrm{renew}}<z\)}
+                        \IF{\(a_i^{H,h}>t_{\mathrm{renew}}\)}
+                            \STATE \textbf{error}: 尚未释放的 hard job 不得在\(t_{\mathrm{renew}}\)时刻占用 RP
+                        \ELSE
+                            \STATE \(\widehat{exe}(\gamma(v_{i,l}))\leftarrow J_{i,l}^{H,h}\)
+                            \STATE \(\widehat{\mathscr T}\) add \((z,F(J_{i,l}^{H,h}))\)
+                            \STATE \(\mathcal X\leftarrow\mathcal X\cup\{\gamma(v_{i,l})\}\)
+                            \IF{\(t_{\mathrm{renew}}<y\)}
+                                \STATE \(\widehat{exe}(Rec)\leftarrow J_{i,l}^{H,h}\)
+                                \STATE \(\widehat{\mathscr T}\) add \((y,A(Rec))\)
+                            \ENDIF
+                        \ENDIF
+                    \ENDIF
+                \ENDIF
+            \ENDFOR
+        \ENDFOR
+
+        \FOR{\((b,rf(b),f(b))\in\mathscr S^{S,F}(t)\)}
+            \STATE 令\(b=(i,l,u_{q_b}^F,\eta_b,\ell_b,\mathcal H_b)\)
+            \IF{\(t_{\mathrm{renew}}<f(b)\)}
+                \STATE\(\widehat{exe}(u_{q_b}^F)\leftarrow b\)
+                \STATE\(\widehat{\mathscr T}\) add\((f(b),F(b))\)
+                \STATE \(\mathcal X\leftarrow\mathcal X\cup\{u_{q_b}^F\}\)
+            \ENDIF
+            \IF{\(\eta_b=1\)\(\text{ 且 }t_{\mathrm{renew}}<rf(b)\)}
+                \STATE\(\widehat{exe}(Rec)\leftarrow b\)
+                \STATE\(\widehat{\mathscr T}\)add\((rf(b),A(Rec))\)
+                \STATE\(\mathcal X\leftarrow\mathcal X\cup\{Rec\}\)
+            \ENDIF
+        \ENDFOR
+        \IF{\(t_{\mathrm{renew}}=t\)}
+            \FOR{\(u_q^C\in\mathcal U^C\)}
+                \IF{\(\exists J_{i,l}^{S,h}\)\(\text{ s.t. }exe(u_q^C,t)=J_{i,l}^{S,h}\)}
+                    \STATE\(exe(u_q^C,t)\leftarrow\emptyset\)
+                    \STATE\(Q_{i,l}^C(t)\leftarrow Q_{i,l}^C(t)\cup\{(J_{i,l}^{S,h},\zeta(J_{i,l}^{S,h}))\}\)
+                \ENDIF
+            \ENDFOR
+        \ENDIF
+
+        \FOR{\(J_i^{H,h+1}\in\mathcal J_{\mathrm{new}}^H(t)\)
+        }
+            \STATE 初始化\(J_i^{H,h+1}\)中各节点实例的调度区间为空
+            \FOR{\(p\in\mathcal P_i\)}
+                \STATE 由离线 hard RTA 得到\(\widehat R_i^H(p)\)
+                \STATE\(\Delta_i^{h+1}(p)\leftarrowD_i^H-\widehat R_i^H(p)\)
+            \ENDFOR
+            \STATE\(\mathscr S^H(t)\leftarrow\mathscr S^H(t)\cup\{J_i^{H,h+1}\}\)
+            \STATE\(\widehat d_{i,l}^{h+1}\leftarrow|\mathrm{pred}(v_{i,l})|\)对所有\(v_{i,l}\in V_i\)
+            \STATE\(\widehat{\mathscr T}\leftarrow\widehat{\mathscr T}\cup\{(a_i^{H,h+1},A(J_i^{H,h+1}))\}\)
+        \ENDFOR
+
+        \STATE 调用算法
+        \ref{alg:static-hard-schedule-generation}
+        \[
+        \left(
+        \widehat{\mathscr T},
+        \widehat Q,
+        \widehat{exe},
+        \widehat{exe}(Rec),
+        \mathscr S^H(t),
+        t_{\mathrm{renew}}
+        \right)
+        \]
+
+        \IF{\(t_{\mathrm{renew}}=t\)}
+            \FOR{\(u_q\in\mathcal U^C\cup\mathcal U^F\)}
+                \IF{\(u_q\notin\mathcal X\)}
+                    \IF{\(\exists J_{i,l}^{H,h}\in\mathscr S^H(t)\)\(\text{ s.t. }\gamma(v_{i,l})=u_q\)且其新调度区间从 \(t\) 开始
+                    }
+                        \STATE\(exe(u_q,t)\leftarrow J_{i,l}^{H,h}\)
+                        \IF{\(x(v_{i,l})=\mathrm{FPGA}\)}
+                            \STATE 若该 FPGA 区间具有非零配置阶段，则\(exe(Rec,t)\leftarrow J_{i,l}^{H,h}\)
+                        \ENDIF
+                    \ENDIF
+                \ENDIF
+            \ENDFOR
+        \ENDIF
+
+        \STATE\textbf{return}\(\mathscr S^H(t)\)，\(exe(u_q,t)\)，\(exe(Rec,t)\)，\(Q^C(t)\)
+    \end{algorithmic}
+    \label{alg:runtime-hard-replan-prepare}
+\end{algorithm}
+
+\subsubsection{软实时调度选择阶段}
+
+在完成 soft job 到达阶段后，系统根据当前 soft ready 队列和资源状态选择 soft CPU 节点执行动作以及 soft FPGA batch 提交动作。记当前时刻已经由在线调度策略选定的 soft CPU 动作组和 soft FPGA batch 动作组分别为
+\[
+A^{S,C}(t)=\left\{a^{S,C}_1(t),a^{S,C}_2(t),\dots\right\},\qquad
+A^{S,F}(t)\subseteq\mathcal C^{S,F}(t),\qquad|A^{S,F}(t)|\le 1.
+\]
+随后执行软实时调度选择阶段：
+\[
+\Sigma_4(t)=F_{\mathrm{sel}}\left(\Sigma_3(t),A^{S,C}(t),A^{S,F}(t)\right).
+\]
+其中，soft CPU 动作表示为\(a^{S,C}(t)=(u_q^C,J_{i,l}^{S,h})\)，表示在 CPU \(u_q^C\) 上执行 soft CPU 节点实例 \(J_{i,l}^{S,h}\)。soft FPGA batch 动作表示为\(b(t)=(i,l,u_{q_b}^F,\eta_b,\ell_b,\mathcal H_b)\)，表示将 soft FPGA 节点 \(v_{i,l}\) 的实例集合 \(\mathcal H_b\) 作为一个 batch 提交到 FPGA RP \(u_{q_b}^F\) 上执行。其中，\(\ell_b=|\mathcal H_b|\)，\(\eta_b\in\{0,1\}\) 表示该 batch 是否需要重新配置。
+
+对于任意 soft CPU 动作\(a^{S,C}(t)=(u_q^C,J_{i,l}^{S,h})\in A^{S,C}(t)\)，其状态转移规则为：将该节点实例从对应 soft CPU ready 队列中移出，并更新 CPU 执行状态，即\(Q_{i,l}^C(t)\leftarrow Q_{i,l}^C(t)\setminus\{(J_{i,l}^{S,h},\zeta(J_{i,l}^{S,h}))\},exe(u_q^C,t)\leftarrow J_{i,l}^{S,h}\)。
+
+对于任意 soft FPGA batch 动作\(b(t)=(i,l,u_{q_b}^F,\eta_b,\ell_b,\mathcal H_b)\in A^{S,F}(t)\)，先根据是否需要配置定义该 batch 的配置口占用时间和完整 RP 占用时间：\(R_b=\eta_b r(v_{i,l}),\qquad C_b=R_b+\ell_b e(v_{i,l})\)。若该 batch 在当前时刻 \(t\) 被提交，则其配置结束时间和执行结束时间分别为\(rf(b)=t+R_b,\qquad f(b)=t+C_b\)。
+其状态转移规则为：将 batch 中的节点实例从对应 soft FPGA ready 队列中移出，
+\[
+Q_{i,l}^F(t)\leftarrow Q_{i,l}^F(t)\setminus\{J_{i,l}^{S,h}\mid h\in\mathcal H_b\},
+\]
+并将该 batch 加入 soft FPGA batch 调度表：
+\[
+\mathscr S^{S,F}(t)\leftarrow\mathscr S^{S,F}(t)\cup\{(b,rf(b),f(b))\}.
+\]
+同时更新目标 RP 的执行状态：
+\[
+exe(u_{q_b}^F,t)\leftarrow b.
+\]
+若 \(\eta_b=1\)，则该 batch 需要重新配置，因此在提交时占用全局配置口：
+\[
+exe(Rec,t)\leftarrow b.
+\]
+此时目标 RP 的配置过程刚刚开始，其驻留功能状态尚未发生改变。只有当系统推进到
+配置结束时刻 \(rf(b)\) 并处理配置结束边界时，才更新
+\[
+state(u_{q_b}^F,rf(b))\leftarrow g(v_{i,l}),\qquad exe(Rec,rf(b))\leftarrow\emptyset.
+\]
+若 \(\eta_b=0\)，则该 batch 复用目标 RP 上已有 bitstream，不占用全局配置口，
+也不改变目标 RP 的驻留功能状态。
+
+需要注意的是，soft FPGA batch 一旦被提交，就会在目标 RP 上形成不可抢占占用，并可能占用全局配置口。因此，提交 soft FPGA batch 后，还需要立即触发一次 hard 调度表重规划。该重规划过程与 hard job 更新阶段类似，内部同样使用临时规划变量 \(\widehat{exe}(u_q)\)、\(\widehat{exe}(Rec)\)、\(\widehat Q(u_q)\) 和 \(\widehat{\mathscr T}\)，而不是直接使用运行时变量 \(exe(u_q,t)\) 和 \(exe(Rec,t)\)。不同之处在于，此处不会生成新的 hard job，而是将已经提交的 soft FPGA batch 作为固定不可抢占占用加入临时规划状态，然后重新生成当前 hard 调度表中尚未开始的 hard 节点区间。soft FPGA batch 提交后的 hard 调度表重规划过程只用于更新\(\mathscr S^H(t)\) 及路径级安全余量 \(\Delta(p,t)\)。soft FPGA batch 对运行时资源状态的影响已经在\(F_{\mathrm{sel}}\) 的动作转移规则中完成，因此该重规划算法内部使用的\(\widehat{exe}(u_q)\)、\(\widehat{exe}(Rec)\)、\(\widehat Q(u_q)\) 和\(\widehat{\mathscr T}\) 均为临时规划变量，不再用于恢复或覆盖运行时状态变量\(exe(u_q,t)\)、\(exe(Rec,t)\) 和 \(state(u_q^F,t)\)。
+
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\begin{algorithm}[H]
+    \caption{提交 soft FPGA batch 后的 hard 调度表重规划算法}
+    \begin{algorithmic}[1]
+        \REQUIRE 当前时刻 \(t\)；
+        当前 hard 调度表 \(\mathscr S^H(t)\)；
+        当前 soft FPGA batch 调度表 \(\mathscr S^{S,F}(t)\)；
+        \ENSURE 更新后的 hard 调度表 \(\mathscr S^H(t)\)
+
+        \STATE 对每个 hard job \(J_i^{H,h}\in\mathscr S^H(t)\)，记录更新前 sink 节点预测完成时间
+        \(f_{\mathrm{sink},i}(t)\)
+
+        \FOR{\(u_q\in\mathcal U^C\cup\mathcal U^F\)}
+            \STATE \(\widehat{exe}(u_q)\leftarrow\emptyset\)
+            \STATE \(\widehat Q(u_q)\leftarrow\emptyset\)
+        \ENDFOR
+        \STATE \(\widehat{exe}(Rec)\leftarrow\emptyset\)
+        \STATE \(\widehat{\mathscr T}\leftarrow\emptyset\)
+
+        \FOR{\((b,rf(b),f(b))\in\mathscr S^{S,F}(t)\)}
+            \STATE 令
+            \(b=(i,l,u_{q_b}^F,\eta_b,\ell_b,\mathcal H_b)\)
+            \IF{\(t<f(b)\)}
+                \STATE
+                \(\widehat{exe}(u_{q_b}^F)\leftarrow b\)
+                \STATE
+                \(\widehat{\mathscr T}\leftarrow
+                \widehat{\mathscr T}\cup
+                \{(f(b),F(b))\}\)
+            \ENDIF
+            \IF{\(\eta_b=1\land t<rf(b)\)}
+                \STATE
+                \(\widehat{exe}(Rec)\leftarrow b\)
+                \STATE
+                \(\widehat{\mathscr T}\leftarrow
+                \widehat{\mathscr T}\cup
+                \{(rf(b),A(Rec))\}\)
+            \ENDIF
+        \ENDFOR
+
+        \FOR{\(J_i^{H,h}\in\mathscr S^H(t)\)}
+            \FOR{\(J_{i,k}^{H,h}\in J_i^{H,h}\)} 
+                \STATE \(\widehat{\mathrm{pred}}(J_{i,k}^{H,h}) \leftarrow \mathrm{pred}(J_{i,k}^{H,h})\) 
+            \ENDFOR 
+            \IF{\(a_i^{H,h}>t\)} 
+                \STATE \(\widehat{\mathscr T} \leftarrow \widehat{\mathscr T} \cup \{(a_i^{H,h},A(J_i^{H,h}))\}\) 
+            \ENDIF
+            \FOR{\(J_{i,k}^{H,h}\in J_i^{H,h}\)}
+                \STATE \(\widehat{\zeta}(J_{i,k}^{H,h})\leftarrow0\)
+
+                \IF{\(x(v_{i,k})=\mathrm{CPU}\)}
+                    \FOR{\([x,y)\in J_{i,k}^{H,h}\text{ 的执行区间集合}\)}
+                        \IF{\(x> t\)}
+                            \STATE \(\widehat{\zeta}(J_{i,k}^{H,h})\leftarrow\widehat{\zeta}(J_{i,k}^{H,h})+(y-x)\)
+                            \STATE 从 \(\mathscr S^H(t)[J_i^{H,h}][J_{i,k}^{H,h}]\) 中删除区间 \([x,y)\)
+                        \ELSIF{\(x\le t<y\)}
+                            \STATE \(\widehat{exe}(\gamma(v_{i,k}))\leftarrow J_{i,k}^{H,h}\)
+                            \STATE \(\widehat{\mathscr T}\leftarrow
+                            \widehat{\mathscr T}\cup\{(y,F(J_{i,k}^{H,h}))\}\)
+                        \ENDIF
+                    \ENDFOR
+                    \IF{\(a_i^{H,h}\le t\land\widehat{\mathrm{pred}}(J_{i,k}^{H,h})=0\text{ 且 }\widehat{\zeta}(J_{i,k}^{H,h})>0\)}
+                        \STATE \(\widehat Q(\gamma(v_{i,k}))\leftarrow\widehat Q(\gamma(v_{i,k}))\cup\{(J_{i,k}^{H,h},\widehat{\zeta}(J_{i,k}^{H,h}))\}\)
+                    \ENDIF
+
+                \ELSE
+                    \STATE 令 \([x,y,z)\) 为 \(J_{i,k}^{H,h}\) 的 FPGA 执行区间
+                    \IF{\(x > t\)}
+                        \STATE 从\(\mathscr S^H(t)[J_i^{H,h}][J_{i,k}^{H,h}]\)中删除 FPGA 执行区间 \([x,y,z)\)
+                        \IF{\(a_i^{H,h}\le t\land\widehat{\mathrm{pred}}(J_{i,k}^{H,h})=0\)}
+                            \STATE \(\widehat Q(\gamma(v_{i,k}))\leftarrow\widehat Q(\gamma(v_{i,k}))\cup\{J_{i,k}^{H,h}\}\)
+                        \ENDIF
+                    \ELSIF{\(x\le t<z\)}
+                        \STATE \(\widehat{exe}(\gamma(v_{i,k}))\leftarrow J_{i,k}^{H,h}\)
+                        \STATE \(\widehat{\mathscr T}\leftarrow
+                        \widehat{\mathscr T}\cup\{(z,F(J_{i,k}^{H,h}))\}\)
+                        \IF{\(t<y\)}
+                            \STATE \(\widehat{exe}(Rec)\leftarrow J_{i,k}^{H,h}\)
+                            \STATE \(\widehat{\mathscr T}\leftarrow
+                            \widehat{\mathscr T}\cup\{(y,A(Rec))\}\)
+                        \ENDIF
+                    \ENDIF
+                \ENDIF
+            \ENDFOR
+        \ENDFOR
+
+
+        \STATE 调用算法\ref{alg:static-hard-schedule-generation}
+        \((\widehat{\mathscr T},\widehat Q,
+        \widehat{exe},\widehat{exe}(Rec),\mathscr S^H(t),t)
+        \)
+
+        \FOR{\(J_i^{H,h}\in\mathscr S^H(t)\)}
+            \STATE 从更新后的 \(\mathscr S^H(t)\) 中读取新的 sink 节点预测完成时间\(\widetilde f_{\mathrm{sink},i}(t)\)
+            \STATE 计算该 hard job 的预测完成时间后移量\(\delta_i(t)=[\widetilde f_{\mathrm{sink},i}(t)-f_{\mathrm{sink},i}(t)]^+\)
+            \FOR{\(p\in\mathcal P_i\)}
+                \STATE 更新路径级安全余量\(\Delta(p,t)\leftarrow \Delta(p,t)-\delta_i(t)\)
+                \STATE 更新 \(\mathscr S^H(t)[J_i^{H,h}]\) 中路径 \(p\) 对应的余量为 \(\Delta(p,t)\)
+            \ENDFOR
+        \ENDFOR
+
+        \STATE \textbf{return} \(\mathscr S^H(t)\)
+    \end{algorithmic}
+    \label{alg:soft-batch-hard-replan}
+\end{algorithm}
+
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\begin{algorithm}[H]
+    \caption{软实时调度选择阶段状态转移算法}
+    \begin{algorithmic}[1]
+        \REQUIRE 当前时刻 \(t\)；
+        已选定的 soft CPU 动作组 \(A^{S,C}(t)\)；
+        已选定的 soft FPGA batch 动作组 \(A^{S,F}(t)\)；
+        当前 hard 调度表 \(\mathscr S^H(t)\)；
+        当前 soft FPGA batch 调度表 \(\mathscr S^{S,F}(t)\)；
+        soft CPU/FPGA 就绪队列 \(Q^C(t),Q^F(t)\)；
+        运行时资源状态 \(exe(u_q,t)\)、\(exe(Rec,t)\)；
+        FPGA RP 功能状态 \(state(u_q^F,t)\)
+        \ENSURE 更新后的 \(\mathscr S^H(t)\)、\(\mathscr S^{S,F}(t)\)、\(Q^C(t)\)、\(Q^F(t)\)、\(exe(u_q,t)\)、\(exe(Rec,t)\)、\(state(u_q^F,t)\)
+
+        \FOR{\(a^{S,C}(t)\in A^{S,C}(t)\)}
+            \STATE \(a^{S,C}(t)=(u_q^C,J_{i,l}^{S,h})\)
+            \STATE \(Q_{i,l}^C(t)\leftarrow Q_{i,l}^C(t)\setminus\{(J_{i,l}^{S,h},\zeta(J_{i,l}^{S,h}))\}\)
+            \STATE \(exe(u_q^C,t)\leftarrow J_{i,l}^{S,h}\)
+        \ENDFOR
+
+        \FOR{\(b\in A^{S,F}(t)\)}
+            \STATE \(b=(i,l,u_{q_b}^F,\eta_b,\ell_b,\mathcal H_b)\)
+            \STATE \(R_b=\eta_b r(v_{i,l}),\qquad C_b=R_b+\ell_b e(v_{i,l})\)
+            \STATE \(rf(b)=t+R_b,\qquad f(b)=t+C_b\)
+            \STATE \(Q_{i,l}^F(t)\leftarrow Q_{i,l}^F(t)\setminus\{J_{i,l}^{S,h}\mid h\in\mathcal H_b\}\)
+            \STATE \(\mathscr S^{S,F}(t)\leftarrow\mathscr S^{S,F}(t)\cup\{(b,rf(b),f(b))\}\)
+            \STATE \(exe(u_{q_b}^F,t)\leftarrow b\)
+            \IF{\(\eta_b=1\)}
+                \STATE \(exe(Rec,t)\leftarrow b\)
+            \ENDIF
+        \ENDFOR
+
+        \IF{\(A^{S,F}(t)\ne\emptyset\)}
+            \STATE 调用算法\ref{alg:soft-batch-hard-replan}\(\big(t,\mathscr S^H(t),\mathscr S^{S,F}(t)\big)\)
+        \ENDIF
+
+        \STATE \textbf{return} \(\mathscr S^H(t)\)、\(\mathscr S^{S,F}(t)\)、\(Q^C(t)\)、\(Q^F(t)\)、\(exe(u_q,t)\)、\(exe(Rec,t)\)、\(state(u_q^F,t)\)
+    \end{algorithmic}
+    \label{alg:soft-scheduling-selection-transition}
+\end{algorithm}
+
+\paragraph{soft 调度选择阶段的总流程}
+
+在运行时状态机中，soft 调度选择阶段 \(F_{\mathrm{sel}}^S\) 不直接枚举所有动作，而是先根据当前运行时状态生成安全候选集合，再调用在线调度策略选择实际动作。该阶段的总流程如下。
+\begin{algorithm}[H]
+\renewcommand{\algorithmicrequire}{\textbf{输入:}}
+\renewcommand{\algorithmicensure}{\textbf{输出:}}
+\caption{soft 调度选择阶段总算法}
+\label{alg:soft_selection_overall}
+\begin{algorithmic}[1]
+\REQUIRE 当前时刻 \(t\)，运行时状态 \(\Sigma(t)\)
+\ENSURE 更新后的运行时状态 \(\Sigma(t)\)
+
+\STATE \(\mathcal C^{S,C}(t)\leftarrow\emptyset\)
+\FOR{每个 CPU \(u_q^C\in\mathcal U^C\)}
+    \IF{\(exe(u_q^C,t)=\emptyset\)}
+        \FOR{每个 soft CPU ready 队列 \(Q_{s,k}^C(t)\)}
+            \IF{\(Q_{s,k}^C(t)\ne\emptyset\)}
+                \STATE 取队首节点实例\(\mathrm{head}(Q_{s,k}^C(t))=(J_{s,k}^{S,h},\zeta(J_{s,k}^{S,h})).\)
+                \STATE 将动作加入 soft CPU 候选动作集合：\(\mathcal C^{S,C}(t)\leftarrow\mathcal C^{S,C}(t)\cup\{(u_q^C,J_{s,k}^{S,h})\}\)
+            \ENDIF
+        \ENDFOR
+    \ENDIF
+\ENDFOR
+\STATE 调用算法~\ref{alg:generate_safe_fpga_batch_candidates}，生成 hard-safe soft FPGA batch 候选集合：\(\mathcal C^{S,F}(t)\leftarrow\mathrm{GenerateSafeFPGABatchCandidates}(t,Q^F(t),\mathscr S^H(t),exe(\cdot,t),state(\cdot,t))\)
+\STATE 构造当前时刻的 soft 候选动作集合：\(\mathcal C^S(t)=\mathcal C^{S,C}(t)\cup\mathcal C^{S,F}(t)\)
+\STATE 调用算法~\ref{alg:online_soft_action_selection}，在安全候选集合中选择实际 soft 动作：\(\mathcal A^S(t)=\Pi^S(\mathcal C^S(t),\Sigma(t))\)
+\STATE 将实际动作集合分解为 soft CPU 动作集合和 soft FPGA batch 动作集合：\( A^S(t)=A^{S,C}(t)\cup A^{S,F}(t)\)
+\STATE 调用算法~\ref{alg:soft-scheduling-selection-transition}，根据
+\(A^{S,C}(t)\) 和 \(A^{S,F}(t)\)执行软实时调度选择阶段状态转移
+\RETURN 更新后的运行时状态 \(\Sigma(t)\)
+\end{algorithmic}
+\end{algorithm}
+
+\subsubsection{软实时 CPU 推进阶段}
+
+在完成软实时调度选择阶段后，系统进入软实时 CPU 推进阶段。该阶段刻画 soft CPU 节点在离散时间片 \([t,t+1)\) 内的实际执行进展。由于 soft CPU 节点采用可抢占执行，其是否能够在该时间片内执行，取决于当前运行时变量\(exe(u_q^C,t)\) 是否为 soft CPU 节点实例。
+
+若某个 CPU \(u_q^C\) 在时刻 \(t\) 正在执行 soft CPU 节点实例 \(J_{i,l}^{S,h}\)，则该节点在区间 \([t,t+1)\) 内获得一个单位时间的执行，其剩余执行时间更新为\(\zeta(J_{i,l}^{S,h})\leftarrow \zeta(J_{i,l}^{S,h})-1.\)若更新后满足\(\zeta(J_{i,l}^{S,h})=0\)，则说明该 soft CPU 节点实例执行完成。此时需要将其所属 soft job 的已完成节点数量加一，并根据 DAG 前驱约束更新其后继节点的未完成前驱数量。若某个后继节点实例的未完成前驱数量变为 0，则该后继节点实例变为 ready，并根据其节点类型进入对应的 soft CPU ready 队列或 soft FPGA ready 队列。最后释放该 CPU 的运行时执行状态。
+
+因此，软实时 CPU 推进阶段可表示为\(\Sigma_5(t+1)=F_{\mathrm{cpu}}(\Sigma_4(t))\)，需要注意的是，该阶段只推进 soft CPU 节点的剩余执行时间，不改变 hard 调度表\(\mathscr S^H(t)\)，也不直接处理 soft FPGA batch 的完成。soft FPGA batch 的配置结束和执行完成仍由下一时刻的调度表推进阶段根据 \(\mathscr S^{S,F}(t)\) 中的区间边界统一处理。
+
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\begin{algorithm}[H]
+    \caption{软实时 CPU 推进阶段状态转移算法}
+    \begin{algorithmic}[1]
+        \REQUIRE 当前时刻 \(t\)；
+        运行时资源状态 \(exe(u_q,t)\)；
+        正在执行的 soft CPU 节点剩余执行时间
+        \(\zeta(J_{i,l}^{S,h})\)
+        \ENSURE 时刻 \(t+1\) 的运行时资源状态
+        \(exe(u_q,t+1)\)；
+        更新后的 soft CPU 节点剩余执行时间
+
+        \FOR{\(u_q^C\in\mathcal U^C\)}
+            \IF{\(\exists J_{i,l}^{S,h}\text{ s.t. }
+            exe(u_q^C,t)=J_{i,l}^{S,h}\)}
+                \STATE \(\zeta(J_{i,l}^{S,h})\leftarrow\zeta(J_{i,l}^{S,h})-1\)
+                \STATE\(exe(u_q^C,t+1)\leftarrow J_{i,l}^{S,h}\)
+            \ELSE
+                \STATE\(exe(u_q^C,t+1)\leftarrow exe(u_q^C,t)\)
+            \ENDIF
+        \ENDFOR
+
+        \STATE \(t\leftarrow t+1\)
+        \STATE \textbf{return}\(exe(u_q,t)\)
+    \end{algorithmic}
+    \label{alg:soft-cpu-progress-transition}
+\end{algorithm}
+\end{document}

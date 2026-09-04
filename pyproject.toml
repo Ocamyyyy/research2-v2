@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "satellite-runtime-sim"
+version = "0.1.0"
+description = "Simulation scaffold for mixed hard/soft DAG scheduling on satellite reconfigurable heterogeneous platforms."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

@@ -1,0 +1,522 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{subcaption}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Hard-Safe Runtime Scheduling of Hard and Soft Typed DAGs for Reconfigurable Heterogeneous Satellite Platforms}
+
+\author{
+\IEEEauthorblockN{
+Yulu Mao\IEEEauthorrefmark{1},
+Jinglong Zhang\IEEEauthorrefmark{1},
+Kaixuan Fang\IEEEauthorrefmark{1},
+Qingwei Sun\IEEEauthorrefmark{1},
+Xiaolin Wang\IEEEauthorrefmark{2},
+Cailian Chen\IEEEauthorrefmark{1},
+and Xinping Guan\IEEEauthorrefmark{1}
+}
+
+\IEEEauthorblockA{
+\IEEEauthorrefmark{1}
+School of Automation and Intelligent Sensing, Shanghai Jiao Tong University, Shanghai 200240, China\\
+Key Laboratory of System Control and Information Processing, Ministry of Education of China, Shanghai 200240, China\\
+Shanghai Key Laboratory of Perception and Control in Industrial Network Systems, Shanghai 200240, China\\
+Email: \{yulu.mao, jinglong, fangkx24, jamessuen, cailianchen, xpguan\}@sjtu.edu.cn
+}
+
+\IEEEauthorblockA{
+\IEEEauthorrefmark{2}
+School of Mathematics, East China University of Science and Technology, Shanghai 200237, China\\
+Email: xiaolinwang@ecust.edu.cn
+}
+}
+\maketitle
+
+\begin{abstract}
+This paper studies the runtime co-scheduling of hard and soft periodic typed-DAG computing workloads on a reconfigurable heterogeneous embedded platform for satellite onboard processing, consisting of CPU cores, FPGA reconfigurable partitions, and a shared reconfiguration interface. We derive path-level hard-task response-time bounds that account for CPU interference, FPGA blocking, reconfiguration, and shared interface contention. The resulting path slack serves as a runtime safety budget for an event-driven framework that admits soft actions, maintains the predicted hard schedule, and reconstructs future execution intervals after hard-job renewal or FPGA-batch commitment. Simulation results show no hard deadline miss in all evaluated settings. Compared with a static-window baseline, the proposed admission mechanism reduces the soft-job drop ratio by up to 62.5\% and the mean response time by up to 17.4\%, while a utility-based batch policy provides a favorable balance between FPGA queue relief and end-to-end soft-job latency.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Reconfigurable embedded systems, CPU--FPGA platforms, typed-DAG scheduling, dynamic partial reconfiguration, satellite onboard computing.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+With the rapid growth of satellite remote sensing and space information services, satellite onboard processors are evolving into embedded computing nodes~\cite{b1}. Under tight power, size, and energy constraints, reconfigurable embedded platforms with FPGA-based accelerators have been explored for edge devices~\cite{b18}. Heterogeneous CPU--GPU/FPGA architectures have also been studied for timing-constrained computation-intensive workloads~\cite{b20}. These capabilities are also attractive for satellite onboard processing, where limited embedded resources must support deadline-constrained mission services and observation-driven intelligent workloads~\cite{b2}. Dynamic partial reconfiguration (DPR) enables selected FPGA regions to be reconfigured independently, allowing limited on-chip logic resources to be multiplexed across different computing functions~\cite{b4}. Since such applications typically consist of precedence-constrained processing stages, they are modeled as directed acyclic graphs (DAGs)~\cite{b7}.
+
+Existing studies have developed response-time analyses for hard real-time DAGs under global typed or partitioned fixed-priority scheduling~\cite{b8,b9,b10}, while resource-reclamation and best-effort accelerator scheduling methods exploit unused processing capacity to improve soft-workload performance without violating hard deadlines~\cite{b5,b17}. FPGA-oriented work has investigated region partitioning, task allocation, reconfiguration overhead, shared-interface contention, batching, and pipelining~\cite{b11,b12,b13,b14,b16}. However, these approaches do not jointly provide timing guarantees for mixed hard and soft DAGs while accounting for reconfigurable partition (RP) contention, shared reconfiguration access, and non-preemptive FPGA batching. Moreover, RP-specific partial bitstreams require FPGA nodes to be statically assigned to target partitions~\cite{b13,b14,b15}. The resulting challenge is therefore to coordinate hard-DAG timing analysis, soft-batch admission, and online schedule adaptation under coupled CPU, RP, and reconfiguration-interface constraints.
+
+This paper studies the runtime co-scheduling of hard and soft typed-DAG computing workloads on a reconfigurable heterogeneous embedded platform for satellite onboard processing, with CPUs, FPGA RPs, and a shared reconfiguration interface. The framework integrates offline hard-task analysis with runtime soft-action admission and schedule replanning. Offline analysis derives static mappings and path-level safety margins, which are used online to admit soft CPU actions and FPGA batches without compromising hard deadlines. The main contributions are as follows:
+
+\begin{itemize}
+\item We propose an event-driven runtime scheduling framework for reconfigurable embedded CPU--FPGA platforms that maintains a hard-safe predicted schedule under joint CPU, RP, and shared reconfiguration interface constraints, and reconstructs future hard execution after hard-job renewal or soft-batch commitment.
+
+\item We develop a path-level timing analysis for typed DAGs under partitioned scheduling that accounts for CPU interference, non-preemptive FPGA blocking, reconfiguration overhead, and shared-interface contention. The derived response-time bounds establish the safety margins required for runtime decision making.
+
+\item We propose a path-slack-aware admission and selection mechanism for soft FPGA batches, which exploits residual hard-path timing margins to improve soft-workload performance while preserving hard real-time guarantees.
+
+\end{itemize}
+
+\section{System Model and Problem Description}
+\label{sec:model}
+
+This section defines the reconfigurable platform, the mixed periodic typed-DAG workload, and the runtime quantities used for soft-action admission and hard-safe scheduling.
+
+The reconfigurable heterogeneous platform consists of CPU cores $\mathcal{U}^{C}=\{u_1^C,\ldots,u_{m_C}^C\}$ and FPGA reconfigurable partitions $\mathcal{U}^{F}=\{u_1^F,\ldots,u_{m_F}^F\}$ sharing one reconfiguration interface $\mathrm{Rec}$. CPU execution is preemptive, whereas FPGA execution and reconfiguration are non-preemptive, and at most one reconfiguration may occur at a time. The resident function of RP $u_q^F$ at time $t$ is denoted by $\operatorname{state}(u_q^F,t)$, where $\emptyset$ indicates no valid resident function. For any $u\in\mathcal{U}^{C}\cup\mathcal{U}^{F}\cup\{\mathrm{Rec}\}$, $\operatorname{exe}(u,t)$ denotes its current occupation, with $\operatorname{exe}(u,t)=\emptyset$ if it is idle.
+
+We consider a mixed periodic task set $\mathcal{T}=\mathcal{T}^{H}\cup\mathcal{T}^{S}$. Each task is a typed DAG $G_i^\chi=(V_i^\chi,E_i^\chi)$, $\chi\in\{H,S\}$, with a unique source node, a unique sink node, and source-to-sink path set $\mathcal{P}_i^\chi$. A hard task is $\tau_i^H=(G_i^H,T_i^H,D_i^H,\pi_i^H)$, where $T_i^H$, $D_i^H$, and $\pi_i^H$ are its period, constrained deadline $D_i^H\le T_i^H$, and fixed priority; a larger $\pi_i^H$ denotes a higher priority. A soft task is $\tau_i^S=(G_i^S,T_i^S,Q_i^{\max})$, where $Q_i^{\max}$ bounds its retained unfinished jobs. If this bound is reached, a newly released job is not admitted. Soft tasks have no fixed priorities and are scheduled according to runtime utility. Both hard and soft tasks are periodic, with unknown initial offsets due to nondeterministic application startup. Once the offset $O_i^\chi$ is observed, the $h$-th job $J_i^{\chi,h}$ is released at
+\begin{equation}
+a_i^{\chi,h}=O_i^\chi+hT_i^\chi,\qquad h\in\mathbb{N}_0.
+\label{eq:job_release}
+\end{equation}
+Hard jobs must meet their absolute deadlines, whereas soft jobs are evaluated by their completion progress and output freshness.
+
+Each node $v\in V_i^\chi$ has type $x(v)\in\{\mathrm{CPU},\mathrm{FPGA}\}$ and execution time $e(v)$. An FPGA node additionally requires function $g(v)$ and incurs reconfiguration time $r(v)$ when that function is not resident on its target RP. Its complete processing demand is
+\begin{equation}
+c(v)=
+\begin{cases}
+e(v), & x(v)=\mathrm{CPU},\\
+r(v)+e(v), & x(v)=\mathrm{FPGA}.
+\end{cases}
+\label{eq:node_occupation_time}
+\end{equation}
+
+All hard nodes and soft FPGA nodes are statically mapped by
+\begin{equation}
+\gamma(v)\in
+\begin{cases}
+\mathcal{U}^{C}, & v\in V_i^H,\ x(v)=\mathrm{CPU},\\
+\mathcal{U}^{F}, & x(v)=\mathrm{FPGA}.
+\end{cases}
+\label{eq:static_mapping}
+\end{equation}
+FPGA mappings are fixed because partial bitstreams are RP-specific, while soft CPU nodes are assigned online to available cores. Ready instances of the same soft FPGA node share one function and target RP and may therefore execute as a non-preemptive batch under one reconfiguration.
+
+For each hard path $p\in\mathcal{P}_i^H$, Section~\ref{sec:admission} derives a response-time bound $\widehat{R}_i^H(p)$ and the corresponding base slack
+\begin{equation}
+\Delta_i^{\mathrm{base}}(p)=D_i^H-\widehat{R}_i^H(p).
+\label{eq:base_slack}
+\end{equation}
+At time $t$, the framework maintains a predicted hard schedule $\mathcal{S}^{H}(t)$, where completed and ongoing non-preemptive intervals are fixed and unstarted intervals remain replannable, together with the residual path slack $\Delta_i^h(p,t)$ of each maintained hard job $J_i^{H,h}$. Soft CPU actions and FPGA batches are selected to improve workload progress, output freshness, and configuration reuse while satisfying precedence and resource constraints and preserving
+\begin{equation}
+f_i^{H,h}\le a_i^{H,h}+D_i^H,\qquad
+\Delta_i^h(p,t)\ge 0,
+\label{eq:hard_guarantee}
+\end{equation}
+for every maintained hard job and path.
+
+\section{Admission of Soft Actions}
+\label{sec:admission}
+
+This section derives the hard-path safety margins and uses them to construct admissible soft actions.
+
+Let $R_i^H=\max_{p\in\mathcal{P}_i^H}\widehat{R}_i^H(p)$ denote the task-level response-time bound of hard task $\tau_i^H$. For each hard task $\tau_i^H$ and path $p\in\mathcal{P}_i^H$, the response-time bound is
+\begin{equation}
+\widehat{R}_i^H(p)=\mathrm{len}_i(p)+I_i^H(p,D_i^H)+I_i^{\mathrm{self}}(p)+B_i(p,D_i^H),
+\label{eq:path_rta}
+\end{equation}
+where $\mathrm{len}_i(p)=\sum_{v\in p}c(v)$, and all window-dependent terms are evaluated over $D_i^H$. Let $U(p)=\{\gamma(v)\mid v\in p\}$ and $C_a^u=\sum_{v\in V_a^H:\gamma(v)=u}c(v)$. The higher-priority interference is
+\begin{equation}
+I_i^H(p,D_i^H)=\sum_{\pi_a^H>\pi_i^H}\sum_{u\in U(p)}
+\left\lceil\frac{D_i^H+R_a^H}{T_a^H}\right\rceil C_a^u .
+\label{eq:hp_path_interference}
+\end{equation}
+Only off-path nodes mapped to a path resource and unordered with the corresponding path node contribute self-interference~\cite{b19}:
+\begin{multline}
+I_i^{\mathrm{self}}(p)=\sum_{w\in \mathrm{self}(p)} c(w),\\
+\mathrm{self}(p)=\bigcup_{v\in p}\left\{w\in V_i^H\middle|
+\begin{array}{l}
+\gamma(w)=\gamma(v),\\
+w\notin\mathrm{anc}(v)\cup\mathrm{des}(v)
+\end{array}
+\right\},
+\label{eq:self_interference}
+\end{multline}
+
+FPGA blocking is decomposed as
+\begin{equation}
+B_i(p,D_i^H)=B_i^H(p,D_i^H)+B_i^{\mathrm{self}}(p)+B_i^L(p,D_i^H),
+\label{eq:blocking_decomposition}
+\end{equation}
+where the first two terms capture shared-interface blocking from higher-priority tasks and the same DAG, respectively. For lower-priority carry-in blocking, let $Y_{a,b,h,l}^{\mathrm{RP}}$,$Y_{a,b,h,l}^{\mathrm{Rec}}\in\{0,1\}$ indicate whether instance $h$ of FPGA node $v_{a,b}^H$ blocks path node $v_{i,p_l}^H$. Then
+\begin{equation}
+\begin{aligned}
+B_i^L(p,D_i^H)=\max_{\mathbf{Y}\in\mathcal{Y}_i(p,D_i^H)}\sum_{v_{i,p_l}^H\in p}\sum_{\substack{\tau_a^H\in\mathcal{T}^H\\\pi_a^H<\pi_i^H}}\sum_{v_{a,b}^H\in V_a^{H,F}}\sum_{h=1}^{N_a(D_i^H)}\\
+\Bigl(Y_{a,b,h,l}^{\mathrm{RP}}\cdot c(v_{a,b}^H)+Y_{a,b,h,l}^{\mathrm{Rec}}\cdot r(v_{a,b}^H)\Bigr),
+\end{aligned}
+\label{eq:lp_blocking}
+\end{equation}
+where $V_a^{H,F}=\{v\in V_a^H\mid x(v)=\mathrm{FPGA}\}$ and $N_a(D_i^H)=\lceil(D_i^H+D_a^H)/T_a^H\rceil$. The feasible set satisfies
+\begin{equation}
+    Y_{a,b,h,l}^{\mathrm{RP}}\le
+\mathbf{1}\!\left\{
+\begin{array}{l}
+\gamma(v_{a,b}^H)=\gamma(v_{i,p_l}^H),\\
+\mathcal{O}(v_{a,b,h}^H)\cap
+\mathcal{S}_{p,D_i^H}(v_{i,p_l}^H)\neq\emptyset
+\end{array}
+\right\},
+\label{eq:lp_rp_feasibility}
+\end{equation}
+\begin{equation}
+    Y_{a,b,h,l}^{\mathrm{Rec}}\le\mathbf{1}\!\left\{\mathcal{O}^{\mathrm{Rec}}(v_{a,b,h}^H)\cap\mathcal{S}_{p,D_i^H}(v_{i,p_l}^H)\neq\emptyset\right\},
+\label{eq:lp_rec_feasibility}
+\end{equation}
+\begin{equation}
+\sum_{\substack{\tau_a^H\in\mathcal{T}^H:\,\pi_a^H<\pi_i^H}}\sum_{v_{a,b}^H\in V_a^{H,F}}\sum_{h=1}^{N_a(D_i^H)}\left(Y_{a,b,h,l}^{\mathrm{RP}}+Y_{a,b,h,l}^{\mathrm{Rec}}\right)\le 1,
+\label{eq:lp_one_blocker}
+\end{equation}
+\begin{equation}
+\sum_{v_{i,p_l}^H\in p}\left(Y_{a,b,h,l}^{\mathrm{RP}}+Y_{a,b,h,l}^{\mathrm{Rec}}\right)\le 1.
+\label{eq:lp_one_count}
+\end{equation}
+Here, $\mathcal{O}(\cdot)$ and $\mathcal{O}^{\mathrm{Rec}}(\cdot)$ denote conservative feasible RP and reconfiguration occupation windows, and $\mathcal{S}_{p,D_i^H}(\cdot)$ denotes a feasible path-node start window.
+
+The hard task set is schedulable if
+\begin{equation}
+\widehat{R}_i^H(p)\le D_i^H,\qquad
+\forall\tau_i^H\in\mathcal{T}^H,\ \forall p\in\mathcal{P}_i^H.
+\label{eq:hard_schedulability}
+\end{equation}
+These bounds determine the base and residual path slack used at runtime.
+
+Let $Q_{s,k}^{F}(t)$ be the job-index-ordered ready queue of soft FPGA node $v_{s,k}^{S}$, and let $u_{q_b}^{F}=\gamma(v_{s,k}^{S})$. A prefix batch is
+\begin{equation}
+b=(v_b,u_{q_b}^{F},\ell_b,\eta_b),\qquad
+1\le\ell_b\le |Q_{s,k}^{F}(t)|,
+\label{eq:batch_definition}
+\end{equation}
+where $v_b=v_{s,k}^{S}$ and
+\begin{equation}
+\eta_b=
+\begin{cases}
+0, &\operatorname{state}(u_{q_b}^{F},t)=g(v_b),\\
+1, &\text{otherwise},
+\end{cases}
+\label{eq:batch_duration}
+\end{equation}
+The preliminary candidate set is
+\begin{equation}
+\mathcal{B}_{s,k}^{S,F}(t)=
+\left\{b\ \middle|\
+\begin{array}{l}
+Q_{s,k}^{F}(t)\neq\emptyset,\quad
+1\le\ell_b\le |Q_{s,k}^{F}(t)|,\\
+\operatorname{exe}(u_{q_b}^{F},t)=\emptyset,\\
+\eta_b=0\ \lor\ \operatorname{exe}(\mathrm{Rec},t)=\emptyset
+\end{array}
+\right\}.
+\label{eq:basic_fpga_candidates}
+\end{equation}
+
+Let $rs_{\min}(t,q)$ be the earliest planned start of an unstarted hard FPGA node assigned to $u_q^F$, or $+\infty$ if none exists. The potential delays are
+\begin{equation}
+\begin{aligned}
+d_b^{\mathrm{Rec}}(t)&=
+\begin{cases}
+0, & R_b=0,\\
+\max_{q\neq q_b}[t+R_b-rs_{\min}(t,q)]^+, & R_b>0,
+\end{cases}\\
+d_b^{\mathrm{RP}}(t)&=[t+C_b-rs_{\min}(t,q_b)]^+,
+\end{aligned}
+\label{eq:batch_potential_delay}
+\end{equation}
+where $[x]^+=\max\{0,x\}$, $R_b=\eta_b r(v_b)$, $C_b=R_b+\ell_b e(v_b)$.
+
+For each maintained hard job $J_i^{H,h}$, let $\mathcal{P}_{b,i}^{\mathrm{Rec}}(t)$ and $\mathcal{P}_{b,i}^{\mathrm{RP}}(t)$ denote the paths containing future hard FPGA nodes whose planned execution may be delayed by the reconfiguration occupation and the target-RP occupation of batch $b$, respectively. The corresponding minimum residual slacks are
+\begin{equation}
+\Delta_b^x(t)=
+\min_{\substack{J_i^{H,h}\\p\in\mathcal{P}_{b,i}^{x}(t)}}
+\Delta_i^h(p,t),
+\qquad x\in\{\mathrm{Rec},\mathrm{RP}\},
+\label{eq:affected_path_min_slack}
+\end{equation}
+where the minimum over an empty affected-path set is defined as $+\infty$. Let $\mathcal{B}^{S,F}(t)=\bigcup_{s,k}\mathcal{B}_{s,k}^{S,F}(t)$; the admissible FPGA set is
+\begin{equation}
+\mathcal{C}^{S,F}(t)=\left\{b\in\mathcal{B}^{S,F}(t)\ \middle|\
+\begin{array}{l}
+d_b^{\mathrm{Rec}}(t)\le\Delta_b^{\mathrm{Rec}}(t),\\
+d_b^{\mathrm{RP}}(t)\le\Delta_b^{\mathrm{RP}}(t)
+\end{array}
+\right\}.
+\label{eq:admissible_fpga_candidates}
+\end{equation}
+
+For soft CPU node $v_{s,k}^{S}$ with ready queue $Q_{s,k}^{C}(t)$,
+\begin{equation}
+\mathcal{C}^{S,C}(t)=\left\{(u_q^C,J_{s,k}^{S,h})\ \middle|\
+\begin{array}{l}
+\operatorname{exe}(u_q^C,t)=\emptyset,\\
+J_{s,k}^{S,h}=\operatorname{head}(Q_{s,k}^{C}(t))
+\end{array}
+\right\}.
+\label{eq:soft_cpu_candidates}
+\end{equation}
+Because hard CPU execution preempts soft execution, no path-slack test is required. Finally, $\mathcal{C}^{S}(t)=\mathcal{C}^{S,C}(t)\cup\mathcal{C}^{S,F}(t)$.
+
+\section{Hard-Safe Runtime Scheduling Framework}
+\label{sec:replanning}
+
+This section presents the hard-safe event-driven scheduler illustrated in Fig.~\ref{fig:runtime_state_machine}. At each scheduling instant, it updates the runtime state, renews completed hard jobs, processes soft-job arrivals, selects admissible soft actions, and advances execution. Hard-job renewal and soft-FPGA commitment trigger reconstruction of the future hard schedule while preserving the safety constraints.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.48\textwidth]{runtime state machine}
+\caption{Runtime scheduling state machine. The upper part shows the maintained state, while the lower part gives the event sequence at each scheduling instant. Colored dots indicate the state components updated in each stage.}
+\label{fig:runtime_state_machine}
+\end{figure}
+
+\subsection{Runtime State and Safety Invariants}
+\label{subsec:runtime_state}
+
+At time $t$, the framework maintains
+\begin{equation}
+\begin{aligned}
+\Sigma(t)=\bigl(&\operatorname{exe}(\cdot,t),\operatorname{state}(\cdot,t),\mathcal{Q}^{S,C}(t),\mathcal{Q}^{S,F}(t),\\
+&\mathcal{S}^{H}(t),\mathcal{S}^{S,F}(t),\Delta^{H}(t)\bigr),
+\end{aligned}
+\label{eq:runtime_state}
+\end{equation}
+where $\mathcal{Q}^{S,C}(t)=\{Q_{s,k}^{C}(t)\}_{s,k}$ and $\mathcal{Q}^{S,F}(t)=\{Q_{s,k}^{F}(t)\}_{s,k}$ are the ordered soft-node queues, and $\Delta^{H}(t)$ collects the residual slack of all maintained hard jobs.
+
+The predicted schedule $\mathcal{S}^{H}(t)$ plans one maintained job of each hard task on the CPUs, RPs, and $\mathrm{Rec}$. It is generated by a work-conserving fixed-priority scheduler that respects DAG precedence, static mappings, preemptive CPU execution, and non-preemptive FPGA execution and reconfiguration. After a hard job completes, its next instance is included in future-schedule reconstruction but cannot execute before release. The committed soft-FPGA schedule $\mathcal{S}^{S,F}(t)$ records the fixed RP and $\mathrm{Rec}$ intervals of selected batches.
+
+Completed intervals and ongoing non-preemptive intervals in $\mathcal{S}^{H}(t)$ are fixed, while unstarted intervals form the replannable future schedule. For an executing preemptive hard CPU node, its executed portion is preserved and only its remaining execution demand is included in reconstruction. Let $f_i^{H,h,\mathrm{pred}}(t)$ denote the predicted sink completion time of maintained job $J_i^{H,h}$. Every reconstruction must preserve the deadline and residual-slack invariants in \eqref{eq:hard_guarantee}.
+
+\subsection{Event-Driven Runtime Cycle}
+\label{subsec:runtime_cycle}
+
+At each integer instant $t$, the framework first synchronizes the state with execution over $[t-1,t)$ by releasing completed resources and successors, updating RP resident functions, and recording completed soft outputs. If a hard job completes, its next periodic instance is introduced into the maintained job set and the future hard schedule is reconstructed as described in Section~\ref{subsec:hard_renewal}. Soft jobs released at $t$ are then admitted subject to $Q_i^{\max}$, and their newly ready nodes are inserted into the ordered queues.
+
+The framework next regenerates $\mathcal{C}^{S,C}(t)$ and $\mathcal{C}^{S,F}(t)$, selects soft CPU actions and at most one FPGA batch, and invokes Section~\ref{subsec:batch_replanning} if a batch is committed. Each soft CPU instance is assigned to at most one idle core. A ready hard CPU node may preempt soft execution, whose remaining demand is retained in its queue. Therefore, soft CPU dispatch requires no hard-schedule reconstruction. Finally, CPU and non-preemptive FPGA execution progress over $[t,t+1)$. Thus, hard-job renewal and soft-batch commitment reconstruct $\mathcal{S}^{H}(t)$, while other events update the runtime state and candidate sets.
+
+\subsection{Hard-Job Renewal and Future-Schedule Reconstruction}
+\label{subsec:hard_renewal}
+
+A successor hard job cannot simply be appended to the current prediction because its workload was not considered when that schedule was constructed. Let $\mathcal{J}_{\mathrm{new}}^H(t)$ denote the jobs introduced during the current renewal stage, and define their earliest release as
+\begin{equation}
+t_{\mathrm{r}}=\min_{J_i^{H,h}\in\mathcal{J}_{\mathrm{new}}^H(t)}a_i^{H,h}.
+\label{eq:renewal_start}
+\end{equation}
+Since a successor job is introduced only after its predecessor job completes, its release time cannot precede the current scheduling instant, and hence $t_{\mathrm{r}}\ge t$. The future hard schedule is therefore reconstructed from $t_{\mathrm{r}}$, preserving the interval $[t,t_{\mathrm{r}})$ when $t_{\mathrm{r}}>t$.
+
+All unstarted hard intervals at or after $t_{\mathrm{r}}$ are removed from the replannable portion, and the remaining nodes of the maintained jobs together with the nodes of the newly introduced jobs are rescheduled subject to their release times, fixed occupations, mappings, and current RP states. Each new job is initialized with
+\begin{equation}
+\Delta_i^h(p,t_{\mathrm{r}})=\Delta_i^{\mathrm{base}}(p),\qquad p\in\mathcal{P}_i^H.
+\label{eq:renewed_job_slack}
+\end{equation}
+
+The predicted schedule translates path slack into state-dependent admission decisions. While $\Delta_i^h(p,t)$ in $\Delta^{H}(t)$ specifies the tolerable delay, $\mathcal{S}^{H}(t)$ reveals when each RP and $\mathrm{Rec}$ will next be required, identifies potentially affected paths, and provides the baseline for reconstruction and completion-shift measurement after batch commitment.
+
+\subsection{Soft-Batch Commitment and Hard-Schedule Replanning}
+\label{subsec:batch_replanning}
+
+Given $\mathcal{C}^{S,F}(t)$, the runtime policy selects one batch $b^\star(t)$ or the null action. We compare three policies under the same admission tests. \emph{No-Batching} restricts candidates to $\ell_b=1$, whereas \emph{Max-Batch} selects
+\begin{equation}
+b^\star(t)\in\arg\max_{b\in\mathcal{C}^{S,F}(t)}\ell_b.
+\label{eq:max_batch_selection}
+\end{equation}
+The proposed utility-based policy selects
+\begin{equation}
+b^\star(t)\in\arg\max_{b\in\mathcal{C}^{S,F}(t)\cup\{\emptyset\}}\operatorname{Score}_F(b,t),
+\label{eq:utility_batch_selection}
+\end{equation}
+where $\operatorname{Score}_F(\emptyset,t)=0$ and
+\begin{equation}
+\begin{aligned}
+\operatorname{Score}_{F}(b,t)=&\omega_A G_b^{\mathrm{AoI}}(t)+\omega_P G_b^{\mathrm{prog}}(t)+\omega_Q G_b^{Q}(t)\\
+&+\omega_B G_b^{\mathrm{reuse}}(t)-\omega_R \overline{R}_b-\omega_C \overline{C}_b .
+\end{aligned}
+\label{eq:fpga_batch_score}
+\end{equation}
+The four gain terms quantify output freshness, DAG progress, queue reduction, and configuration reuse, while $\overline{R}_b$ and $\overline{C}_b$ are normalized $\mathrm{Rec}$ and RP occupation costs. The nonnegative weights determine their relative importance. If $b^\star(t)\neq\emptyset$, its first $\ell_{b^\star}$ instances are removed from the ready queue, and $[t,t+C_{b^\star})$ is fixed on the target RP. If $R_{b^\star}>0$, $[t,t+R_{b^\star})$ is also fixed on $\mathrm{Rec}$. Algorithm~\ref{alg:commit_replanning} summarizes the commitment and reconstruction process.
+
+Completed hard intervals and ongoing non-preemptive intervals are preserved, whereas replannable future intervals are regenerated around the committed occupations. Let $f_i^{H,h,\mathrm{pred}}(t)$ and $\widetilde f_i^{H,h,\mathrm{pred}}(t)$ denote the predicted completion times before and after reconstruction, respectively. For runtime monitoring and evaluation, the nonnegative predicted completion-time postponement is
+\begin{equation}
+\delta_i^{H,h}(t)=\left[\widetilde f_i^{H,h,\mathrm{pred}}(t)-f_i^{H,h,\mathrm{pred}}(t)\right]^+ .
+\label{eq:actual_completion_shift}
+\end{equation}
+The observed completion-time postponement is not used in slack
+accounting; the certified path-specific delay bound is charged
+instead. For each path $p\in\mathcal{P}_i^H$, define the path-specific direct-delay charge of the committed batch as
+\begin{equation}
+c_{b^\star,i}(p,t)=
+\max\left(
+\mathbf{1}_{\{p\in\mathcal{P}_{b^\star,i}^{\mathrm{Rec}}(t)\}}d_{b^\star}^{\mathrm{Rec}}(t),
+\mathbf{1}_{\{p\in\mathcal{P}_{b^\star,i}^{\mathrm{RP}}(t)\}}d_{b^\star}^{\mathrm{RP}}(t)
+\right).
+\label{eq:path_specific_batch_delay_charge}
+\end{equation}
+The residual slack of each path is then updated by
+\begin{equation}
+\Delta_i^h(p,t^+)=\Delta_i^h(p,t)-c_{b^\star,i}(p,t),
+\qquad p\in\mathcal{P}_i^H.
+\label{eq:slack_after_replanning}
+\end{equation}
+Thus, a path affected through one resource is charged the corresponding delay, a path affected through both resources is charged their maximum, and an unaffected path retains its residual slack.
+
+\begin{figure}[!t]
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\begin{algorithm}[H]
+\caption{Soft-Batch Selection and Hard-Schedule Replanning}
+\begin{algorithmic}[1]
+\REQUIRE Time $t$, $\mathcal{C}^{S,F}(t)$, policy $\Pi$, and state $\Sigma(t)$
+\ENSURE Updated $\mathcal{S}^{H}(t)$, $\mathcal{S}^{S,F}(t)$, and $\Delta^{H}(t)$
+\STATE $b^\star\leftarrow\operatorname{Select}(\mathcal{C}^{S,F}(t),\Pi)$, $\Pi\in\{\Pi^{\mathrm{NB}},\Pi^{\mathrm{MB}},\Pi^{\mathrm{U}}\}$;
+\STATE \textbf{if} $b^\star=\emptyset$ \textbf{then return};
+\STATE Remove the first $\ell_{b^\star}$ instances and fix $[t,t+C_{b^\star})$ on the target RP;
+\STATE \textbf{if} $R_{b^\star}>0$ \textbf{then} fix $[t,t+R_{b^\star})$ on $\mathrm{Rec}$;
+\STATE Record $f_i^{H,h,\mathrm{pred}}(t)$ for all maintained hard jobs;
+\STATE Preserve completed intervals, executed CPU portions, and ongoing non-preemptive hard intervals;
+\STATE Remove replannable intervals and reconstruct $\mathcal{S}^{H}(t)$;
+\STATE Obtain $\widetilde f_i^{H,h,\mathrm{pred}}(t)$;
+\STATE \textbf{for} each maintained $J_i^{H,h}$ \textbf{do}
+\STATE \quad Record $\delta_i^{H,h}(t)$ for evaluation;
+\STATE \quad \textbf{for} each $p\in\mathcal{P}_{b^\star,i}^{\mathrm{Rec}}(t)\cup\mathcal{P}_{b^\star,i}^{\mathrm{RP}}(t)$ \textbf{do}
+\STATE \qquad Compute $c_{b^\star,i}(p,t)$ using \eqref{eq:path_specific_batch_delay_charge};
+\STATE \qquad $\Delta_i^h(p,t^+)\leftarrow\Delta_i^h(p,t)-c_{b^\star,i}(p,t)$;
+\STATE \quad \textbf{end for}
+\STATE \textbf{end for}
+\end{algorithmic}
+\label{alg:commit_replanning}
+\end{algorithm}
+\end{figure}
+
+
+\section{Evaluation}
+\label{sec:evaluation}
+
+\subsection{Experimental Setup}
+\label{sec:experimental_setup}
+
+The evaluation focuses on the scheduling capability and safety properties of the proposed framework rather than a specific application domain; therefore, synthetic typed-DAG task sets are used to systematically control workload characteristics. We evaluate the framework on four identical CPU cores, two FPGA RPs, and one shared reconfiguration interface. Each task set contains 3--5 hard tasks and 2--4 soft tasks, and each typed DAG contains 5--10 nodes with edge probability 0.20--0.35 and FPGA-node ratio 0.30--0.50. Baseline node times follow $\mathcal{N}(200,100)[20,400]$~ms, FPGA execution ratios are sampled from $[0.25,1.00]$, and reconfiguration times follow $\mathcal{N}(200,50)[100,300]$~ms. Hard-task priorities are assigned according to deadline-monotonic order, with shorter deadlines receiving higher priorities. Hard CPU and FPGA nodes are statically mapped using a load-balancing strategy. For each soft task, $Q_i^{\max}$ is uniformly sampled from $[5,8]$, and the initial offset of each task is uniformly sampled from $[0,T_i]$. Only hard task sets accepted by the offline analysis are retained.
+
+For each hard or soft task $\tau_i$, define
+\begin{equation}
+B_i=\max\{\mathrm{len}_i,\frac{C_i^C}{m_C},\max_q C_{i,q}^{F},C_i^{\mathrm{Rec}}\},
+\end{equation}
+and set $T_i=\lceil B_i/u_i\rceil$, where $u_i$ is sampled from four ranges $[0.40,0.55]$, $[0.55,0.70]$, $[0.70,0.85]$, and $[0.85,1.00]$, denoted by $L_1$--$L_4$. Furthermore, hard-workload tightness is explicitly measured by $\lambda_i(p)=\Delta_i^{\mathrm{base}}(p)/D_i^H$ and classified as tight, medium, or loose using the 33rd and 67th percentile thresholds of the task-set 10th-percentile path slack ratio obtained from an independent pilot study.
+
+We compare \emph{Hard-Only}, \emph{Static-Window}, and \emph{Proposed}. Static-Window admits a soft FPGA batch only if its RP and required reconfiguration occupations finish before the next reserved hard intervals, whereas Proposed permits additional delay covered by the residual slack of all affected hard paths.
+
+We report hard deadline misses, minimum residual slack, maximum hard sink-finish shift, soft-job drop ratio and response time, mean admitted batch size, and FPGA queue waiting time. The fraction of batches enabled only by residual path slack is
+\begin{equation}
+\mathrm{SlackEnabledBatchRatio}
+=\frac{N_{\mathrm{slack\text{-}enabled}}^{S,F}}
+{N_{\mathrm{submitted}}^{S,F}},
+\label{eq:slack_enabled_batch_ratio}
+\end{equation}
+where the numerator counts submitted batches rejected by Static-Window but admitted by Proposed.
+
+\subsection{Simulation Results}
+\label{sec:simulation_results}
+
+The evaluation addresses three questions: whether the offline analysis safely bounds hard-task execution, whether path-slack-aware admission improves soft-workload performance over Static-Window without violating hard timing guarantees, and how batch-selection policies affect FPGA queueing and soft-job latency. Methods compared at the same parameter point use identical workloads, mappings, releases, initial FPGA states, and simulation horizons.
+
+\subsubsection{Empirical Hard-Timing Evaluation}
+\label{sec:rta_validation}
+
+We empirically assess hard-timing behavior under two soft-load levels, $L_2$ and $L_4$, and three hard-workload tightness classes. Each simulation lasts $50\times\max_i T_i^H$, with 30 valid task sets collected at each of the six parameter points. As summarized in Table~\ref{tab:hard_safety_summary}, Hard-Only, Static-Window, and the proposed method incur no hard deadline miss or negative residual path slack. The minimum residual slack of the proposed method reaches 0~ms, indicating that some certified margins are fully utilized without violating the analytical bound.
+
+\begin{table}[!t]
+    \centering
+    \caption{Observed hard-timing results over all evaluated runs.}
+    \label{tab:hard_safety_summary}
+    \begin{tabular}{lccc}
+        \hline
+        Method & Deadline-miss ratio & Min. slack  & Negative runs \\
+        \hline
+        Hard-Only       & 0 & 3~ms  & 0 \\
+        Static-Window   & 0 & 3~ms  & 0 \\
+        Proposed        & 0 & 0~ms  & 0 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+As shown in Fig.~\ref{fig:exp3_controlled_delay}, the proposed method
+introduces maximum hard sink-finish shifts of 0.98--1.29~s, while
+20.5\%--24.5\% of submitted soft FPGA batches are admitted only through
+residual path slack. These results empirically indicate that the derived timing margins remain nonnegative and usable in all evaluated settings.
+
+\begin{figure}[!t]
+    \centering
+    \begin{subfigure}[t]{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{experiment3_controlled_delay.png}
+        \caption{Maximum hard finish shift.}
+        \label{fig:exp3_sink_shift}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{experiment3_slack_enabled_ratio.png}
+        \caption{Slack-enabled batch ratio.}
+        \label{fig:exp3_slack_enabled}
+    \end{subfigure}
+    \caption{Controlled use of hard-path timing margins under different soft-load levels and hard-workload tightness classes.}
+    \label{fig:exp3_controlled_delay}
+\end{figure}
+
+\subsubsection{Effectiveness of Path-Slack-Aware Admission}
+\label{sec:path_slack_effectiveness}
+
+We compare Static-Window and the proposed path-slack-aware mechanism under identical workloads and utility policies. Figure~\ref{fig:exp1_soft_performance} reports the soft-job drop ratio and mean response time across all load levels and hard-workload tightness classes.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=0.48\textwidth]{experiment1_soft_performance_main.png}
+    \caption{Soft-workload performance of Static-Window and the proposed path-slack-aware admission mechanism under different hard timing tightness and per-task offered-load levels. Error bars show 95\% Student's $t$ confidence intervals.}
+    \label{fig:exp1_soft_performance}
+\end{figure}
+
+At low loads, both methods incur almost no soft-job drops, whereas Static-Window becomes increasingly restrictive as the load rises. At $L_4$, the proposed mechanism reduces the drop ratio by 46.0\%, 62.5\%, and 45.2\% for tight, medium, and loose hard workloads, respectively, with the medium group decreasing from 3.03\% to 1.14\%.
+
+The proposed method also lowers the mean soft-job response time at all parameter points, with reductions of 16.3\%, 17.4\%, and 14.7\% at $L_4$. These results show that exploiting residual hard-path slack enlarges the admissible batch region and improves both soft-job timeliness and overload resilience over static-window admission.
+
+\subsubsection{Impact of Online Batch Selection}
+\label{sec:batch_selection_effectiveness}
+
+We finally compare No-Batching $\Pi^{\mathrm{NB}}$, Max-Batch $\Pi^{\mathrm{MB}}$, and Utility-Based $\Pi^{\mathrm{U}}$ under the same admission and replanning mechanisms. At $L_4$, their mean admitted batch sizes are 1.00, 1.69, and 1.25, respectively, confirming that Utility-Based adopts a more moderate batching strategy than Max-Batch.
+
+\begin{figure}[!t]
+    \centering
+    \begin{subfigure}[t]{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{experiment2_response_time.png}
+        \caption{Mean soft-job response time.}
+        \label{fig:exp2_response_time}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{experiment2_queue_waiting.png}
+        \caption{Mean soft FPGA queue waiting time.}
+        \label{fig:exp2_queue_waiting}
+    \end{subfigure}
+    \caption{Latency performance of the three batch-selection policies under medium hard-workload tightness.}
+    \label{fig:exp2_latency}
+\end{figure}
+
+Figure~\ref{fig:exp2_latency} shows that larger batches reduce FPGA queue waiting. At $L_4$, the waiting times are 1.01~s, 0.79~s, and 0.91~s for No-Batching, Max-Batch, and Utility-Based, respectively, while the corresponding mean soft-job response times are 3.70~s, 3.68~s, and 3.65~s. Thus, Max-Batch most effectively drains FPGA queues, whereas Utility-Based achieves the lowest end-to-end latency at high loads. Overall, batch selection has a stronger effect on local FPGA queueing than on complete soft-DAG latency.
+
+\section{Conclusion} 
+\label{sec:conclusion} 
+This paper presented a hard-safe runtime scheduling framework for hard and soft typed-DAG workloads on CPU--FPGA reconfigurable embedded platforms. Path-level analysis provides safety margins for admitting soft CPU actions and non-preemptive FPGA batches, while event-driven replanning preserves hard timing guarantees after job renewal and batch commitment. Evaluation results show improved soft-job admission and response time over static-window scheduling, with utility-based batch selection balancing configuration reuse, FPGA queue relief, and end-to-end latency.
+
+% \section*{References}
+
+\bibliographystyle{IEEEtran}
+\bibliography{reference}
+
+\end{document}
