@@ -129,4 +129,3 @@ python -m experiments.real_heterogeneous.chapter4_runner \
 Hard EO/SAR周期为15001/90001ms；两Soft EO周期均15000ms，Offset7300/14800ms、task_id分别2/3。
 在线算法没有新增语义，仅增加第二个Soft任务配置；主线②需要为两个task_id绑定独立输入及Buffer所有权。
 新接口辅助元数据与实际任务表一致，能耗仍是Hard-only安全界/PARTIAL，混合调度结果是有限模型窗口，不是板端认证。
-
