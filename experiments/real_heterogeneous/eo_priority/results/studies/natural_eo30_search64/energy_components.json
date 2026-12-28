@@ -1,0 +1,70 @@
+{
+  "cpu_dynamic_mw": 127.75952417200988,
+  "npu_pl_resident_and_activity_mw": 554.7853923417869,
+  "fpga_dynamic_increment_mw": 9.95527410129094,
+  "rp": [
+    {
+      "resource": 10,
+      "configuration_utilization": 0.03032970330881709,
+      "execution_utilization": 0.40112956125732024,
+      "gap_utilization": 0.5685407354338626,
+      "execution_baseline_mw": 17.059934194822812,
+      "resident_baseline_lower_mw": 41.197331117667446,
+      "resident_baseline_upper_mw": 48.40074223561449,
+      "reconfiguration_lp_lower_mw": 1.3636498201137306,
+      "reconfiguration_lp_upper_mw": 1.4005953661529882,
+      "fpga_dynamic_increment_mw": 9.93945139325615
+    },
+    {
+      "resource": 11,
+      "configuration_utilization": 0.011663945079481455,
+      "execution_utilization": 0.009764388309394474,
+      "gap_utilization": 0.978571666611124,
+      "execution_baseline_mw": 0.0636345186123238,
+      "resident_baseline_lower_mw": 6.44098606991702,
+      "resident_baseline_upper_mw": 6.44098606991702,
+      "reconfiguration_lp_lower_mw": 0.07601393008298063,
+      "reconfiguration_lp_upper_mw": 0.07601393008298063,
+      "fpga_dynamic_increment_mw": 0.015822708034791882
+    }
+  ],
+  "total_bounds": {
+    "base": {
+      "lower_mw": 741.5372147761168,
+      "upper_mw": 748.9374093867002
+    },
+    "transition_lp": {
+      "lower_mw": 741.5781715528689,
+      "upper_mw": 748.8185282168552
+    },
+    "lp_m3": {
+      "lower_mw": 741.8474088624013,
+      "upper_mw": 748.8185282168552
+    },
+    "lp_m4": {
+      "lower_mw": 741.8474088624013,
+      "upper_mw": 748.8185282168552
+    },
+    "intersection": {
+      "lower_mw": 741.8474088624013,
+      "upper_mw": 748.8185282168552
+    },
+    "response_bounds": [
+      [
+        0,
+        12937
+      ],
+      [
+        1,
+        89574
+      ]
+    ],
+    "base_seconds": 0.00011000002268701792,
+    "lp_seconds": 0.015892700059339404,
+    "m3_seconds": 0.00029639992862939835,
+    "m4_seconds": 0.00033220008481293917,
+    "m3_certified_fraction": 0.5901172492720342,
+    "m4_certified_fraction": 0.5901172492720342
+  },
+  "scope": "Exact fixed-activity terms plus conservative component ranges; no trace-based tightening"
+}

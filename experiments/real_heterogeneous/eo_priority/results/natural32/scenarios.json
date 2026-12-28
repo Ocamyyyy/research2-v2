@@ -1,0 +1,168 @@
+[
+  {
+    "eo_period_ms": 10007,
+    "eo_deadline_ms": 10000,
+    "sar_period_ms": 120011,
+    "hyperperiod_ms": 1200950077,
+    "config": "experiments\\real_heterogeneous\\output\\eo_natural_screen_001\\eo_10007.json",
+    "output": "experiments\\real_heterogeneous\\output\\eo_natural_screen_001\\search_10007",
+    "search_status": "PARTIAL",
+    "nominal_rm_set": [
+      [
+        10,
+        "NMS"
+      ],
+      [
+        11,
+        "ImageMake"
+      ]
+    ],
+    "trace_coverage": null,
+    "winner": "batch_1_1_1_1_20_20_1_10_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_0_0_0_0_1_1_1_1_1_1_0",
+    "nominal_four_rm": false,
+    "soft_choice": 3,
+    "lower_mw": 949.911420774047,
+    "upper_mw": 949.911420774047
+  },
+  {
+    "eo_period_ms": 12007,
+    "eo_deadline_ms": 12000,
+    "sar_period_ms": 120011,
+    "hyperperiod_ms": 1440972077,
+    "config": "experiments\\real_heterogeneous\\output\\eo_natural_screen_001\\eo_12007.json",
+    "output": "experiments\\real_heterogeneous\\output\\eo_natural_screen_001\\search_12007",
+    "search_status": "PARTIAL",
+    "nominal_rm_set": [
+      [
+        10,
+        "NMS"
+      ],
+      [
+        11,
+        "ImageMake"
+      ]
+    ],
+    "trace_coverage": null,
+    "winner": "batch_1_1_1_1_20_20_1_10_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_0_0_0_0_1_1_1_1_1_1_0",
+    "nominal_four_rm": false,
+    "soft_choice": 3,
+    "lower_mw": 906.8533314041246,
+    "upper_mw": 906.8533314041246
+  },
+  {
+    "eo_period_ms": 15007,
+    "eo_deadline_ms": 15000,
+    "sar_period_ms": 120011,
+    "hyperperiod_ms": 1801005077,
+    "config": "experiments\\real_heterogeneous\\output\\eo_natural_screen_001\\eo_15007.json",
+    "output": "experiments\\real_heterogeneous\\output\\eo_natural_screen_001\\search_15007",
+    "search_status": "PARTIAL",
+    "nominal_rm_set": [
+      [
+        10,
+        "FFT"
+      ],
+      [
+        10,
+        "NMS"
+      ],
+      [
+        11,
+        "ImageMake"
+      ]
+    ],
+    "trace_coverage": null,
+    "winner": "batch_1_11_0_1_20_20_1_10_1_1_1_10_1_1_1_1_1_1_10_1_1_0_1_1_10_1_10_10_0_1_1_1_10_1_1_10_1_1_0",
+    "nominal_four_rm": false,
+    "soft_choice": 0,
+    "lower_mw": 836.2768995312958,
+    "upper_mw": 843.3872063453365
+  },
+  {
+    "eo_period_ms": 20007,
+    "eo_deadline_ms": 20000,
+    "sar_period_ms": 120011,
+    "hyperperiod_ms": 2401060077,
+    "config": "experiments\\real_heterogeneous\\output\\eo_natural_screen_001\\eo_20007.json",
+    "output": "experiments\\real_heterogeneous\\output\\eo_natural_screen_001\\search_20007",
+    "search_status": "PARTIAL",
+    "nominal_rm_set": [
+      [
+        10,
+        "FFT"
+      ],
+      [
+        10,
+        "NMS"
+      ],
+      [
+        11,
+        "ImageMake"
+      ]
+    ],
+    "trace_coverage": null,
+    "winner": "batch_1_11_0_1_20_20_1_10_1_1_1_10_1_1_1_1_1_1_10_1_1_0_1_1_10_1_10_10_0_1_1_1_10_1_1_10_1_1_0",
+    "nominal_four_rm": false,
+    "soft_choice": 0,
+    "lower_mw": 793.2215928235029,
+    "upper_mw": 800.3624359362698
+  },
+  {
+    "eo_period_ms": 30007,
+    "eo_deadline_ms": 30000,
+    "sar_period_ms": 120011,
+    "hyperperiod_ms": 3601170077,
+    "config": "experiments\\real_heterogeneous\\output\\eo_natural_screen_001\\eo_30007.json",
+    "output": "experiments\\real_heterogeneous\\output\\eo_natural_screen_001\\search_30007",
+    "search_status": "PARTIAL",
+    "nominal_rm_set": [
+      [
+        10,
+        "FFT"
+      ],
+      [
+        10,
+        "NMS"
+      ],
+      [
+        11,
+        "ImageMake"
+      ]
+    ],
+    "trace_coverage": null,
+    "winner": "batch_1_11_0_1_20_20_1_10_1_1_1_10_1_1_1_1_1_1_10_1_1_0_1_1_10_1_10_10_0_1_1_1_10_1_1_10_1_1_0",
+    "nominal_four_rm": false,
+    "soft_choice": 0,
+    "lower_mw": 750.310317181946,
+    "upper_mw": 757.3184166128036
+  },
+  {
+    "eo_period_ms": 40007,
+    "eo_deadline_ms": 40000,
+    "sar_period_ms": 120011,
+    "hyperperiod_ms": 4801280077,
+    "config": "experiments\\real_heterogeneous\\output\\eo_natural_screen_001\\eo_40007.json",
+    "output": "experiments\\real_heterogeneous\\output\\eo_natural_screen_001\\search_40007",
+    "search_status": "PARTIAL",
+    "nominal_rm_set": [
+      [
+        10,
+        "FFT"
+      ],
+      [
+        10,
+        "NMS"
+      ],
+      [
+        11,
+        "ImageMake"
+      ]
+    ],
+    "trace_coverage": null,
+    "winner": "batch_1_11_0_1_20_20_1_10_1_1_1_10_1_1_1_1_1_1_10_1_1_0_1_1_10_1_10_10_0_1_1_1_10_1_1_10_1_1_0",
+    "nominal_four_rm": false,
+    "soft_choice": 0,
+    "lower_mw": 728.8299778711626,
+    "upper_mw": 735.7926412583757
+  }
+]

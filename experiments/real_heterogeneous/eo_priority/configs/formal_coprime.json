@@ -1,0 +1,57 @@
+{
+  "schema": "chapter4-eo-priority-study-v1",
+  "purpose": "PRIMARY scalability experiment: coprime millisecond Hard periods, bounded PARTIAL expected",
+  "priorities": [
+    "EO_FIRST",
+    "SAR_FIRST"
+  ],
+  "eo_deadlines_ms": [
+    30000,
+    60000,
+    120000
+  ],
+  "coverage": [
+    true,
+    false
+  ],
+  "methods": [
+    "QHA",
+    "RANDOM",
+    "LLH_ONLY"
+  ],
+  "search_seeds": [
+    91501,
+    91502
+  ],
+  "unique_budget": 384,
+  "exact_boundaries": 10000,
+  "runtime_ticks": 360001,
+  "runtime_wall_seconds": 900,
+  "soft_periods_ms": [
+    60000,
+    30000,
+    9000
+  ],
+  "search_objective": "BOUND_UPPER",
+  "population": 16,
+  "iterations": 12,
+  "phase_iterations": 1,
+  "elitism_ratio": 0.125,
+  "operators": [
+    "LLH1",
+    "LLH2",
+    "LLH4",
+    "LLH5"
+  ],
+  "operator_selection": "fixed_uniform",
+  "mapping_space": "FULL_ELIGIBLE",
+  "initial_mapping": "same fast_coverage_reference across methods and constraint arms",
+  "notes": [
+    "No Offset resampling; Hard offsets 0/0, Soft offset 7300 ms remain fixed.",
+    "Each selected Hard mapping is held fixed across all three Soft-load scenarios.",
+    "No PARTIAL or finite-window average is a long-term EXACT value.",
+    "RM coverage is an explicit additional constraint, never a modified capability.",
+    "EO period 120007 ms, SAR period 120011 ms; H=14402160077 ms. No full-H trace required."
+  ],
+  "period_profile": "COPRIME_MS"
+}

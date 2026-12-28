@@ -1,0 +1,58 @@
+{
+  "schema": "chapter4-eo-priority-study-v1",
+  "purpose": "USER-RUN natural coverage verification; no qualifying main scene claimed yet",
+  "priorities": [
+    "EO_FIRST",
+    "SAR_FIRST"
+  ],
+  "eo_deadlines_ms": [
+    30000
+  ],
+  "coverage": [
+    false
+  ],
+  "methods": [
+    "QHA",
+    "RANDOM",
+    "LLH_ONLY"
+  ],
+  "search_seeds": [
+    91501,
+    91502
+  ],
+  "unique_budget": 384,
+  "exact_boundaries": 10000,
+  "runtime_ticks": 360001,
+  "runtime_wall_seconds": 900,
+  "soft_periods_ms": [
+    60000,
+    30000,
+    9000
+  ],
+  "search_objective": "BOUND_UPPER",
+  "population": 16,
+  "iterations": 12,
+  "phase_iterations": 1,
+  "elitism_ratio": 0.125,
+  "operators": [
+    "LLH1",
+    "LLH2",
+    "LLH4",
+    "LLH5"
+  ],
+  "operator_selection": "fixed_uniform",
+  "mapping_space": "FULL_ELIGIBLE",
+  "initial_mapping": "execution-time baseline without any RM reservation",
+  "notes": [
+    "Do not replace the winner using RM coverage or validation power.",
+    "Hard energy search excludes Soft energy; Soft is nominal-load balanced.",
+    "All power, execution and reconfiguration values remain frozen.",
+    "Four-RM coverage is a post-search trace result, not a constraint."
+  ],
+  "period_profile": "CUSTOM_COPRIME",
+  "hard_periods_ms": {
+    "hard_eo": 30007,
+    "hard_sar": 120011
+  },
+  "initial_policy": "TIME_FIRST"
+}

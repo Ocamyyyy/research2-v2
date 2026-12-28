@@ -1,0 +1,130 @@
+{
+  "status": "FINITE_MODEL_TRACE",
+  "ticks": 120001,
+  "requested_ticks": 120001,
+  "wall_budget_seconds": 45.0,
+  "tick_ns": 1000000,
+  "seconds": 17.63964369997848,
+  "hard_completions": [
+    {
+      "task_id": 0,
+      "job_id": 1,
+      "release_time": 0,
+      "completion_time": 5841,
+      "absolute_deadline": 30000
+    },
+    {
+      "task_id": 1,
+      "job_id": 1,
+      "release_time": 0,
+      "completion_time": 38836,
+      "absolute_deadline": 120000
+    }
+  ],
+  "hard_misses": [],
+  "soft_completions": [
+    {
+      "task_id": 2,
+      "job_id": 1,
+      "release_time": 7300,
+      "completion_time": 9000
+    },
+    {
+      "task_id": 2,
+      "job_id": 2,
+      "release_time": 67300,
+      "completion_time": 69180
+    }
+  ],
+  "soft_choice": 1,
+  "soft_mapping_policy": "balanced",
+  "rm_compute_instances_started": {
+    "ImageMake": 1,
+    "NMS": 3,
+    "FFT": 1,
+    "M2": 1
+  },
+  "rm_switches_between_compute_instances": {
+    "10": 2,
+    "11": 1
+  },
+  "rec_operations_started": 5,
+  "soft_batches": [
+    {
+      "batch_id": 1,
+      "task_id": 2,
+      "node_id": 4,
+      "target_rp_id": 10,
+      "requires_reconfiguration": false,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 1,
+          "node_id": 4
+        }
+      ],
+      "submit_time": 8939,
+      "config_end_time": 8939,
+      "execution_end_time": 8999
+    },
+    {
+      "batch_id": 2,
+      "task_id": 2,
+      "node_id": 4,
+      "target_rp_id": 10,
+      "requires_reconfiguration": true,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 2,
+          "node_id": 4
+        }
+      ],
+      "submit_time": 68939,
+      "config_end_time": 69119,
+      "execution_end_time": 69179
+    }
+  ],
+  "soft_reuse_batches": 1,
+  "ledger": [],
+  "npu_actions": [
+    {
+      "time": 8555,
+      "end": 8738,
+      "task_id": 2,
+      "job_id": 1,
+      "node_id": 2,
+      "resource_id": 20
+    },
+    {
+      "time": 68555,
+      "end": 68738,
+      "task_id": 2,
+      "job_id": 2,
+      "node_id": 2,
+      "resource_id": 20
+    }
+  ],
+  "future_path_reservations": {},
+  "coverage_validated": true,
+  "deployment_approved": false,
+  "resource_busy_ticks": {
+    "0": 3748,
+    "1": 22576,
+    "10": 6836,
+    "11": 17614,
+    "20": 510,
+    "99": 1242
+  },
+  "resource_utilization": {
+    "0": 0.03123307305772452,
+    "1": 0.18813176556862027,
+    "10": 0.05696619194840043,
+    "11": 0.1467821101490821,
+    "20": 0.0042499645836284695,
+    "99": 0.010349913750718745
+  },
+  "horizon_complete": true,
+  "npu_ledger_charge_ticks": 0,
+  "charge_scope": "SUM_OVER_PATHS_NOT_SINGLE_PATH_DELAY"
+}

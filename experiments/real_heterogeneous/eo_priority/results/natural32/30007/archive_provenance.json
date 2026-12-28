@@ -1,0 +1,10 @@
+{
+  "source_run": "experiments\\real_heterogeneous\\output\\eo_natural_screen_001\\search_30007",
+  "input_copy": "rebased source references for portability; original manifest retains original run identity",
+  "excluded": [
+    "*.pkl",
+    "candidate cache",
+    "runtime checkpoint"
+  ],
+  "no_search_rerun": true
+}

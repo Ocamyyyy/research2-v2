@@ -1,0 +1,26 @@
+[
+  {
+    "node": "S3_0",
+    "CPU_ticks": 245,
+    "RP_API_ticks": 24514,
+    "CPU_activity_uj": 122500.0,
+    "RP_increment_only_uj": 191576.91,
+    "scope": "local evidence under frozen activity assumption, not global dominance"
+  },
+  {
+    "node": "S6_0",
+    "CPU_ticks": 207,
+    "RP_API_ticks": 16951,
+    "CPU_activity_uj": 103500.0,
+    "RP_increment_only_uj": 132464.25,
+    "scope": "local evidence under frozen activity assumption, not global dominance"
+  },
+  {
+    "node": "S9_0",
+    "CPU_ticks": 152,
+    "RP_API_ticks": 24400,
+    "CPU_activity_uj": 76000.0,
+    "RP_increment_only_uj": 190686.0,
+    "scope": "local evidence under frozen activity assumption, not global dominance"
+  }
+]

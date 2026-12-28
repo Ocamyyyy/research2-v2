@@ -1,0 +1,9 @@
+{
+  "status": "NOT_MET_WITHIN_EXECUTED_BUDGETS",
+  "global_nonexistence_proven": false,
+  "parameters_modified_to_force_coverage": false,
+  "screen": "6 scenarios x32 unique; independent x64 reruns for EO15/30",
+  "winner_replaced_after_trace": false,
+  "missing_RM": "M2",
+  "current_primary_paper_scene_frozen": false
+}

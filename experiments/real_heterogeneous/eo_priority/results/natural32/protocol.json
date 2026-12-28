@@ -1,0 +1,22 @@
+{
+  "nominal_eo_periods_ms": [
+    10000,
+    12000,
+    15000,
+    20000,
+    30000,
+    40000
+  ],
+  "actual_period_rule": "nominal+7 ms",
+  "sar_period_ms": 120011,
+  "eo_deadline_rule": "nominal ms",
+  "budget": 32,
+  "search_seed": 91601,
+  "coverage_constraint": false,
+  "initial_policy": "TIME_FIRST",
+  "trace_limit": 2,
+  "trace_ticks": 130001,
+  "trace_wall_seconds": 45,
+  "winner_rule": "lowest valid BOUND_UPPER BEFORE any trace; no replacement by coverage",
+  "scenario_rule": "shortest EO period whose selected winner naturally passes workload coverage trace"
+}

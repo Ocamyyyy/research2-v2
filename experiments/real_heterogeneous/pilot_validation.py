@@ -81,7 +81,8 @@ def covers(model, mapping):
     return {(10, 'FFT'), (10, 'NMS'), (11, 'M2'), (11, 'ImageMake')} <= found
 
 
-def mixed_trace(record, model, output, ticks, *, soft_mapping='balanced', wall_seconds=30):
+def mixed_trace(record, model, output, ticks, *, soft_mapping='balanced', wall_seconds=30,
+                progress_callback=None):
     caps = {k: v for k, v in model.capabilities.items() if k[0] >= len(model.hard_tasks)}
     choice, alternatives = choose_soft_mapping(record.mapped_tasks, model.soft_tasks, model.platform, caps)
     if soft_mapping == 'fpga_coverage':
@@ -90,16 +91,27 @@ def mixed_trace(record, model, output, ticks, *, soft_mapping='balanced', wall_s
     sim = UnifiedRuntimeSimulator(record.mapped_tasks, choice['tasks'], model.platform, record.rta_result,
             policy=SoftSchedulingPolicy(1, 1, .5, .5, .25, .25),
             hard_safety_validation_mode=HardSafetyValidationMode.THEORY_FAIL_FAST)
-    sim.initialize(); traces = []; open_rows = {}; completions = []; soft_completions = []
+    sim.initialize(); traces = []; open_rows = {}; completions = []; soft_completions = []; soft_releases = []
     node_tables = {t.task_id: t.nodes for t in [*record.mapped_tasks, *choice['tasks']]}
     identities = set(); rm_counts = Counter(); switches = Counter(); batches = {}; last_rm = {}; rec_ids = set()
     started = perf_counter()
     for index in range(ticks):
         if perf_counter()-started >= wall_seconds:
             break
-        event = sim.step(); snap = event.execution_snapshot
+        try:
+            event = sim.step()
+        except Exception as exc:
+            import pickle
+            save(output/'runtime_failure.json', {'time': sim.state.time, 'error': f'{type(exc).__name__}: {exc}',
+                 'hard_completions': completions, 'soft_completions': soft_completions,
+                 'ledger': sim.state.unified_admission_ledger})
+            save(output/'runtime_trace_before_failure.json', traces+list(open_rows.values()))
+            (output/'runtime_error_checkpoint.pkl').write_bytes(pickle.dumps(sim))
+            raise
+        snap = event.execution_snapshot
         completions.extend(asdict(e) for e in event.hard_job_completion_events)
         soft_completions.extend(asdict(e) for e in event.soft_job_completion_events)
+        soft_releases.extend(asdict(e) for e in event.soft_job_release_events)
         if event.submitted_fpga_batch:
             batch = event.submitted_fpga_batch; batches[batch.batch_id] = asdict(batch)
         for rid in [*model.platform.all_resource_ids(), model.platform.rec.resource_id]:
@@ -132,7 +144,11 @@ def mixed_trace(record, model, output, ticks, *, soft_mapping='balanced', wall_s
                 if old is not None: traces.append(old)
                 open_rows[rid] = {'resource': rid, 'start': snap.start, 'end': snap.end, 'label': label}
         if (index+1) % 10000 == 0:
-            print(f'MIXED {index+1}/{ticks} ticks | Hard {len(completions)} | Soft {len(soft_completions)}', flush=True)
+            if progress_callback is not None:
+                progress_callback({'ticks': index+1, 'target': ticks,
+                                   'hard_completed': len(completions), 'soft_completed': len(soft_completions)})
+            else:
+                print(f'MIXED {index+1}/{ticks} ticks | Hard {len(completions)} | Soft {len(soft_completions)}', flush=True)
     traces.extend(open_rows.values())
     miss = [e for e in completions if e['completion_time'] > e['absolute_deadline']]
     import pickle
@@ -141,6 +157,8 @@ def mixed_trace(record, model, output, ticks, *, soft_mapping='balanced', wall_s
               'wall_budget_seconds': wall_seconds, 'tick_ns': model.config['tick_ns'],
               'seconds': perf_counter()-started, 'hard_completions': completions, 'hard_misses': miss,
               'soft_completions': soft_completions, 'soft_choice': choice['id'],
+              'soft_release_attempts': soft_releases,
+              'soft_dropped_jobs': sum(e['dropped'] for e in soft_releases),
               'soft_mapping_policy': soft_mapping, 'rm_compute_instances_started': dict(rm_counts),
               'rm_switches_between_compute_instances': dict(switches), 'rec_operations_started': len(rec_ids),
               'soft_batches': list(batches.values()),
