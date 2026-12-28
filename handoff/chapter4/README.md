@@ -122,3 +122,11 @@ python -m experiments.real_heterogeneous.chapter4_runner \
 需要以测试与容差重新核对，环境记录不是跨平台bit-exact承诺。
 本次 Git 提交由用户自行 push；Codex 不推送、不创建远端 PR、不改写 main。
 提交范围与独立暂存树验证记录见 `FREEZE_AUDIT.md`。
+# 双Soft EO三算法对照补充
+
+本轮独立结果见 `experiments/real_heterogeneous/period_joint_screen/dual_soft_evidence/README.md`。
+6次搜索结果及1个TIME_FIRST基线的7个900.001s窗口均已完成；QHA部署候选保留Seed91832，另存全方法最低训练上界的LLH-only候选，不静默替换映射。
+Hard EO/SAR周期为15001/90001ms；两Soft EO周期均15000ms，Offset7300/14800ms、task_id分别2/3。
+在线算法没有新增语义，仅增加第二个Soft任务配置；主线②需要为两个task_id绑定独立输入及Buffer所有权。
+新接口辅助元数据与实际任务表一致，能耗仍是Hard-only安全界/PARTIAL，混合调度结果是有限模型窗口，不是板端认证。
+

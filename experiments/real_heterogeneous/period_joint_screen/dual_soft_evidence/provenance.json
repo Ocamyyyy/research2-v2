@@ -1,0 +1,45 @@
+{
+  "base_commit": "72fc7fc852c45104bbdc34faea41406f5c4e1928",
+  "source_output": "experiments\\real_heterogeneous\\output\\dual_soft_comparison_001",
+  "source_data_readonly_reuse": "two completed QHA runs from multiple_soft_eo_qha_final_001",
+  "new_runs": [
+    "RANDOM_s91831",
+    "RANDOM_s91832",
+    "LLH_ONLY_s91831",
+    "LLH_ONLY_s91832",
+    "TIME_FIRST_s0"
+  ],
+  "actual_status": "7/7 COMPLETE; 0 ERROR; 0 INCOMPLETE",
+  "quick_tests_passed": 30,
+  "graphs": "9 groups, 600dpi JPG/vector PDF/source CSV, retained locally under source_output/analysis/figures",
+  "deployment_scope": "MODEL_ONLY_NOT_BOARD_CERTIFIED",
+  "code_sha256": {
+    "dual_soft_comparison.py": "69b0c455c112123ff810b363f919c779d9c4c33f71dd89d8bebcca56000db616",
+    "dual_soft_comparison_analysis.py": "db8ed0c7e46ccca60a0f5d03cc3bc83b1f66f052243795d86cb4f07189f319df"
+  },
+  "files_sha256": {
+    ".gitattributes": "2cacd8c5b88d28a6324a5b106d17970ce30df8e32f9b76c87d00d4ca430747a8",
+    "convergence.csv": "c53db2be2050232afb0e51c4426d323c17a555560210425b67736d2fd6b010b1",
+    "final_mapping.csv": "eccdf08a74d70c25b927690a91eeec6d7ecbecc445d95eaeab15a89745add276",
+    "hard_energy_components.csv": "3b56b6dd38469dfb1f45219b203c7157a796bb95456f2117e5cfbe196cc81cd0",
+    "hard_rta.csv": "7e9ce506366573cf979e6b5d70e61c30a0db605ec6ffb10ad43d27bb2f731639",
+    "input_audit.csv": "df2868a3dcf6065c4767cc4ce8dc15e5e615f9cc79e30a5d599d5eb6ae64cd9c",
+    "jobs.csv": "037daf3b22cd85af28ffcb91a892bc4df5a44f0d4435e1553a560ecdb2063896",
+    "lowest_upper_observed_interface.json": "64deaa4855efe643b428620be5dcdf332f75064c7ab3283d99fd8074c7ec4675",
+    "manifest.json": "24e43633315bbaf01fb2bfd6001c3e03bd6312cf0c4676ff5c6336606192a2fa",
+    "methods.csv": "d1602cc7a33396e15900b278b8085222182be9f6c81fb180a4b68bee721dcce8",
+    "mixed_runtime.json": "7f9e95a83502ef61ff70c63d0bfce4b3d0c5f94b97c904676bf0ac08943aaa76",
+    "paired_training_comparison.csv": "8beb495e68d07d5fca3c0ab4147762dabb2d02e0d8dfa667834153c22e42b233",
+    "path_slack.csv": "02a04a889ff592833b30db79bfe814b7515cd3996603e3a5ef0889b746327f71",
+    "posthoc_interval_dominance.csv": "d73f837cf5dae274dc72f34ca6761df8902510c2ed50a6a99588c2becb71372d",
+    "raw_run_summary.json": "291ad657a48bfbbc45aadb7c98d532ffe5b0fbfeb7c8b6443426cf9ddf9d3742",
+    "report.md": "1cb358b4302c4e56eff852c96cbeaaa08b202ec8b48ba1da59fc74f9c71a36c8",
+    "resource_utilization.csv": "adc79d0ef7d8b0012e9fe89aa73ab8b0b5a1cf772bbc73c81edb471d1353e470",
+    "rm_execution.csv": "cd1e6c4b4b55d81885f28d59decf0996d51d15c48a6e75e920e7e8d1cd444a68",
+    "runs.csv": "18fc313f5882cfe379a0b70aa4443297c18aa011c12a5a5b47115f3135ca8aa8",
+    "runtime_interface.json": "37a646b9158262827f72dae6807807fdc846c899f680027936de0fd16837ee5f",
+    "runtime_trace.json": "48b49d89cb34332b2e48792a2913ee5bc27dae491f6003a17134888c862cd904",
+    "summary.json": "6ac6cce7b244a754e8ba003d361da60eb329ab2068248a0c0c40683c94976132",
+    "validation.json": "18f14829eae0c431fd5f3d03b68661bcc4040b632fcdce4d00e7e65d4350f404"
+  }
+}

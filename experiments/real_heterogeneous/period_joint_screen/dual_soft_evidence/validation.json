@@ -1,0 +1,17 @@
+{
+  "complete_windows": 7,
+  "complete_searches": 6,
+  "search_unique_per_run": 384,
+  "reused_qha_searches": 2,
+  "new_searches": 4,
+  "failed_windows": 0,
+  "incomplete_windows": 0,
+  "exact_search_winners": 0,
+  "partial_search_winners": 6,
+  "baseline_status": "BOUND_ONLY",
+  "observed_hard_response_within_rta": true,
+  "identical_initial_candidates": true,
+  "figure_groups": 9,
+  "interface_hashes_verified": 7,
+  "quick_tests_passed": 30
+}

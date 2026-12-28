@@ -1,0 +1,16 @@
+{
+  "scene": {"eo_period_ms": 15001, "sar_period_ms": 90001, "eo_deadline_ms": 15000, "sar_deadline_ms": 90000},
+  "methods": ["QHA", "RANDOM", "LLH_ONLY"],
+  "search_seeds": [91831, 91832],
+  "search_unique_budget": 384,
+  "local_candidate_cap": 48,
+  "exact_boundaries": 10000,
+  "soft_count": 2,
+  "soft_period_ms": 15000,
+  "base_offset_ms": 7300,
+  "runtime_ticks": 900001,
+  "runtime_wall_seconds": 1800,
+  "qha_study": "experiments/real_heterogeneous/output/multiple_soft_eo_qha_final_001",
+  "include_time_first_baseline": true,
+  "coverage_constraint": false
+}
