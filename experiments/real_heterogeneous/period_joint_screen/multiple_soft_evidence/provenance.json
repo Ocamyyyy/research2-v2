@@ -1,0 +1,34 @@
+{
+  "status": "MODEL_SCENE_VALIDATED_NOT_BOARD_CERTIFIED",
+  "source_output": "experiments\\real_heterogeneous\\output\\multiple_soft_eo_qha_final_001",
+  "base_commit": "28eba8ce7e6335c79c2e8b308f5ef0206facea14",
+  "final_seed": 91832,
+  "selection": "Both QHA searches completed 384; minimum training BOUND_UPPER; Soft validation not fed back",
+  "hard_energy_status": "PARTIAL",
+  "mixed_energy_status": "FINITE_TRACE_ONLY",
+  "regression": "25 passed",
+  "interface_graph_hashes_verified": true,
+  "trace_resource_accounting_verified": true,
+  "code_sha256": {
+    "multiple_soft_eo.py": "5357a28b154d470c87d6567a03edd4ff4b14ffffb669e22acd71705b0470f620",
+    "multiple_soft_results.py": "ff365e790141f32c9ccdeb905a4505ae87aa1729b8863d8f28a99623c79cac7c"
+  },
+  "files_sha256": {
+    ".gitattributes": "2cacd8c5b88d28a6324a5b106d17970ce30df8e32f9b76c87d00d4ca430747a8",
+    "convergence.csv": "363bc3985d8b4466c039e83725bcfa4088105402aae35be583a66f108b6d3b01",
+    "final_mapping.csv": "6fa26d4e96754a094086c4799c2214ebd3840f3c3743d013cffe30f85c2f38b8",
+    "hard_energy_components.csv": "06237fed6a9f6b674ed29dba3cd1aa7d3d484ef55839037f56499b2f52e3bafa",
+    "jobs.csv": "6834366ed8d4ffa84b5a75128531e52a9ccc7eb22bc467ba4b6f3e08444975b9",
+    "manifest.json": "32f651f219d62640e26621b0f1f39ab6bd403b5da50804a9a4fa4b2a24597222",
+    "mixed_runtime.json": "7f9e95a83502ef61ff70c63d0bfce4b3d0c5f94b97c904676bf0ac08943aaa76",
+    "qha_runs.json": "3520ae11a2dbb18d97f8f2163ce186f493bf07570444fa314c167e2964002cdb",
+    "qha_source.json": "8e9dfaabee01882ce1ac9731618b9550356aa67c37dca91719b77ab6206a5f56",
+    "report.md": "8da307100ac7d0df13a9a01e2a87721e6e673aab9a0790a858b3856b4540fd41",
+    "resource_utilization.csv": "18dcd48bef05323fb3e16a4970b74d066fde128e9d8d4c8773e6a8ce74ae5855",
+    "rm_execution.csv": "e03a7b36262aedbfb8452c8aef749c918ed749c2d5ab7fa063dbfff975590f54",
+    "runtime_interface.json": "3ef4a6e4faaf893451c777ace67b1a40c9636df48ead02d210add5b0b3030bcd",
+    "runtime_trace.json": "48b49d89cb34332b2e48792a2913ee5bc27dae491f6003a17134888c862cd904",
+    "search_results.csv": "e54d7b92b15064e9217ac017ed52ff69f3d966d36efded30d83fff9b8cd3c1db",
+    "summary.json": "74c52373e14c17aef6c190725df5887f8e5e320d7960f3bf3eb3be3826167a26"
+  }
+}

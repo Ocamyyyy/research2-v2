@@ -1,0 +1,185 @@
+{
+  "selected_search_seed": 91832,
+  "selection": "Minimum final training BOUND_UPPER after both complete QHA searches",
+  "runs": [
+    {
+      "seed": 91831,
+      "unique_search": 384,
+      "evaluated_with_local": 426,
+      "rta_feasible_with_local": 204,
+      "rta_feasible_percent_with_local": 47.88732394366197,
+      "lower_mw": 854.8670177337547,
+      "upper_mw": 862.0378882794819,
+      "energy_status": "PARTIAL",
+      "search_seconds": 112.10286029998679,
+      "ticks": 900001,
+      "horizon_complete": true,
+      "hard_misses": 0,
+      "hard_completed": 70,
+      "soft_completed": 119,
+      "soft_requests": 120,
+      "soft_dropped": 0,
+      "rec_count": 240,
+      "reuse": 119,
+      "runtime_seconds": 126.39027440000791
+    },
+    {
+      "seed": 91832,
+      "unique_search": 384,
+      "evaluated_with_local": 426,
+      "rta_feasible_with_local": 199,
+      "rta_feasible_percent_with_local": 46.713615023474176,
+      "lower_mw": 849.2501008121907,
+      "upper_mw": 856.4209713579181,
+      "energy_status": "PARTIAL",
+      "search_seconds": 109.76105990004726,
+      "ticks": 900001,
+      "horizon_complete": true,
+      "hard_misses": 0,
+      "hard_completed": 70,
+      "soft_completed": 119,
+      "soft_requests": 120,
+      "soft_dropped": 0,
+      "rec_count": 121,
+      "reuse": 118,
+      "runtime_seconds": 130.20210719993338
+    }
+  ],
+  "tasks": [
+    {
+      "seed": 91831,
+      "task_id": 0,
+      "name": "hard_eo",
+      "criticality": "hard",
+      "completed": 60,
+      "requests": null,
+      "response_mean_ms": 7353.2,
+      "response_max_ms": 11924,
+      "observed_min_deadline_margin_ms": 3076
+    },
+    {
+      "seed": 91831,
+      "task_id": 1,
+      "name": "hard_sar",
+      "criticality": "hard",
+      "completed": 10,
+      "requests": null,
+      "response_mean_ms": 53657.5,
+      "response_max_ms": 53680,
+      "observed_min_deadline_margin_ms": 36320
+    },
+    {
+      "seed": 91831,
+      "task_id": 2,
+      "name": "soft_eo_1",
+      "criticality": "soft",
+      "completed": 60,
+      "requests": 60,
+      "response_mean_ms": 3376,
+      "response_max_ms": 3376,
+      "observed_min_deadline_margin_ms": null
+    },
+    {
+      "seed": 91831,
+      "task_id": 3,
+      "name": "soft_eo_2",
+      "criticality": "soft",
+      "completed": 59,
+      "requests": 60,
+      "response_mean_ms": 3376,
+      "response_max_ms": 3376,
+      "observed_min_deadline_margin_ms": null
+    },
+    {
+      "seed": 91832,
+      "task_id": 0,
+      "name": "hard_eo",
+      "criticality": "hard",
+      "completed": 60,
+      "requests": null,
+      "response_mean_ms": 6941.666666666667,
+      "response_max_ms": 11944,
+      "observed_min_deadline_margin_ms": 3056
+    },
+    {
+      "seed": 91832,
+      "task_id": 1,
+      "name": "hard_sar",
+      "criticality": "hard",
+      "completed": 10,
+      "requests": null,
+      "response_mean_ms": 54428.5,
+      "response_max_ms": 54451,
+      "observed_min_deadline_margin_ms": 35549
+    },
+    {
+      "seed": 91832,
+      "task_id": 2,
+      "name": "soft_eo_1",
+      "criticality": "soft",
+      "completed": 60,
+      "requests": 60,
+      "response_mean_ms": 3378.9166666666665,
+      "response_max_ms": 3551,
+      "observed_min_deadline_margin_ms": null
+    },
+    {
+      "seed": 91832,
+      "task_id": 3,
+      "name": "soft_eo_2",
+      "criticality": "soft",
+      "completed": 59,
+      "requests": 60,
+      "response_mean_ms": 3376,
+      "response_max_ms": 3376,
+      "observed_min_deadline_margin_ms": null
+    }
+  ],
+  "rm_execution": [
+    {
+      "seed": 91831,
+      "rm": "FFT",
+      "compute_starts": 60
+    },
+    {
+      "seed": 91831,
+      "rm": "M2",
+      "compute_starts": 0
+    },
+    {
+      "seed": 91831,
+      "rm": "ImageMake",
+      "compute_starts": 239
+    },
+    {
+      "seed": 91831,
+      "rm": "NMS",
+      "compute_starts": 60
+    },
+    {
+      "seed": 91832,
+      "rm": "FFT",
+      "compute_starts": 60
+    },
+    {
+      "seed": 91832,
+      "rm": "M2",
+      "compute_starts": 0
+    },
+    {
+      "seed": 91832,
+      "rm": "ImageMake",
+      "compute_starts": 119
+    },
+    {
+      "seed": 91832,
+      "rm": "NMS",
+      "compute_starts": 60
+    }
+  ],
+  "scope": "Hard-only proven power ranges; mixed finite model trace; no mixed long-term EXACT",
+  "algorithms_compared": [
+    "QHA"
+  ],
+  "global_optimum_proven": false
+}

@@ -1,0 +1,666 @@
+[
+  {
+    "scene": "e15001_s90001_de15000_ds90000",
+    "folder": "D:\\Workspace\\research2-v2\\experiments\\real_heterogeneous\\output\\multiple_soft_eo_qha_final_001\\search\\e15001_s90001_de15000_ds90000\\QHA_s91831_b384",
+    "method": "QHA",
+    "seed": 91831,
+    "search_budget": 384,
+    "search_unique": 384,
+    "common_local_unique": 48,
+    "total_distinct_evaluated": 426,
+    "new_rta_calls": 378,
+    "cache_hits": 6,
+    "seconds": 112.10286029998679,
+    "status": "PARTIAL",
+    "winner": {
+      "label": "batch_1_11_11_1_20_20_1_10_1_1_1_1_1_1_1_1_10_0_10_10_1_1_1_1_10_1_10_10_1_0_1_0_1_0_1_1_1_1_0",
+      "mapping_id": "677c73b015a9a225",
+      "mapping": {
+        "0:0": 1,
+        "0:1": 11,
+        "0:2": 11,
+        "0:3": 1,
+        "0:4": 20,
+        "0:5": 20,
+        "0:6": 1,
+        "0:7": 10,
+        "1:0": 1,
+        "1:1": 1,
+        "1:2": 1,
+        "1:3": 1,
+        "1:4": 1,
+        "1:5": 1,
+        "1:6": 1,
+        "1:7": 1,
+        "1:8": 10,
+        "1:9": 0,
+        "1:10": 10,
+        "1:11": 10,
+        "1:12": 1,
+        "1:13": 1,
+        "1:14": 1,
+        "1:15": 1,
+        "1:16": 10,
+        "1:17": 1,
+        "1:18": 10,
+        "1:19": 10,
+        "1:20": 1,
+        "1:21": 0,
+        "1:22": 1,
+        "1:23": 0,
+        "1:24": 1,
+        "1:25": 0,
+        "1:26": 1,
+        "1:27": 1,
+        "1:28": 1,
+        "1:29": 1,
+        "1:30": 0
+      },
+      "status": "BOUND_ONLY",
+      "rta_pass": true,
+      "lower_mw": 854.8670177337547,
+      "upper_mw": 862.0378882794819,
+      "has_m2": false,
+      "has_fft": true,
+      "has_nms": true,
+      "hard_functions": [
+        [
+          10,
+          "FFT"
+        ],
+        [
+          10,
+          "NMS"
+        ],
+        [
+          11,
+          "ImageMake"
+        ]
+      ],
+      "cpu_cluster_mean_load": 0.24044894934805147,
+      "resource_load": {
+        "0": 0.02843301741091766,
+        "1": 0.4524648812851853,
+        "10": 0.4398608497562332,
+        "11": 0.04286380907939471,
+        "20": 0.009599360042663822
+      },
+      "rec_load": 0.05966404090077139,
+      "critical_paths": {
+        "hard_eo": 5842.0,
+        "hard_sar": 15854.0
+      },
+      "response_ms": {
+        "hard_eo": 12937.0,
+        "hard_sar": 89574.0
+      },
+      "blocking": {
+        "hard_eo": {
+          "response_ticks": 12937.0,
+          "deadline_ticks": 15000,
+          "hp_interference": 0.0,
+          "self_interference": 322.0,
+          "fpga_lp_blocking": 6774.0,
+          "npu_lp_blocking": 0.0
+        },
+        "hard_sar": {
+          "response_ticks": 89574.0,
+          "deadline_ticks": 90000,
+          "hp_interference": 37632.0,
+          "self_interference": 33641.0,
+          "fpga_lp_blocking": 0.0,
+          "npu_lp_blocking": 0.0
+        }
+      },
+      "rta_seconds": 0.05056460003834218,
+      "evaluation_seconds": 0.07308480003848672,
+      "error": null
+    },
+    "best_m2": {
+      "label": "batch_1_1_1_1_20_20_0_10_0_1_0_1_1_1_1_1_1_10_10_10_11_1_0_1_1_10_1_1_0_0_1_1_1_1_1_1_1_0_0",
+      "mapping_id": "0e16c73b567f80db",
+      "mapping": {
+        "0:0": 1,
+        "0:1": 1,
+        "0:2": 1,
+        "0:3": 1,
+        "0:4": 20,
+        "0:5": 20,
+        "0:6": 0,
+        "0:7": 10,
+        "1:0": 0,
+        "1:1": 1,
+        "1:2": 0,
+        "1:3": 1,
+        "1:4": 1,
+        "1:5": 1,
+        "1:6": 1,
+        "1:7": 1,
+        "1:8": 1,
+        "1:9": 10,
+        "1:10": 10,
+        "1:11": 10,
+        "1:12": 11,
+        "1:13": 1,
+        "1:14": 0,
+        "1:15": 1,
+        "1:16": 1,
+        "1:17": 10,
+        "1:18": 1,
+        "1:19": 1,
+        "1:20": 0,
+        "1:21": 0,
+        "1:22": 1,
+        "1:23": 1,
+        "1:24": 1,
+        "1:25": 1,
+        "1:26": 1,
+        "1:27": 1,
+        "1:28": 1,
+        "1:29": 0,
+        "1:30": 0
+      },
+      "status": "BOUND_ONLY",
+      "rta_pass": true,
+      "lower_mw": 860.9229122181133,
+      "upper_mw": 869.8736164323554,
+      "has_m2": true,
+      "has_fft": true,
+      "has_nms": true,
+      "hard_functions": [
+        [
+          10,
+          "FFT"
+        ],
+        [
+          10,
+          "NMS"
+        ],
+        [
+          11,
+          "M2"
+        ]
+      ],
+      "cpu_cluster_mean_load": 0.253904316513231,
+      "resource_load": {
+        "0": 0.0326994848306617,
+        "1": 0.47510914819580025,
+        "10": 0.297440209985564,
+        "11": 0.1921423095298941,
+        "20": 0.009599360042663822
+      },
+      "rec_load": 0.032021199808888054,
+      "critical_paths": {
+        "hard_eo": 5531.0,
+        "hard_sar": 22625.0
+      },
+      "response_ms": {
+        "hard_eo": 11950.0,
+        "hard_sar": 78214.0
+      },
+      "blocking": {
+        "hard_eo": {
+          "response_ticks": 11950.0,
+          "deadline_ticks": 15000,
+          "hp_interference": 0.0,
+          "self_interference": 10.0,
+          "fpga_lp_blocking": 6409.0,
+          "npu_lp_blocking": 0.0
+        },
+        "hard_sar": {
+          "response_ticks": 78214.0,
+          "deadline_ticks": 90000,
+          "hp_interference": 37779.0,
+          "self_interference": 29384.0,
+          "fpga_lp_blocking": 0.0,
+          "npu_lp_blocking": 0.0
+        }
+      },
+      "rta_seconds": 0.04123339999932796,
+      "evaluation_seconds": 0.06296160002239048,
+      "error": null
+    },
+    "best_without_m2": {
+      "label": "batch_1_11_11_1_20_20_1_10_1_1_1_1_1_1_1_1_10_0_10_10_1_1_1_1_10_1_10_10_1_0_1_0_1_0_1_1_1_1_0",
+      "mapping_id": "677c73b015a9a225",
+      "mapping": {
+        "0:0": 1,
+        "0:1": 11,
+        "0:2": 11,
+        "0:3": 1,
+        "0:4": 20,
+        "0:5": 20,
+        "0:6": 1,
+        "0:7": 10,
+        "1:0": 1,
+        "1:1": 1,
+        "1:2": 1,
+        "1:3": 1,
+        "1:4": 1,
+        "1:5": 1,
+        "1:6": 1,
+        "1:7": 1,
+        "1:8": 10,
+        "1:9": 0,
+        "1:10": 10,
+        "1:11": 10,
+        "1:12": 1,
+        "1:13": 1,
+        "1:14": 1,
+        "1:15": 1,
+        "1:16": 10,
+        "1:17": 1,
+        "1:18": 10,
+        "1:19": 10,
+        "1:20": 1,
+        "1:21": 0,
+        "1:22": 1,
+        "1:23": 0,
+        "1:24": 1,
+        "1:25": 0,
+        "1:26": 1,
+        "1:27": 1,
+        "1:28": 1,
+        "1:29": 1,
+        "1:30": 0
+      },
+      "status": "BOUND_ONLY",
+      "rta_pass": true,
+      "lower_mw": 854.8670177337547,
+      "upper_mw": 862.0378882794819,
+      "has_m2": false,
+      "has_fft": true,
+      "has_nms": true,
+      "hard_functions": [
+        [
+          10,
+          "FFT"
+        ],
+        [
+          10,
+          "NMS"
+        ],
+        [
+          11,
+          "ImageMake"
+        ]
+      ],
+      "cpu_cluster_mean_load": 0.24044894934805147,
+      "resource_load": {
+        "0": 0.02843301741091766,
+        "1": 0.4524648812851853,
+        "10": 0.4398608497562332,
+        "11": 0.04286380907939471,
+        "20": 0.009599360042663822
+      },
+      "rec_load": 0.05966404090077139,
+      "critical_paths": {
+        "hard_eo": 5842.0,
+        "hard_sar": 15854.0
+      },
+      "response_ms": {
+        "hard_eo": 12937.0,
+        "hard_sar": 89574.0
+      },
+      "blocking": {
+        "hard_eo": {
+          "response_ticks": 12937.0,
+          "deadline_ticks": 15000,
+          "hp_interference": 0.0,
+          "self_interference": 322.0,
+          "fpga_lp_blocking": 6774.0,
+          "npu_lp_blocking": 0.0
+        },
+        "hard_sar": {
+          "response_ticks": 89574.0,
+          "deadline_ticks": 90000,
+          "hp_interference": 37632.0,
+          "self_interference": 33641.0,
+          "fpga_lp_blocking": 0.0,
+          "npu_lp_blocking": 0.0
+        }
+      },
+      "rta_seconds": 0.05056460003834218,
+      "evaluation_seconds": 0.07308480003848672,
+      "error": null
+    },
+    "cycle": {
+      "status": "PARTIAL",
+      "cycle_start_ms": null,
+      "cycle_length_ms": null,
+      "average_power_mw": null,
+      "energy_uj": null,
+      "tick_ns": 1000000
+    },
+    "kH": null,
+    "processed_boundaries": 10000
+  },
+  {
+    "scene": "e15001_s90001_de15000_ds90000",
+    "folder": "D:\\Workspace\\research2-v2\\experiments\\real_heterogeneous\\output\\multiple_soft_eo_qha_final_001\\search\\e15001_s90001_de15000_ds90000\\QHA_s91832_b384",
+    "method": "QHA",
+    "seed": 91832,
+    "search_budget": 384,
+    "search_unique": 384,
+    "common_local_unique": 48,
+    "total_distinct_evaluated": 426,
+    "new_rta_calls": 378,
+    "cache_hits": 6,
+    "seconds": 109.76105990004726,
+    "status": "PARTIAL",
+    "winner": {
+      "label": "batch_1_1_1_1_20_20_1_10_1_1_1_1_1_1_1_1_10_10_1_10_1_1_1_1_1_10_10_10_0_0_0_0_1_1_1_1_1_1_0",
+      "mapping_id": "da9f213e710ba211",
+      "mapping": {
+        "0:0": 1,
+        "0:1": 1,
+        "0:2": 1,
+        "0:3": 1,
+        "0:4": 20,
+        "0:5": 20,
+        "0:6": 1,
+        "0:7": 10,
+        "1:0": 1,
+        "1:1": 1,
+        "1:2": 1,
+        "1:3": 1,
+        "1:4": 1,
+        "1:5": 1,
+        "1:6": 1,
+        "1:7": 1,
+        "1:8": 10,
+        "1:9": 10,
+        "1:10": 1,
+        "1:11": 10,
+        "1:12": 1,
+        "1:13": 1,
+        "1:14": 1,
+        "1:15": 1,
+        "1:16": 1,
+        "1:17": 10,
+        "1:18": 10,
+        "1:19": 10,
+        "1:20": 0,
+        "1:21": 0,
+        "1:22": 0,
+        "1:23": 0,
+        "1:24": 1,
+        "1:25": 1,
+        "1:26": 1,
+        "1:27": 1,
+        "1:28": 1,
+        "1:29": 1,
+        "1:30": 0
+      },
+      "status": "BOUND_ONLY",
+      "rta_pass": true,
+      "lower_mw": 849.2501008121907,
+      "upper_mw": 856.4209713579181,
+      "has_m2": false,
+      "has_fft": true,
+      "has_nms": true,
+      "hard_functions": [
+        [
+          10,
+          "FFT"
+        ],
+        [
+          10,
+          "NMS"
+        ]
+      ],
+      "cpu_cluster_mean_load": 0.24107668311644154,
+      "resource_load": {
+        "0": 0.009266563704847724,
+        "1": 0.47288680252803533,
+        "10": 0.4398608497562332,
+        "11": 0.0,
+        "20": 0.009599360042663822
+      },
+      "rec_load": 0.036332263019296825,
+      "critical_paths": {
+        "hard_eo": 5530.0,
+        "hard_sar": 15851.0
+      },
+      "response_ms": {
+        "hard_eo": 11949.0,
+        "hard_sar": 88380.0
+      },
+      "blocking": {
+        "hard_eo": {
+          "response_ticks": 11949.0,
+          "deadline_ticks": 15000,
+          "hp_interference": 0.0,
+          "self_interference": 10.0,
+          "fpga_lp_blocking": 6409.0,
+          "npu_lp_blocking": 0.0
+        },
+        "hard_sar": {
+          "response_ticks": 88380.0,
+          "deadline_ticks": 90000,
+          "hp_interference": 37772.0,
+          "self_interference": 39927.0,
+          "fpga_lp_blocking": 0.0,
+          "npu_lp_blocking": 0.0
+        }
+      },
+      "rta_seconds": 0.04165109992027283,
+      "evaluation_seconds": 0.09314800007268786,
+      "error": null
+    },
+    "best_m2": {
+      "label": "batch_1_1_1_1_20_20_1_10_0_1_1_1_1_1_1_1_1_10_10_10_11_1_1_1_1_0_1_1_0_0_1_1_1_1_1_10_1_1_0",
+      "mapping_id": "8ea2363ace4a7e26",
+      "mapping": {
+        "0:0": 1,
+        "0:1": 1,
+        "0:2": 1,
+        "0:3": 1,
+        "0:4": 20,
+        "0:5": 20,
+        "0:6": 1,
+        "0:7": 10,
+        "1:0": 0,
+        "1:1": 1,
+        "1:2": 1,
+        "1:3": 1,
+        "1:4": 1,
+        "1:5": 1,
+        "1:6": 1,
+        "1:7": 1,
+        "1:8": 1,
+        "1:9": 10,
+        "1:10": 10,
+        "1:11": 10,
+        "1:12": 11,
+        "1:13": 1,
+        "1:14": 1,
+        "1:15": 1,
+        "1:16": 1,
+        "1:17": 0,
+        "1:18": 1,
+        "1:19": 1,
+        "1:20": 0,
+        "1:21": 0,
+        "1:22": 1,
+        "1:23": 1,
+        "1:24": 1,
+        "1:25": 1,
+        "1:26": 1,
+        "1:27": 10,
+        "1:28": 1,
+        "1:29": 1,
+        "1:30": 0
+      },
+      "status": "BOUND_ONLY",
+      "rta_pass": true,
+      "lower_mw": 863.2862514216284,
+      "upper_mw": 871.9273887421693,
+      "has_m2": true,
+      "has_fft": true,
+      "has_nms": true,
+      "hard_functions": [
+        [
+          10,
+          "FFT"
+        ],
+        [
+          10,
+          "NMS"
+        ],
+        [
+          11,
+          "M2"
+        ]
+      ],
+      "cpu_cluster_mean_load": 0.25565985441453826,
+      "resource_load": {
+        "0": 0.02907745469494783,
+        "1": 0.48224225413412863,
+        "10": 0.32187327184043224,
+        "11": 0.1921423095298941,
+        "20": 0.009599360042663822
+      },
+      "rec_load": 0.032021199808888054,
+      "critical_paths": {
+        "hard_eo": 5530.0,
+        "hard_sar": 30310.0
+      },
+      "response_ms": {
+        "hard_eo": 14148.0,
+        "hard_sar": 80424.0
+      },
+      "blocking": {
+        "hard_eo": {
+          "response_ticks": 14148.0,
+          "deadline_ticks": 15000,
+          "hp_interference": 0.0,
+          "self_interference": 10.0,
+          "fpga_lp_blocking": 8608.0,
+          "npu_lp_blocking": 0.0
+        },
+        "hard_sar": {
+          "response_ticks": 80424.0,
+          "deadline_ticks": 90000,
+          "hp_interference": 37772.0,
+          "self_interference": 23906.0,
+          "fpga_lp_blocking": 0.0,
+          "npu_lp_blocking": 0.0
+        }
+      },
+      "rta_seconds": 0.041242799954488873,
+      "evaluation_seconds": 0.06294530001468956,
+      "error": null
+    },
+    "best_without_m2": {
+      "label": "batch_1_1_1_1_20_20_1_10_1_1_1_1_1_1_1_1_10_10_1_10_1_1_1_1_1_10_10_10_0_0_0_0_1_1_1_1_1_1_0",
+      "mapping_id": "da9f213e710ba211",
+      "mapping": {
+        "0:0": 1,
+        "0:1": 1,
+        "0:2": 1,
+        "0:3": 1,
+        "0:4": 20,
+        "0:5": 20,
+        "0:6": 1,
+        "0:7": 10,
+        "1:0": 1,
+        "1:1": 1,
+        "1:2": 1,
+        "1:3": 1,
+        "1:4": 1,
+        "1:5": 1,
+        "1:6": 1,
+        "1:7": 1,
+        "1:8": 10,
+        "1:9": 10,
+        "1:10": 1,
+        "1:11": 10,
+        "1:12": 1,
+        "1:13": 1,
+        "1:14": 1,
+        "1:15": 1,
+        "1:16": 1,
+        "1:17": 10,
+        "1:18": 10,
+        "1:19": 10,
+        "1:20": 0,
+        "1:21": 0,
+        "1:22": 0,
+        "1:23": 0,
+        "1:24": 1,
+        "1:25": 1,
+        "1:26": 1,
+        "1:27": 1,
+        "1:28": 1,
+        "1:29": 1,
+        "1:30": 0
+      },
+      "status": "BOUND_ONLY",
+      "rta_pass": true,
+      "lower_mw": 849.2501008121907,
+      "upper_mw": 856.4209713579181,
+      "has_m2": false,
+      "has_fft": true,
+      "has_nms": true,
+      "hard_functions": [
+        [
+          10,
+          "FFT"
+        ],
+        [
+          10,
+          "NMS"
+        ]
+      ],
+      "cpu_cluster_mean_load": 0.24107668311644154,
+      "resource_load": {
+        "0": 0.009266563704847724,
+        "1": 0.47288680252803533,
+        "10": 0.4398608497562332,
+        "11": 0.0,
+        "20": 0.009599360042663822
+      },
+      "rec_load": 0.036332263019296825,
+      "critical_paths": {
+        "hard_eo": 5530.0,
+        "hard_sar": 15851.0
+      },
+      "response_ms": {
+        "hard_eo": 11949.0,
+        "hard_sar": 88380.0
+      },
+      "blocking": {
+        "hard_eo": {
+          "response_ticks": 11949.0,
+          "deadline_ticks": 15000,
+          "hp_interference": 0.0,
+          "self_interference": 10.0,
+          "fpga_lp_blocking": 6409.0,
+          "npu_lp_blocking": 0.0
+        },
+        "hard_sar": {
+          "response_ticks": 88380.0,
+          "deadline_ticks": 90000,
+          "hp_interference": 37772.0,
+          "self_interference": 39927.0,
+          "fpga_lp_blocking": 0.0,
+          "npu_lp_blocking": 0.0
+        }
+      },
+      "rta_seconds": 0.04165109992027283,
+      "evaluation_seconds": 0.09314800007268786,
+      "error": null
+    },
+    "cycle": {
+      "status": "PARTIAL",
+      "cycle_start_ms": null,
+      "cycle_length_ms": null,
+      "average_power_mw": null,
+      "energy_uj": null,
+      "tick_ns": 1000000
+    },
+    "kH": null,
+    "processed_boundaries": 10000
+  }
+]

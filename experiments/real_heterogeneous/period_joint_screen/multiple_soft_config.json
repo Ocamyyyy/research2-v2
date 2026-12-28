@@ -1,0 +1,13 @@
+{
+  "scene": {"eo_period_ms": 15001, "sar_period_ms": 90001, "eo_deadline_ms": 15000, "sar_deadline_ms": 90000},
+  "soft_counts": [2, 3],
+  "soft_periods_ms": [60000, 30000, 15000, 9000],
+  "base_offset_ms": 7300,
+  "max_trace_attempts": 3,
+  "runtime_ticks": 900001,
+  "runtime_wall_seconds": 1800,
+  "search_seeds": [91831, 91832],
+  "search_unique_budget": 384,
+  "local_candidate_cap": 48,
+  "exact_boundaries": 10000
+}
