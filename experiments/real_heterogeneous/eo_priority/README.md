@@ -1,5 +1,12 @@
 # EO 高优先级、短周期与巨大 H 联合实验
 
+**2026-12-28 正式协议更新：已取消自然四 RM 的强制验收，停止此前筛选。**
+采用EO T/D=15007/15000 ms、SAR T/D=120011/120000 ms；Soft 60 s/O=7.3 s，
+并保留30/9 s负载和两种Hard优先级对照。以下旧筛选结论仅作历史研究记录。
+正式运行请以 [RUN_MAIN_SCENE.md](RUN_MAIN_SCENE.md) 为准；仍使用 `natural_eo15_formal.json`，
+无任何覆盖约束，不替换已选winner。当前候选已满足新的有限Trace条件，尚未取得长期EXACT。
+Ubuntu交接入口为 `handoff/chapter4/UBUNTU_REAL_PILOT.md`。
+
 **当前结论：尚未找到“无覆盖约束的能耗优化 winner 自然执行四 RM”的已验收主场景。** 不能用覆盖型参考映射替代优化结果，也不能因为期望使用 FPGA 就修改冻结参数。
 
 本目录复用原 RTA、四算子 fixed-uniform 搜索、活动能耗界、规范周期检测和统一在线准入。不修改 src 或既有算法数学语义。旧 SAR 高优先级输入/结果保持原样。

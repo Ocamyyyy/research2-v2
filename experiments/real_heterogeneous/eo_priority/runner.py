@@ -253,11 +253,15 @@ def one_run(config, output, *, method='QHA', coverage=True, seed=91401, budget=8
                     f'Scenario {index}/{len(soft_periods)} | Tick {row["ticks"]}/{row["target"]} | '
                     f'Hard {row["hard_completed"]} | Soft {row["soft_completed"]}', flush=True))
             mixed = trace_metrics(folder, variant)
+            from .deployment_assessment import assess
+            mixed['deployment_assessment'] = assess(
+                mixed, read(folder/'runtime_trace.json'), rta_proven=winner.rta_schedulable)
+            save(folder/'mixed_runtime.json', mixed)
             summary['mixed'].append({'soft_period_ms': period, **{k: mixed[k] for k in ('ticks','requested_ticks','seconds','horizon_complete',
                 'hard_completions','hard_misses','soft_completions','coverage_validated',
                 'rm_compute_instances_started','rm_switches_between_compute_instances','rec_operations_started',
                 'soft_reuse_batches','resource_utilization','observed_npu_ready_to_start',
-                'soft_release_attempts','soft_dropped_jobs')}})
+                'soft_release_attempts','soft_dropped_jobs','deployment_assessment')}})
             print(f'{label} VALIDATION COMPLETE | Scenario {index}/{len(soft_periods)} | '
                   f'Ticks {mixed["ticks"]} | Complete horizon {mixed["horizon_complete"]}', flush=True)
         else:

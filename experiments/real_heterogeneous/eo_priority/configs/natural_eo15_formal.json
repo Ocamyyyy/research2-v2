@@ -1,6 +1,6 @@
 {
   "schema": "chapter4-eo-priority-study-v1",
-  "purpose": "USER-RUN natural coverage verification; no qualifying main scene claimed yet",
+  "purpose": "Frozen EO-high-priority unconstrained main scene; SAR-first paired control; four-RM screening closed",
   "priorities": [
     "EO_FIRST",
     "SAR_FIRST"
@@ -44,10 +44,12 @@
   "mapping_space": "FULL_ELIGIBLE",
   "initial_mapping": "execution-time baseline without any RM reservation",
   "notes": [
-    "Do not replace the winner using RM coverage or validation power.",
-    "Hard energy search excludes Soft energy; Soft is nominal-load balanced.",
-    "All power, execution and reconfiguration values remain frozen.",
-    "Four-RM coverage is a post-search trace result, not a constraint."
+    "The selected mapping minimizes valid BOUND_UPPER among evaluated candidates; no coverage constraint or post-selection replacement.",
+    "Deployment trace evidence: Hard RTA pass; CPU/RP/NPU compute; at least one cross-RM RP switch; admitted Soft Job completion.",
+    "Four-RM coverage and M2 diagnostics are independent hardware studies and do not gate this suite.",
+    "Hard energy search excludes Soft energy; Soft uses the existing nominal-load balance rule.",
+    "Power, execution, reconfiguration, periods, offsets, priorities and search protocol remain frozen.",
+    "PARTIAL and finite mixed-window energy are never reported as long-term EXACT."
   ],
   "period_profile": "CUSTOM_COPRIME",
   "hard_periods_ms": {
