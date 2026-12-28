@@ -1,5 +1,11 @@
 # 第四章运行时交接入口（2026-12-28）
 
+**后续联合周期小规模筛选已找到自然ImageMake后备场景**：
+`experiments/real_heterogeneous/period_joint_screen/selected_candidate/README.md`，
+接口在同目录 `runtime_interface.json`。EO15/15s、SAR180/90s、Soft60s/O7.3s，
+实际FFT/NMS/ImageMake三RM、非四RM；Hard-only EXACT818.948937mW。新384候选正式方法对照尚未运行。
+下文15.007s的12次正式结果保持历史原样，不能跨不同任务周期直接宣称算法节能收益。
+
 **正式384候选搜索结果已返回：最新推荐映射请读 [final_eo15/README.md](final_eo15/README.md)，
 接口为 [final_eo15/runtime_interface.json](final_eo15/runtime_interface.json)。**
 按训练BOUND_UPPER选择QHA/91502；12次搜索完成，18个EO优先窗口完成，18个SAR优先窗口因无RTA证明映射未运行。

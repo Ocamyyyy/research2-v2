@@ -1,0 +1,46 @@
+{
+  "schema": "chapter4-joint-period-formal-v1",
+  "scene": {
+    "eo_period_ms": 15000,
+    "sar_period_ms": 180000,
+    "eo_deadline_ms": 15000,
+    "sar_deadline_ms": 90000,
+    "soft_offset_ms": 7300
+  },
+  "methods": [
+    "QHA",
+    "RANDOM",
+    "LLH_ONLY"
+  ],
+  "search_seeds": [
+    91811,
+    91812
+  ],
+  "search_unique_budget": 384,
+  "local_candidate_cap": 48,
+  "exact_boundaries": 10000,
+  "soft_periods_ms": [
+    60000,
+    30000,
+    15000,
+    9000
+  ],
+  "runtime_ticks": 360001,
+  "runtime_wall_seconds": 900,
+  "coverage_constraint": false,
+  "operator_selection": "fixed_uniform",
+  "frozen_search": {
+    "population": 16,
+    "iterations": 12,
+    "phase_iterations": 1,
+    "elitism_ratio": 0.125,
+    "operators": [
+      "LLH1",
+      "LLH2",
+      "LLH4",
+      "LLH5"
+    ]
+  },
+  "budget_scope": "384 search-unique requests per method plus identical common local preparation; report union/new RTA separately",
+  "caveat": "Larger-budget winner may lose RM coverage; never replace it based on trace or finite energy"
+}

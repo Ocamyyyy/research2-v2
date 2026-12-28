@@ -112,7 +112,8 @@ def run_mapping_search(method, tasks, platform, capabilities, power, initial_map
                        operator_names=("LLH1", "LLH2"),
                        operator_selection_mode="adaptive",
                        fixed_operator_probabilities=None,
-                       reward_strategy="legacy") -> SearchResult:
+                       reward_strategy="legacy",
+                       additional_initial_mappings=()) -> SearchResult:
     """Run one method with a hard cap on distinct mappings sent to the evaluator."""
     method = SearchMethod(method); max_attempts = max_attempts or unique_budget * 20
     operator_selection_mode = str(operator_selection_mode).lower()
@@ -123,6 +124,15 @@ def run_mapping_search(method, tasks, platform, capabilities, power, initial_map
         raise ValueError("reward_strategy must be 'legacy' or 'feasible_energy_only'")
     encoding = FixedMappingEncoding(tasks, platform, capabilities, power)
     initial = encoding.encode(initial_mapping)
+    initial_chromosomes = [initial]
+    for mapping in additional_initial_mappings:
+        chromosome = encoding.encode(mapping)
+        if chromosome not in initial_chromosomes:
+            initial_chromosomes.append(chromosome)
+    if len(initial_chromosomes) > unique_budget:
+        raise ValueError('Unique budget cannot omit declared initial candidates')
+    if method is SearchMethod.QHA and len(initial_chromosomes) > population_size:
+        raise ValueError('Initial candidates exceed the QHA population')
     seen = {}; duplicate = 0; requests = 0; trajectory = []; best = None
     feasible_seen = 0; first_feasible_unique_index = None; best_first_found_unique_index = None
 
@@ -166,7 +176,8 @@ def run_mapping_search(method, tasks, platform, capabilities, power, initial_map
         def callback(name, mapping, *_args):
             return evaluate_chromosome(encoding.encode(mapping))
         raw = search_fixed_mapping(
-            tasks, platform, capabilities, power, initial_mappings=(initial_mapping,),
+            tasks, platform, capabilities, power,
+            initial_mappings=tuple(encoding.decode(c) for c in initial_chromosomes),
             seed=seed, population_size=population_size, iterations=iterations,
             phase_iterations=phase_iterations, elitism_ratio=elitism_ratio,
             candidate_evaluator=callback, candidate_score=_score,
@@ -216,7 +227,10 @@ def run_mapping_search(method, tasks, platform, capabilities, power, initial_map
         operator_counts = {name: 0 for name in active_operator_names}
         effective_counts = {name: 0 for name in active_operator_names}
         operator_evaluations = []
-        evaluate_chromosome(current)
+        for chromosome in initial_chromosomes:
+            record = evaluate_chromosome(chromosome)
+            if record is not None and record.rta_schedulable and _score(record) < _score(seen[current]):
+                current = chromosome
         while len(seen) < unique_budget and requests < max_attempts:
             if method is SearchMethod.RANDOM:
                 candidate = encoding.random_chromosome(rng)

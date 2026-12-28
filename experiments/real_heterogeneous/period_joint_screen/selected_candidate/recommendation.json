@@ -1,0 +1,136 @@
+{
+  "status": "FOUND_IMAGE_FALLBACK",
+  "screen_reference_evaluations": 216,
+  "selected_searches": 6,
+  "actual_four_rm_scenes": [],
+  "actual_image_fallback_scenes": [
+    {
+      "scene": "e15000_s180000_de15000_ds90000",
+      "search_folder": "experiments\\real_heterogeneous\\output\\joint_period_pilot_001\\search\\e15000_s180000_de15000_ds90000\\QHA_s91801_b128",
+      "soft_period_ms": 15000,
+      "soft_offset_ms": 7300,
+      "choice_id": 3,
+      "nominal_four_rm": false,
+      "nominal_image_fallback": true,
+      "status": "ACTUAL_IMAGE_FALLBACK_PASS",
+      "used_for_energy_feedback": false,
+      "ticks": 130001,
+      "requested_ticks": 130001,
+      "actual_rm": {
+        "NMS": 18,
+        "ImageMake": 9,
+        "FFT": 6
+      },
+      "switches": {
+        "10": 6
+      },
+      "hard_misses": 0,
+      "soft_completed": 9,
+      "soft_reuse": 16
+    },
+    {
+      "scene": "e15000_s180000_de15000_ds90000",
+      "search_folder": "experiments\\real_heterogeneous\\output\\joint_period_pilot_001\\search\\e15000_s180000_de15000_ds90000\\QHA_s91801_b128",
+      "soft_period_ms": 60000,
+      "soft_offset_ms": 7300,
+      "choice_id": 2,
+      "nominal_four_rm": false,
+      "nominal_image_fallback": true,
+      "status": "ACTUAL_IMAGE_FALLBACK_PASS",
+      "used_for_energy_feedback": false,
+      "ticks": 130001,
+      "requested_ticks": 130001,
+      "actual_rm": {
+        "NMS": 9,
+        "ImageMake": 3,
+        "FFT": 6
+      },
+      "switches": {
+        "10": 6
+      },
+      "hard_misses": 0,
+      "soft_completed": 2,
+      "soft_reuse": 2
+    }
+  ],
+  "selected": {
+    "scene": "e15000_s180000_de15000_ds90000",
+    "search_folder": "experiments\\real_heterogeneous\\output\\joint_period_pilot_001\\search\\e15000_s180000_de15000_ds90000\\QHA_s91801_b128",
+    "soft_period_ms": 60000,
+    "soft_offset_ms": 7300,
+    "choice_id": 2,
+    "nominal_four_rm": false,
+    "nominal_image_fallback": true,
+    "status": "ACTUAL_IMAGE_FALLBACK_PASS",
+    "used_for_energy_feedback": false,
+    "ticks": 130001,
+    "requested_ticks": 130001,
+    "actual_rm": {
+      "NMS": 9,
+      "ImageMake": 3,
+      "FFT": 6
+    },
+    "switches": {
+      "10": 6
+    },
+    "hard_misses": 0,
+    "soft_completed": 2,
+    "soft_reuse": 2
+  },
+  "search_unique_evaluations": 512,
+  "distinct_input_mapping_pairs": 971,
+  "saved_cache_records_including_copies": 1283,
+  "incomplete_windows": [
+    {
+      "scene": "e30000_s240000_de30000_ds240000",
+      "search_folder": "experiments\\real_heterogeneous\\output\\joint_period_pilot_001\\search\\e30000_s240000_de30000_ds240000\\QHA_s91801_b64",
+      "soft_period_ms": 9000,
+      "soft_offset_ms": 7300,
+      "choice_id": 2,
+      "nominal_four_rm": false,
+      "nominal_image_fallback": true,
+      "status": "TRACE_REQUIREMENTS_NOT_CONFIRMED",
+      "used_for_energy_feedback": false,
+      "ticks": 176843,
+      "requested_ticks": 180001,
+      "actual_rm": {
+        "NMS": 6,
+        "ImageMake": 19,
+        "FFT": 9
+      },
+      "switches": {
+        "10": 6
+      },
+      "hard_misses": 0,
+      "soft_completed": 19,
+      "soft_reuse": 18
+    },
+    {
+      "scene": "e30000_s240000_de30000_ds240000",
+      "search_folder": "experiments\\real_heterogeneous\\output\\joint_period_pilot_001\\search\\e30000_s240000_de30000_ds240000\\QHA_s91801_b64",
+      "soft_period_ms": 9000,
+      "soft_offset_ms": 0,
+      "choice_id": 2,
+      "nominal_four_rm": false,
+      "nominal_image_fallback": true,
+      "status": "TRACE_REQUIREMENTS_NOT_CONFIRMED",
+      "used_for_energy_feedback": false,
+      "ticks": 169225,
+      "requested_ticks": 180001,
+      "actual_rm": {
+        "ImageMake": 19,
+        "NMS": 6,
+        "FFT": 9
+      },
+      "switches": {
+        "10": 6
+      },
+      "hard_misses": 0,
+      "soft_completed": 19,
+      "soft_reuse": 18
+    }
+  ],
+  "no_nonexistence_proof": true,
+  "no_coverage_constraints": true,
+  "all_failed_cases_retained": true
+}

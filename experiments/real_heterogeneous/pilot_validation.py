@@ -82,9 +82,13 @@ def covers(model, mapping):
 
 
 def mixed_trace(record, model, output, ticks, *, soft_mapping='balanced', wall_seconds=30,
-                progress_callback=None):
+                progress_callback=None, soft_choice_id=None):
     caps = {k: v for k, v in model.capabilities.items() if k[0] >= len(model.hard_tasks)}
     choice, alternatives = choose_soft_mapping(record.mapped_tasks, model.soft_tasks, model.platform, caps)
+    if soft_choice_id is not None:
+        if soft_mapping!='balanced': raise ValueError('Two conflicting Soft mapping policies')
+        choice=next((a for a in alternatives if a['id']==soft_choice_id),None)
+        if choice is None: raise ValueError('Unknown legal Soft implementation choice')
     if soft_mapping == 'fpga_coverage':
         choice = next((a for a in alternatives if sum(n.node_type is NodeType.FPGA for t in a['tasks'] for n in t.nodes.values()) == 2), None)
         if choice is None: raise ValueError('No legal two-FPGA Soft implementation')
@@ -159,7 +163,8 @@ def mixed_trace(record, model, output, ticks, *, soft_mapping='balanced', wall_s
               'soft_completions': soft_completions, 'soft_choice': choice['id'],
               'soft_release_attempts': soft_releases,
               'soft_dropped_jobs': sum(e['dropped'] for e in soft_releases),
-              'soft_mapping_policy': soft_mapping, 'rm_compute_instances_started': dict(rm_counts),
+              'soft_mapping_policy': soft_mapping if soft_choice_id is None else 'EXPLICIT_LEGAL_CHOICE',
+              'soft_choice_id_requested':soft_choice_id,'rm_compute_instances_started': dict(rm_counts),
               'rm_switches_between_compute_instances': dict(switches), 'rec_operations_started': len(rec_ids),
               'soft_batches': list(batches.values()),
               'soft_reuse_batches': sum(not b['requires_reconfiguration'] for b in batches.values()),

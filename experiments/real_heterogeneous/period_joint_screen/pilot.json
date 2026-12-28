@@ -1,0 +1,19 @@
+{
+  "schema": "chapter4-joint-period-screen-v1",
+  "eo_periods_ms": [6000,8000,10000,12000,15000,20000,30000,40000,60000],
+  "sar_periods_ms": [60000,90000,120000,150000,180000,240000],
+  "screen_deadline_rule": "D_EQUALS_T",
+  "max_search_scenes": 4,
+  "local_candidate_cap": 48,
+  "search_unique_budget": 64,
+  "search_seed": 91801,
+  "method": "QHA",
+  "exact_boundaries": 512,
+  "soft_periods_ms": [9000,15000,30000,60000],
+  "soft_offsets_ms": [7300,0],
+  "max_trace_scenes": 2,
+  "runtime_ticks": 180001,
+  "runtime_wall_seconds": 25,
+  "coverage_constraint": false,
+  "purpose": "Bounded exploratory scene selection, never a formal algorithm benchmark"
+}

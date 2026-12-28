@@ -1,0 +1,7 @@
+﻿scene,folder,method,seed,search_budget,search_unique,common_local_unique,total_distinct_evaluated,new_rta_calls,cache_hits,seconds,status
+e30000_s60000_de30000_ds60000,experiments\real_heterogeneous\output\joint_period_pilot_001\search\e30000_s60000_de30000_ds60000\QHA_s91801_b64,QHA,91801,64,64,48,106,58,6,5.241062999935821,EXACT
+e40000_s60000_de40000_ds60000,experiments\real_heterogeneous\output\joint_period_pilot_001\search\e40000_s60000_de40000_ds60000\QHA_s91801_b64,QHA,91801,64,64,48,106,58,6,5.945279199979268,EXACT
+e60000_s60000_de60000_ds60000,experiments\real_heterogeneous\output\joint_period_pilot_001\search\e60000_s60000_de60000_ds60000\QHA_s91801_b64,QHA,91801,64,64,48,106,58,6,6.800347200012766,EXACT
+e30000_s240000_de30000_ds240000,experiments\real_heterogeneous\output\joint_period_pilot_001\search\e30000_s240000_de30000_ds240000\QHA_s91801_b64,QHA,91801,64,64,48,105,57,7,6.49896700005047,EXACT
+e15000_s180000_de15000_ds90000,experiments\real_heterogeneous\output\joint_period_pilot_001\search\e15000_s180000_de15000_ds90000\QHA_s91801_b128,QHA,91801,128,128,48,170,122,6,15.944847600068897,EXACT
+e30000_s240000_de15000_ds90000,experiments\real_heterogeneous\output\joint_period_pilot_001\search\e30000_s240000_de15000_ds90000\QHA_s91801_b128,QHA,91801,128,128,48,170,122,6,17.82455050002318,EXACT
