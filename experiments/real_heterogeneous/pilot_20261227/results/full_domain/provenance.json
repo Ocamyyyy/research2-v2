@@ -1,0 +1,6 @@
+{
+  "original_output": "experiments\\real_heterogeneous\\output\\pilot_unconstrained_003",
+  "config": "D:\\Workspace\\research2-v2\\experiments\\real_heterogeneous\\pilot_20261227\\scenes\\unconstrained_model.json",
+  "input_sha256": "f0b7ad49fa1a5432f1db834683f9c00cb646d5d6453cb53ca9a7f93c38f3a972",
+  "status": "BOUNDED_MODEL_VALIDATION"
+}

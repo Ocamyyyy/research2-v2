@@ -1,0 +1,103 @@
+{
+  "winner": {
+    "candidate": "qha_e793c857184c",
+    "status": "BOUND_ONLY",
+    "rta_feasible": true,
+    "mapping": {
+      "0:0": 1,
+      "0:1": 1,
+      "0:2": 1,
+      "0:3": 1,
+      "0:4": 1,
+      "0:5": 1,
+      "0:6": 1,
+      "0:7": 1,
+      "0:8": 1,
+      "0:9": 1,
+      "0:10": 1,
+      "0:11": 1,
+      "0:12": 1,
+      "0:13": 1,
+      "0:14": 1,
+      "0:15": 1,
+      "0:16": 1,
+      "0:17": 1,
+      "0:18": 1,
+      "0:19": 1,
+      "0:20": 0,
+      "0:21": 0,
+      "0:22": 0,
+      "0:23": 0,
+      "0:24": 1,
+      "0:25": 1,
+      "0:26": 1,
+      "0:27": 1,
+      "0:28": 1,
+      "0:29": 1,
+      "0:30": 0,
+      "1:0": 1,
+      "1:1": 1,
+      "1:2": 1,
+      "1:3": 1,
+      "1:4": 20,
+      "1:5": 20,
+      "1:6": 1,
+      "1:7": 10
+    },
+    "energy": {
+      "lower_mw": 712.9763490833334,
+      "upper_mw": 712.9763490833334,
+      "status": "BOUND_ONLY"
+    },
+    "tasks": [
+      {
+        "task": 0,
+        "critical_path_ticks": 5515.0,
+        "response_ticks": 19600.0,
+        "deadline_ticks": 120000,
+        "period_ticks": 120000,
+        "demand_ticks": {
+          "0": 834,
+          "1": 18766,
+          "10": 0,
+          "11": 0,
+          "20": 0
+        },
+        "rec_ticks": 0
+      },
+      {
+        "task": 1,
+        "critical_path_ticks": 5530.0,
+        "response_ticks": 43072.0,
+        "deadline_ticks": 120000,
+        "period_ticks": 120000,
+        "demand_ticks": {
+          "0": 0,
+          "1": 5145,
+          "10": 251,
+          "11": 0,
+          "20": 144
+        },
+        "rec_ticks": 180
+      }
+    ]
+  },
+  "cycle": {
+    "status": "EXACT",
+    "cycle_start_ms": 24235.0,
+    "cycle_length_ms": 120000.0,
+    "average_power_mw": 712.9763490833329,
+    "energy_uj": {
+      "cpu_dynamic_uj": 12372500.0,
+      "fpga_reconfiguration_uj": 9922.5,
+      "fpga_resident_baseline_uj": 6641557.500000005,
+      "fpga_dynamic_increment_uj": 456.89,
+      "npu_dynamic_uj": 66532724.999999955
+    },
+    "tick_ns": 1000000
+  },
+  "cycle_k_h": 1.0,
+  "boundaries": 163,
+  "coverage_constraint": false,
+  "model_only": true
+}

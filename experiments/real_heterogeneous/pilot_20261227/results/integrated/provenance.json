@@ -1,0 +1,6 @@
+{
+  "original_output": "experiments\\real_heterogeneous\\output\\pilot_integrated_001",
+  "config": "D:\\Workspace\\research2-v2\\experiments\\real_heterogeneous\\pilot_20261227\\scenes\\npu_blocking_model.json",
+  "input_sha256": "adc788153e433800985e8fe5fc77efcde8e5cc682a4c808ce89c10b7f3f039af",
+  "status": "BOUNDED_MODEL_VALIDATION"
+}

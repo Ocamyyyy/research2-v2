@@ -1,0 +1,92 @@
+{
+  "status": "FINITE_MODEL_TRACE",
+  "ticks": 15000,
+  "requested_ticks": 15000,
+  "wall_budget_seconds": 30,
+  "tick_ns": 1000000,
+  "seconds": 2.1290083000203595,
+  "hard_completions": [
+    {
+      "task_id": 1,
+      "job_id": 1,
+      "release_time": 0,
+      "completion_time": 9222,
+      "absolute_deadline": 120000
+    }
+  ],
+  "hard_misses": [],
+  "soft_completions": [
+    {
+      "task_id": 2,
+      "job_id": 1,
+      "release_time": 7300,
+      "completion_time": 9283
+    }
+  ],
+  "soft_choice": 1,
+  "soft_mapping_policy": "balanced",
+  "rm_compute_instances_started": {
+    "FFT": 1,
+    "ImageMake": 1,
+    "M2": 1,
+    "NMS": 2
+  },
+  "rm_switches_between_compute_instances": {
+    "11": 1,
+    "10": 1
+  },
+  "rec_operations_started": 4,
+  "soft_batches": [
+    {
+      "batch_id": 1,
+      "task_id": 2,
+      "node_id": 4,
+      "target_rp_id": 10,
+      "requires_reconfiguration": false,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 1,
+          "node_id": 4
+        }
+      ],
+      "submit_time": 9222,
+      "config_end_time": 9222,
+      "execution_end_time": 9282
+    }
+  ],
+  "soft_reuse_batches": 1,
+  "ledger": [
+    {
+      "time": 8555,
+      "kind": "npu",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 0,
+      "charge": 107,
+      "future": false
+    },
+    {
+      "time": 8555,
+      "kind": "npu",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 1,
+      "charge": 107,
+      "future": false
+    }
+  ],
+  "npu_actions": [
+    {
+      "time": 8555,
+      "end": 8738,
+      "task_id": 2,
+      "job_id": 1,
+      "node_id": 2,
+      "resource_id": 20
+    }
+  ],
+  "future_path_reservations": {},
+  "coverage_validated": true,
+  "deployment_approved": false
+}

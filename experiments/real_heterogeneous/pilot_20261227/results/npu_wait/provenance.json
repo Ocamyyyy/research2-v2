@@ -1,0 +1,6 @@
+{
+  "original_output": "experiments\\real_heterogeneous\\output\\pilot_npu_competition_001",
+  "config": "D:\\Workspace\\research2-v2\\experiments\\real_heterogeneous\\pilot_20261227\\scenes\\npu_competition_model.json",
+  "input_sha256": "c277f4549225af8a21457078d4cf02234f656eb6bf45d30ddc2c6f597b7f631e",
+  "status": "BOUNDED_MODEL_VALIDATION"
+}

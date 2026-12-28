@@ -1,0 +1,228 @@
+{
+  "winner": {
+    "candidate": "qha_a05db2c6c163",
+    "status": "BOUND_ONLY",
+    "rta_feasible": true,
+    "mapping": {
+      "0:0": 10,
+      "0:1": 1,
+      "0:2": 1,
+      "0:3": 1,
+      "0:4": 11,
+      "0:5": 1,
+      "0:6": 1,
+      "0:7": 1,
+      "0:8": 1,
+      "0:9": 1,
+      "0:10": 1,
+      "0:11": 1,
+      "0:12": 1,
+      "0:13": 1,
+      "0:14": 1,
+      "0:15": 1,
+      "0:16": 1,
+      "0:17": 1,
+      "0:18": 1,
+      "0:19": 1,
+      "0:20": 0,
+      "0:21": 0,
+      "0:22": 0,
+      "0:23": 0,
+      "0:24": 1,
+      "0:25": 1,
+      "0:26": 1,
+      "0:27": 1,
+      "0:28": 1,
+      "0:29": 1,
+      "0:30": 0,
+      "1:0": 1,
+      "1:1": 11,
+      "1:2": 1,
+      "1:3": 1,
+      "1:4": 20,
+      "1:5": 20,
+      "1:6": 1,
+      "1:7": 10
+    },
+    "energy": {
+      "lower_mw": 699.8364277333333,
+      "upper_mw": 715.9347767041667,
+      "status": "BOUND_ONLY"
+    },
+    "tasks": [
+      {
+        "task": 0,
+        "critical_path_ticks": 37835.0,
+        "response_ticks": 49267.0,
+        "deadline_ticks": 120000,
+        "period_ticks": 120000,
+        "demand_ticks": {
+          "0": 834,
+          "1": 17691,
+          "10": 8539,
+          "11": 24856,
+          "20": 0
+        },
+        "rec_ticks": 707
+      },
+      {
+        "task": 1,
+        "critical_path_ticks": 5841.0,
+        "response_ticks": 108013.0,
+        "deadline_ticks": 120000,
+        "period_ticks": 120000,
+        "demand_ticks": {
+          "0": 0,
+          "1": 5135,
+          "10": 251,
+          "11": 321,
+          "20": 144
+        },
+        "rec_ticks": 355
+      }
+    ]
+  },
+  "cycle": {
+    "status": "EXACT",
+    "cycle_start_ms": 8483.0,
+    "cycle_length_ms": 120000.0,
+    "average_power_mw": 711.5454811124998,
+    "energy_uj": {
+      "cpu_dynamic_uj": 11830000.0,
+      "fpga_reconfiguration_uj": 28437.035499999984,
+      "fpga_resident_baseline_uj": 6598594.076999999,
+      "fpga_dynamic_increment_uj": 395701.6210000001,
+      "npu_dynamic_uj": 66532724.999999985
+    },
+    "tick_ns": 1000000
+  },
+  "cycle_k_h": 1.0,
+  "boundaries": 143,
+  "coverage_constraint": true,
+  "model_only": true,
+  "mixed": {
+    "status": "FINITE_MODEL_TRACE",
+    "ticks": 120001,
+    "requested_ticks": 120001,
+    "wall_budget_seconds": 30,
+    "tick_ns": 1000000,
+    "seconds": 17.623203699942678,
+    "hard_completions": [
+      {
+        "task_id": 1,
+        "job_id": 1,
+        "release_time": 0,
+        "completion_time": 9312,
+        "absolute_deadline": 120000
+      },
+      {
+        "task_id": 0,
+        "job_id": 1,
+        "release_time": 0,
+        "completion_time": 48419,
+        "absolute_deadline": 120000
+      }
+    ],
+    "hard_misses": [],
+    "soft_completions": [
+      {
+        "task_id": 2,
+        "job_id": 1,
+        "release_time": 0,
+        "completion_time": 8780
+      },
+      {
+        "task_id": 2,
+        "job_id": 2,
+        "release_time": 60000,
+        "completion_time": 61952
+      }
+    ],
+    "soft_choice": 3,
+    "soft_mapping_policy": "fpga_coverage",
+    "rm_compute_instances_started": {
+      "FFT": 1,
+      "ImageMake": 3,
+      "NMS": 3,
+      "M2": 1
+    },
+    "rm_switches_between_compute_instances": {
+      "10": 1,
+      "11": 2
+    },
+    "rec_operations_started": 8,
+    "soft_batches": [
+      {
+        "batch_id": 1,
+        "task_id": 2,
+        "node_id": 1,
+        "target_rp_id": 11,
+        "requires_reconfiguration": true,
+        "instances": [
+          {
+            "task_id": 2,
+            "job_id": 1,
+            "node_id": 1
+          }
+        ],
+        "submit_time": 1198,
+        "config_end_time": 1373,
+        "execution_end_time": 1507
+      },
+      {
+        "batch_id": 2,
+        "task_id": 2,
+        "node_id": 4,
+        "target_rp_id": 10,
+        "requires_reconfiguration": true,
+        "instances": [
+          {
+            "task_id": 2,
+            "job_id": 1,
+            "node_id": 4
+          }
+        ],
+        "submit_time": 8539,
+        "config_end_time": 8719,
+        "execution_end_time": 8779
+      },
+      {
+        "batch_id": 3,
+        "task_id": 2,
+        "node_id": 1,
+        "target_rp_id": 11,
+        "requires_reconfiguration": true,
+        "instances": [
+          {
+            "task_id": 2,
+            "job_id": 2,
+            "node_id": 1
+          }
+        ],
+        "submit_time": 61198,
+        "config_end_time": 61373,
+        "execution_end_time": 61507
+      },
+      {
+        "batch_id": 4,
+        "task_id": 2,
+        "node_id": 4,
+        "target_rp_id": 10,
+        "requires_reconfiguration": false,
+        "instances": [
+          {
+            "task_id": 2,
+            "job_id": 2,
+            "node_id": 4
+          }
+        ],
+        "submit_time": 61891,
+        "config_end_time": 61891,
+        "execution_end_time": 61951
+      }
+    ],
+    "soft_reuse_batches": 1,
+    "coverage_validated": true,
+    "deployment_approved": false
+  }
+}

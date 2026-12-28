@@ -1,0 +1,55 @@
+{
+  "cpu_mw": 500.0,
+  "npu_increment_mw": 195.0,
+  "npu_resident_mw": 554.324,
+  "initial_rp": {
+    "10": {
+      "bitstream": "Bypass",
+      "idle_mw": 0.154
+    },
+    "11": {
+      "bitstream": "Bypass",
+      "idle_mw": 0.304
+    }
+  },
+  "rp_rm_power": {
+    "10": {
+      "FFT": {
+        "idle_mw": 42.455,
+        "dynamic_increment_mw": 49.775
+      },
+      "NMS": {
+        "idle_mw": 55.125,
+        "dynamic_increment_mw": 13.054
+      }
+    },
+    "11": {
+      "M2": {
+        "idle_mw": 1.02,
+        "dynamic_increment_mw": 15.63
+      },
+      "ImageMake": {
+        "idle_mw": 6.517,
+        "dynamic_increment_mw": 3.252
+      }
+    }
+  },
+  "provenance": {
+    "source": "D:\\\u8bba\u6587\\\u6bd5\u4e1a\u8bba\u6587\\SJTUThesis\\contents\\chapter4.tex",
+    "sha256": "902717662b45bc8c8a0712b04c1e763f8be8a7579344eb5a5ea6823cb4346636",
+    "tables": [
+      "tab:ch4-power-parameters",
+      "tab:ch4-npu-pl-power"
+    ],
+    "CPU": "0.5 W model assumption",
+    "NPU": "PL support incremental estimate, excludes NPU silicon",
+    "initial": "Explicit MODEL assumption: Bypass loaded before t=0, not measured boot state",
+    "dynamic_selection": "maximum representative estimate, NOT theoretical power bound"
+  },
+  "activity_fractions": [
+    "1/4",
+    "1/2",
+    "1"
+  ],
+  "activity_scope": "Sensitivity scenarios only; not measured bounds; missing RM activity never defaults to zero"
+}

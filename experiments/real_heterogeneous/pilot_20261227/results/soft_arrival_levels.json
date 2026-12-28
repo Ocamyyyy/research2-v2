@@ -1,0 +1,41 @@
+[
+  {
+    "level": "low",
+    "soft_period_ms": 120000,
+    "hard_rta": true,
+    "chosen": 1,
+    "nominal_loads": {
+      "cpu_cluster": "25117/240000",
+      "rec": "207/20000",
+      "rp:10": "301/4000",
+      "rp:11": "25177/120000"
+    },
+    "execution_status": "NOMINAL_LOAD_ONLY_NOT_MIXED_TRACE"
+  },
+  {
+    "level": "medium",
+    "soft_period_ms": 60000,
+    "hard_rta": true,
+    "chosen": 1,
+    "nominal_loads": {
+      "cpu_cluster": "4429/40000",
+      "rec": "237/20000",
+      "rp:10": "309/4000",
+      "rp:11": "25177/120000"
+    },
+    "execution_status": "NOMINAL_LOAD_ONLY_NOT_MIXED_TRACE"
+  },
+  {
+    "level": "high",
+    "soft_period_ms": 30000,
+    "hard_rta": true,
+    "chosen": 1,
+    "nominal_loads": {
+      "cpu_cluster": "1843/15000",
+      "rec": "297/20000",
+      "rp:10": "13/160",
+      "rp:11": "25177/120000"
+    },
+    "execution_status": "NOMINAL_LOAD_ONLY_NOT_MIXED_TRACE"
+  }
+]

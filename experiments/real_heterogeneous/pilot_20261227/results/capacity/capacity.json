@@ -1,0 +1,210 @@
+[
+  {
+    "mode": "cpu_first",
+    "task": "hard_sar",
+    "rta_feasible": true,
+    "probe_period_ticks": 775558,
+    "tick_ns": 1000000,
+    "scope": "SINGLE_APPLICATION_CAPACITY_NOT_FINAL_PERIOD",
+    "single_job_finish_ticks": 19144,
+    "response_ticks": 19600.0,
+    "lower_mw": 567.4180633247287,
+    "upper_mw": 567.4180633247287,
+    "cycle": {
+      "status": "EXACT",
+      "cycle_start_ms": 0.0,
+      "cycle_length_ms": 775558.0,
+      "average_power_mw": 567.4180633247288,
+      "energy_uj": {
+        "cpu_dynamic_uj": 9800000.0,
+        "fpga_reconfiguration_uj": 0.0,
+        "fpga_resident_baseline_uj": 355205.564,
+        "fpga_dynamic_increment_uj": 0.0,
+        "npu_dynamic_uj": 429910412.792
+      },
+      "tick_ns": 1000000
+    }
+  },
+  {
+    "mode": "cpu_first",
+    "task": "hard_eo",
+    "rta_feasible": true,
+    "probe_period_ticks": 85674,
+    "tick_ns": 1000000,
+    "scope": "SINGLE_APPLICATION_CAPACITY_NOT_FINAL_PERIOD",
+    "single_job_finish_ticks": 42111,
+    "response_ticks": 42111.0,
+    "lower_mw": 799.8662145808529,
+    "upper_mw": 799.8662145808529,
+    "cycle": {
+      "status": "EXACT",
+      "cycle_start_ms": 0.0,
+      "cycle_length_ms": 85674.0,
+      "average_power_mw": 799.8662145808529,
+      "energy_uj": {
+        "cpu_dynamic_uj": 20983500.0,
+        "fpga_reconfiguration_uj": 0.0,
+        "fpga_resident_baseline_uj": 39238.691999999995,
+        "fpga_dynamic_increment_uj": 0.0,
+        "npu_dynamic_uj": 47504999.375999995
+      },
+      "tick_ns": 1000000
+    }
+  },
+  {
+    "mode": "time_first",
+    "task": "hard_sar",
+    "rta_feasible": true,
+    "probe_period_ticks": 775558,
+    "tick_ns": 1000000,
+    "scope": "SINGLE_APPLICATION_CAPACITY_NOT_FINAL_PERIOD",
+    "single_job_finish_ticks": 19144,
+    "response_ticks": 19600.0,
+    "lower_mw": 567.4180633247287,
+    "upper_mw": 567.4180633247287,
+    "cycle": {
+      "status": "EXACT",
+      "cycle_start_ms": 0.0,
+      "cycle_length_ms": 775558.0,
+      "average_power_mw": 567.4180633247288,
+      "energy_uj": {
+        "cpu_dynamic_uj": 9800000.0,
+        "fpga_reconfiguration_uj": 0.0,
+        "fpga_resident_baseline_uj": 355205.564,
+        "fpga_dynamic_increment_uj": 0.0,
+        "npu_dynamic_uj": 429910412.792
+      },
+      "tick_ns": 1000000
+    }
+  },
+  {
+    "mode": "time_first",
+    "task": "hard_eo",
+    "rta_feasible": true,
+    "probe_period_ticks": 85674,
+    "tick_ns": 1000000,
+    "scope": "SINGLE_APPLICATION_CAPACITY_NOT_FINAL_PERIOD",
+    "single_job_finish_ticks": 5540,
+    "response_ticks": 5540.0,
+    "lower_mw": 639.9465463501178,
+    "upper_mw": 639.9465463501178,
+    "cycle": {
+      "status": "EXACT",
+      "cycle_start_ms": 5469.0,
+      "cycle_length_ms": 85674.0,
+      "average_power_mw": 639.9465463501178,
+      "energy_uj": {
+        "cpu_dynamic_uj": 2572500.0,
+        "fpga_reconfiguration_uj": 9922.5,
+        "fpga_resident_baseline_uj": 4738901.645999999,
+        "fpga_dynamic_increment_uj": 456.89,
+        "npu_dynamic_uj": 47504999.376
+      },
+      "tick_ns": 1000000
+    }
+  },
+  {
+    "mode": "energy_proxy",
+    "task": "hard_sar",
+    "rta_feasible": true,
+    "probe_period_ticks": 775558,
+    "tick_ns": 1000000,
+    "scope": "SINGLE_APPLICATION_CAPACITY_NOT_FINAL_PERIOD",
+    "single_job_finish_ticks": 59660,
+    "response_ticks": 60944.0,
+    "lower_mw": 605.1739695986631,
+    "upper_mw": 605.1739695986631,
+    "cycle": {
+      "status": "EXACT",
+      "cycle_start_ms": 4991.0,
+      "cycle_length_ms": 775558.0,
+      "average_power_mw": 605.1739695986632,
+      "energy_uj": {
+        "cpu_dynamic_uj": 5084000.0,
+        "fpga_reconfiguration_uj": 123968.59999999998,
+        "fpga_resident_baseline_uj": 33038115.922,
+        "fpga_dynamic_increment_uj": 1191016.2000000002,
+        "npu_dynamic_uj": 429910412.79200006
+      },
+      "tick_ns": 1000000
+    }
+  },
+  {
+    "mode": "energy_proxy",
+    "task": "hard_eo",
+    "rta_feasible": true,
+    "probe_period_ticks": 85674,
+    "tick_ns": 1000000,
+    "scope": "SINGLE_APPLICATION_CAPACITY_NOT_FINAL_PERIOD",
+    "single_job_finish_ticks": 6163,
+    "response_ticks": 6163.0,
+    "lower_mw": 646.0483666690011,
+    "upper_mw": 646.0483666690011,
+    "cycle": {
+      "status": "EXACT",
+      "cycle_start_ms": 6092.0,
+      "cycle_length_ms": 85674.0,
+      "average_power_mw": 646.0483666690011,
+      "energy_uj": {
+        "cpu_dynamic_uj": 2562500.0,
+        "fpga_reconfiguration_uj": 12203.45,
+        "fpga_resident_baseline_uj": 5268913.2579999985,
+        "fpga_dynamic_increment_uj": 931.682,
+        "npu_dynamic_uj": 47504999.376
+      },
+      "tick_ns": 1000000
+    }
+  },
+  {
+    "mode": "fpga_first",
+    "task": "hard_sar",
+    "rta_feasible": true,
+    "probe_period_ticks": 775558,
+    "tick_ns": 1000000,
+    "scope": "SINGLE_APPLICATION_CAPACITY_NOT_FINAL_PERIOD",
+    "single_job_finish_ticks": 298955,
+    "response_ticks": 387748.0,
+    "lower_mw": 604.6252304560071,
+    "upper_mw": 604.6252304560071,
+    "cycle": {
+      "status": "EXACT",
+      "cycle_start_ms": 9246.0,
+      "cycle_length_ms": 775558.0,
+      "average_power_mw": 604.6252304560071,
+      "energy_uj": {
+        "cpu_dynamic_uj": 410000.0,
+        "fpga_reconfiguration_uj": 252123.2799999999,
+        "fpga_resident_baseline_uj": 33465260.76999998,
+        "fpga_dynamic_increment_uj": 4884137.6400000015,
+        "npu_dynamic_uj": 429910412.79199994
+      },
+      "tick_ns": 1000000
+    }
+  },
+  {
+    "mode": "fpga_first",
+    "task": "hard_eo",
+    "rta_feasible": true,
+    "probe_period_ticks": 85674,
+    "tick_ns": 1000000,
+    "scope": "SINGLE_APPLICATION_CAPACITY_NOT_FINAL_PERIOD",
+    "single_job_finish_ticks": 6163,
+    "response_ticks": 6163.0,
+    "lower_mw": 646.0483666690011,
+    "upper_mw": 646.0483666690011,
+    "cycle": {
+      "status": "EXACT",
+      "cycle_start_ms": 6092.0,
+      "cycle_length_ms": 85674.0,
+      "average_power_mw": 646.0483666690011,
+      "energy_uj": {
+        "cpu_dynamic_uj": 2562500.0,
+        "fpga_reconfiguration_uj": 12203.45,
+        "fpga_resident_baseline_uj": 5268913.2579999985,
+        "fpga_dynamic_increment_uj": 931.682,
+        "npu_dynamic_uj": 47504999.376
+      },
+      "tick_ns": 1000000
+    }
+  }
+]

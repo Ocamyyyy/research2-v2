@@ -1,0 +1,6 @@
+{
+  "original_output": "experiments\\real_heterogeneous\\output\\pilot_async_002",
+  "config": "D:\\Workspace\\research2-v2\\experiments\\real_heterogeneous\\pilot_20261227\\scenes\\coverage_async_model.json",
+  "input_sha256": "8626c52b3ba429a60469cdd354213a00c2aa83630b5a0ef762ee56e457c69f7b",
+  "status": "BOUNDED_MODEL_VALIDATION"
+}

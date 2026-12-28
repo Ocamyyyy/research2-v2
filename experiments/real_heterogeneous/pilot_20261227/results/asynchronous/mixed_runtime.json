@@ -1,0 +1,245 @@
+{
+  "status": "FINITE_MODEL_TRACE",
+  "ticks": 15000,
+  "requested_ticks": 15000,
+  "wall_budget_seconds": 30,
+  "tick_ns": 1000000,
+  "seconds": 2.1805182999232784,
+  "hard_completions": [],
+  "hard_misses": [],
+  "soft_completions": [
+    {
+      "task_id": 2,
+      "job_id": 1,
+      "release_time": 7100,
+      "completion_time": 9232
+    }
+  ],
+  "soft_choice": 3,
+  "soft_mapping_policy": "fpga_coverage",
+  "rm_compute_instances_started": {
+    "FFT": 1,
+    "ImageMake": 1,
+    "M2": 1,
+    "NMS": 1
+  },
+  "rm_switches_between_compute_instances": {
+    "11": 1,
+    "10": 1
+  },
+  "rec_operations_started": 4,
+  "soft_batches": [
+    {
+      "batch_id": 1,
+      "task_id": 2,
+      "node_id": 1,
+      "target_rp_id": 11,
+      "requires_reconfiguration": true,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 1,
+          "node_id": 1
+        }
+      ],
+      "submit_time": 8298,
+      "config_end_time": 8473,
+      "execution_end_time": 8607
+    },
+    {
+      "batch_id": 2,
+      "task_id": 2,
+      "node_id": 4,
+      "target_rp_id": 10,
+      "requires_reconfiguration": true,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 1,
+          "node_id": 4
+        }
+      ],
+      "submit_time": 8991,
+      "config_end_time": 9171,
+      "execution_end_time": 9231
+    }
+  ],
+  "soft_reuse_batches": 0,
+  "ledger": [
+    {
+      "time": 8298,
+      "kind": "fpga",
+      "task_id": 0,
+      "release": 0,
+      "path_id": 0,
+      "charge": 248,
+      "future": false
+    },
+    {
+      "time": 8298,
+      "kind": "fpga",
+      "task_id": 0,
+      "release": 0,
+      "path_id": 1,
+      "charge": 248,
+      "future": false
+    },
+    {
+      "time": 8298,
+      "kind": "fpga",
+      "task_id": 0,
+      "release": 0,
+      "path_id": 2,
+      "charge": 248,
+      "future": false
+    },
+    {
+      "time": 8298,
+      "kind": "fpga",
+      "task_id": 0,
+      "release": 0,
+      "path_id": 3,
+      "charge": 248,
+      "future": false
+    },
+    {
+      "time": 8298,
+      "kind": "fpga",
+      "task_id": 0,
+      "release": 0,
+      "path_id": 4,
+      "charge": 248,
+      "future": false
+    },
+    {
+      "time": 8298,
+      "kind": "fpga",
+      "task_id": 0,
+      "release": 0,
+      "path_id": 5,
+      "charge": 248,
+      "future": false
+    },
+    {
+      "time": 8298,
+      "kind": "fpga",
+      "task_id": 0,
+      "release": 0,
+      "path_id": 6,
+      "charge": 248,
+      "future": false
+    },
+    {
+      "time": 8298,
+      "kind": "fpga",
+      "task_id": 0,
+      "release": 0,
+      "path_id": 7,
+      "charge": 248,
+      "future": false
+    },
+    {
+      "time": 8298,
+      "kind": "fpga",
+      "task_id": 0,
+      "release": 0,
+      "path_id": 8,
+      "charge": 248,
+      "future": false
+    },
+    {
+      "time": 8298,
+      "kind": "fpga",
+      "task_id": 0,
+      "release": 0,
+      "path_id": 9,
+      "charge": 248,
+      "future": false
+    },
+    {
+      "time": 8298,
+      "kind": "fpga",
+      "task_id": 0,
+      "release": 0,
+      "path_id": 10,
+      "charge": 248,
+      "future": false
+    },
+    {
+      "time": 8298,
+      "kind": "fpga",
+      "task_id": 0,
+      "release": 0,
+      "path_id": 11,
+      "charge": 248,
+      "future": false
+    },
+    {
+      "time": 8298,
+      "kind": "fpga",
+      "task_id": 0,
+      "release": 0,
+      "path_id": 12,
+      "charge": 248,
+      "future": false
+    },
+    {
+      "time": 8298,
+      "kind": "fpga",
+      "task_id": 0,
+      "release": 0,
+      "path_id": 13,
+      "charge": 248,
+      "future": false
+    },
+    {
+      "time": 8298,
+      "kind": "fpga",
+      "task_id": 0,
+      "release": 0,
+      "path_id": 14,
+      "charge": 248,
+      "future": false
+    },
+    {
+      "time": 8298,
+      "kind": "fpga",
+      "task_id": 0,
+      "release": 0,
+      "path_id": 15,
+      "charge": 248,
+      "future": false
+    },
+    {
+      "time": 8298,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 0,
+      "charge": 309,
+      "future": false
+    },
+    {
+      "time": 8991,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 0,
+      "charge": 180,
+      "future": false
+    }
+  ],
+  "npu_actions": [
+    {
+      "time": 8607,
+      "end": 8790,
+      "task_id": 2,
+      "job_id": 1,
+      "node_id": 2,
+      "resource_id": 20
+    }
+  ],
+  "future_path_reservations": {},
+  "coverage_validated": true,
+  "deployment_approved": false
+}

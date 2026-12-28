@@ -1,0 +1,6 @@
+{
+  "original_output": "experiments\\real_heterogeneous\\output\\pilot_coverage_002",
+  "config": "experiments\\real_heterogeneous\\pilot_20261227\\scenes\\coverage_model.json",
+  "input_sha256": "c73b3ffbe70ef8d04adacb40ecac04dfb71c9d1b533e150e362e95ff6f25caae",
+  "status": "BOUNDED_MODEL_VALIDATION"
+}

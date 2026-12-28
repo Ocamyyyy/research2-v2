@@ -1,0 +1,68 @@
+[
+  {
+    "activity_fraction": "1/4",
+    "scope": "ASSUMPTION_NOT_MEASURED_INTERVAL",
+    "bounds_mw": [
+      698.1288305166667,
+      714.2271794875
+    ],
+    "cycle": {
+      "status": "EXACT",
+      "cycle_start_ms": 8483.0,
+      "cycle_length_ms": 120000.0,
+      "average_power_mw": 709.8378838958332,
+      "energy_uj": {
+        "cpu_dynamic_uj": 11830000.0,
+        "fpga_reconfiguration_uj": 28437.035499999984,
+        "fpga_resident_baseline_uj": 6598594.076999999,
+        "fpga_dynamic_increment_uj": 197809.95500000002,
+        "npu_dynamic_uj": 66525704.999999985
+      },
+      "tick_ns": 1000000
+    }
+  },
+  {
+    "activity_fraction": "1/2",
+    "scope": "ASSUMPTION_NOT_MEASURED_INTERVAL",
+    "bounds_mw": [
+      699.8364277333333,
+      715.9347767041667
+    ],
+    "cycle": {
+      "status": "EXACT",
+      "cycle_start_ms": 8483.0,
+      "cycle_length_ms": 120000.0,
+      "average_power_mw": 711.5454811124998,
+      "energy_uj": {
+        "cpu_dynamic_uj": 11830000.0,
+        "fpga_reconfiguration_uj": 28437.035499999984,
+        "fpga_resident_baseline_uj": 6598594.076999999,
+        "fpga_dynamic_increment_uj": 395701.6210000001,
+        "npu_dynamic_uj": 66532724.999999985
+      },
+      "tick_ns": 1000000
+    }
+  },
+  {
+    "activity_fraction": "1",
+    "scope": "ASSUMPTION_NOT_MEASURED_INTERVAL",
+    "bounds_mw": [
+      703.252675025,
+      719.3510239958334
+    ],
+    "cycle": {
+      "status": "EXACT",
+      "cycle_start_ms": 8483.0,
+      "cycle_length_ms": 120000.0,
+      "average_power_mw": 714.9617284041666,
+      "energy_uj": {
+        "cpu_dynamic_uj": 11830000.0,
+        "fpga_reconfiguration_uj": 28437.035499999984,
+        "fpga_resident_baseline_uj": 6598594.076999999,
+        "fpga_dynamic_increment_uj": 791416.2960000001,
+        "npu_dynamic_uj": 66546959.999999985
+      },
+      "tick_ns": 1000000
+    }
+  }
+]
