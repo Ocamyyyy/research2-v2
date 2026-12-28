@@ -1,5 +1,10 @@
 # 第四章运行时交接入口（2026-12-28）
 
+**正式384候选搜索结果已返回：最新推荐映射请读 [final_eo15/README.md](final_eo15/README.md)，
+接口为 [final_eo15/runtime_interface.json](final_eo15/runtime_interface.json)。**
+按训练BOUND_UPPER选择QHA/91502；12次搜索完成，18个EO优先窗口完成，18个SAR优先窗口因无RTA证明映射未运行。
+不是EXACT或板端认证；TIME_FIRST同窗口调度对照仍待手动补充。论文图采用用户提供的五色，附JPG/PDF/CSV及复现脚本。
+
 **最新真实任务交接请先读 [UBUNTU_REAL_PILOT.md](UBUNTU_REAL_PILOT.md)。**
 当前分支为 `chapter4-real-pilot-handoff-20261228`；包含31/8/6节点真实合同、
 EO 15.007 s高优先级无覆盖约束候选映射与实际Trace。自然四RM筛选已结束。

@@ -1,0 +1,23 @@
+{
+  "font": "SimSun",
+  "dpi": 600,
+  "palette_source": "User supplied SCI palette No.002; consistent with chapter 2/3 method colors",
+  "palette": {
+    "ivory": "#F4F1DE",
+    "terracotta": "#DF7A5E",
+    "navy": "#3C405B",
+    "sage": "#82B29A",
+    "gold": "#F2CC8E"
+  },
+  "method_colors": {
+    "QHA": "#3C405B",
+    "RANDOM": "#DF7A5E",
+    "LLH_ONLY": "#82B29A"
+  },
+  "formats": [
+    "JPG",
+    "PDF",
+    "CSV"
+  ],
+  "long_term_exact_claim": false
+}

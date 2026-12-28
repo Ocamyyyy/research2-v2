@@ -1,0 +1,1684 @@
+{
+  "status": "FINITE_MODEL_TRACE",
+  "ticks": 360001,
+  "requested_ticks": 360001,
+  "wall_budget_seconds": 900,
+  "tick_ns": 1000000,
+  "seconds": 48.106748900027014,
+  "hard_completions": [
+    {
+      "task_id": 0,
+      "job_id": 1,
+      "release_time": 0,
+      "completion_time": 5541,
+      "absolute_deadline": 15000
+    },
+    {
+      "task_id": 0,
+      "job_id": 2,
+      "release_time": 15007,
+      "completion_time": 20647,
+      "absolute_deadline": 30007
+    },
+    {
+      "task_id": 0,
+      "job_id": 3,
+      "release_time": 30014,
+      "completion_time": 37867,
+      "absolute_deadline": 45014
+    },
+    {
+      "task_id": 0,
+      "job_id": 4,
+      "release_time": 45021,
+      "completion_time": 50562,
+      "absolute_deadline": 60021
+    },
+    {
+      "task_id": 1,
+      "job_id": 1,
+      "release_time": 0,
+      "completion_time": 54537,
+      "absolute_deadline": 120000
+    },
+    {
+      "task_id": 0,
+      "job_id": 5,
+      "release_time": 60028,
+      "completion_time": 65569,
+      "absolute_deadline": 75028
+    },
+    {
+      "task_id": 0,
+      "job_id": 6,
+      "release_time": 75035,
+      "completion_time": 80576,
+      "absolute_deadline": 90035
+    },
+    {
+      "task_id": 0,
+      "job_id": 7,
+      "release_time": 90042,
+      "completion_time": 95583,
+      "absolute_deadline": 105042
+    },
+    {
+      "task_id": 0,
+      "job_id": 8,
+      "release_time": 105049,
+      "completion_time": 110590,
+      "absolute_deadline": 120049
+    },
+    {
+      "task_id": 0,
+      "job_id": 9,
+      "release_time": 120056,
+      "completion_time": 125597,
+      "absolute_deadline": 135056
+    },
+    {
+      "task_id": 0,
+      "job_id": 10,
+      "release_time": 135063,
+      "completion_time": 140658,
+      "absolute_deadline": 150063
+    },
+    {
+      "task_id": 0,
+      "job_id": 11,
+      "release_time": 150070,
+      "completion_time": 157878,
+      "absolute_deadline": 165070
+    },
+    {
+      "task_id": 0,
+      "job_id": 12,
+      "release_time": 165077,
+      "completion_time": 170618,
+      "absolute_deadline": 180077
+    },
+    {
+      "task_id": 1,
+      "job_id": 2,
+      "release_time": 120011,
+      "completion_time": 174548,
+      "absolute_deadline": 240011
+    },
+    {
+      "task_id": 0,
+      "job_id": 13,
+      "release_time": 180084,
+      "completion_time": 185625,
+      "absolute_deadline": 195084
+    },
+    {
+      "task_id": 0,
+      "job_id": 14,
+      "release_time": 195091,
+      "completion_time": 200632,
+      "absolute_deadline": 210091
+    },
+    {
+      "task_id": 0,
+      "job_id": 15,
+      "release_time": 210098,
+      "completion_time": 215639,
+      "absolute_deadline": 225098
+    },
+    {
+      "task_id": 0,
+      "job_id": 16,
+      "release_time": 225105,
+      "completion_time": 230646,
+      "absolute_deadline": 240105
+    },
+    {
+      "task_id": 0,
+      "job_id": 17,
+      "release_time": 240112,
+      "completion_time": 245653,
+      "absolute_deadline": 255112
+    },
+    {
+      "task_id": 0,
+      "job_id": 18,
+      "release_time": 255119,
+      "completion_time": 260669,
+      "absolute_deadline": 270119
+    },
+    {
+      "task_id": 0,
+      "job_id": 19,
+      "release_time": 270126,
+      "completion_time": 277889,
+      "absolute_deadline": 285126
+    },
+    {
+      "task_id": 0,
+      "job_id": 20,
+      "release_time": 285133,
+      "completion_time": 290674,
+      "absolute_deadline": 300133
+    },
+    {
+      "task_id": 1,
+      "job_id": 3,
+      "release_time": 240022,
+      "completion_time": 294559,
+      "absolute_deadline": 360022
+    },
+    {
+      "task_id": 0,
+      "job_id": 21,
+      "release_time": 300140,
+      "completion_time": 305681,
+      "absolute_deadline": 315140
+    },
+    {
+      "task_id": 0,
+      "job_id": 22,
+      "release_time": 315147,
+      "completion_time": 320688,
+      "absolute_deadline": 330147
+    },
+    {
+      "task_id": 0,
+      "job_id": 23,
+      "release_time": 330154,
+      "completion_time": 335695,
+      "absolute_deadline": 345154
+    },
+    {
+      "task_id": 0,
+      "job_id": 24,
+      "release_time": 345161,
+      "completion_time": 350702,
+      "absolute_deadline": 360161
+    }
+  ],
+  "hard_misses": [],
+  "soft_completions": [
+    {
+      "task_id": 2,
+      "job_id": 1,
+      "release_time": 7300,
+      "completion_time": 27173
+    },
+    {
+      "task_id": 2,
+      "job_id": 2,
+      "release_time": 37300,
+      "completion_time": 54162
+    },
+    {
+      "task_id": 2,
+      "job_id": 3,
+      "release_time": 67300,
+      "completion_time": 69077
+    },
+    {
+      "task_id": 2,
+      "job_id": 4,
+      "release_time": 97300,
+      "completion_time": 99077
+    },
+    {
+      "task_id": 2,
+      "job_id": 5,
+      "release_time": 127300,
+      "completion_time": 147184
+    },
+    {
+      "task_id": 2,
+      "job_id": 6,
+      "release_time": 157300,
+      "completion_time": 174173
+    },
+    {
+      "task_id": 2,
+      "job_id": 7,
+      "release_time": 187300,
+      "completion_time": 189077
+    },
+    {
+      "task_id": 2,
+      "job_id": 8,
+      "release_time": 217300,
+      "completion_time": 219077
+    },
+    {
+      "task_id": 2,
+      "job_id": 9,
+      "release_time": 247300,
+      "completion_time": 267195
+    },
+    {
+      "task_id": 2,
+      "job_id": 10,
+      "release_time": 277300,
+      "completion_time": 294184
+    },
+    {
+      "task_id": 2,
+      "job_id": 11,
+      "release_time": 307300,
+      "completion_time": 309077
+    },
+    {
+      "task_id": 2,
+      "job_id": 12,
+      "release_time": 337300,
+      "completion_time": 339077
+    }
+  ],
+  "soft_choice": 3,
+  "soft_release_attempts": [
+    {
+      "task_id": 2,
+      "job_id": 1,
+      "release_time": 7300,
+      "dropped": false
+    },
+    {
+      "task_id": 2,
+      "job_id": 2,
+      "release_time": 37300,
+      "dropped": false
+    },
+    {
+      "task_id": 2,
+      "job_id": 3,
+      "release_time": 67300,
+      "dropped": false
+    },
+    {
+      "task_id": 2,
+      "job_id": 4,
+      "release_time": 97300,
+      "dropped": false
+    },
+    {
+      "task_id": 2,
+      "job_id": 5,
+      "release_time": 127300,
+      "dropped": false
+    },
+    {
+      "task_id": 2,
+      "job_id": 6,
+      "release_time": 157300,
+      "dropped": false
+    },
+    {
+      "task_id": 2,
+      "job_id": 7,
+      "release_time": 187300,
+      "dropped": false
+    },
+    {
+      "task_id": 2,
+      "job_id": 8,
+      "release_time": 217300,
+      "dropped": false
+    },
+    {
+      "task_id": 2,
+      "job_id": 9,
+      "release_time": 247300,
+      "dropped": false
+    },
+    {
+      "task_id": 2,
+      "job_id": 10,
+      "release_time": 277300,
+      "dropped": false
+    },
+    {
+      "task_id": 2,
+      "job_id": 11,
+      "release_time": 307300,
+      "dropped": false
+    },
+    {
+      "task_id": 2,
+      "job_id": 12,
+      "release_time": 337300,
+      "dropped": false
+    }
+  ],
+  "soft_dropped_jobs": 0,
+  "soft_mapping_policy": "balanced",
+  "rm_compute_instances_started": {
+    "NMS": 36,
+    "FFT": 12,
+    "ImageMake": 12,
+    "M2": 3
+  },
+  "rm_switches_between_compute_instances": {
+    "10": 18,
+    "11": 6
+  },
+  "rec_operations_started": 46,
+  "soft_batches": [
+    {
+      "batch_id": 1,
+      "task_id": 2,
+      "node_id": 1,
+      "target_rp_id": 11,
+      "requires_reconfiguration": true,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 1,
+          "node_id": 1
+        }
+      ],
+      "submit_time": 8498,
+      "config_end_time": 8673,
+      "execution_end_time": 8807
+    },
+    {
+      "batch_id": 2,
+      "task_id": 2,
+      "node_id": 4,
+      "target_rp_id": 10,
+      "requires_reconfiguration": true,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 1,
+          "node_id": 4
+        }
+      ],
+      "submit_time": 26932,
+      "config_end_time": 27112,
+      "execution_end_time": 27172
+    },
+    {
+      "batch_id": 3,
+      "task_id": 2,
+      "node_id": 1,
+      "target_rp_id": 11,
+      "requires_reconfiguration": true,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 2,
+          "node_id": 1
+        }
+      ],
+      "submit_time": 53408,
+      "config_end_time": 53583,
+      "execution_end_time": 53717
+    },
+    {
+      "batch_id": 4,
+      "task_id": 2,
+      "node_id": 4,
+      "target_rp_id": 10,
+      "requires_reconfiguration": false,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 2,
+          "node_id": 4
+        }
+      ],
+      "submit_time": 54101,
+      "config_end_time": 54101,
+      "execution_end_time": 54161
+    },
+    {
+      "batch_id": 5,
+      "task_id": 2,
+      "node_id": 1,
+      "target_rp_id": 11,
+      "requires_reconfiguration": false,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 3,
+          "node_id": 1
+        }
+      ],
+      "submit_time": 68498,
+      "config_end_time": 68498,
+      "execution_end_time": 68632
+    },
+    {
+      "batch_id": 6,
+      "task_id": 2,
+      "node_id": 4,
+      "target_rp_id": 10,
+      "requires_reconfiguration": false,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 3,
+          "node_id": 4
+        }
+      ],
+      "submit_time": 69016,
+      "config_end_time": 69016,
+      "execution_end_time": 69076
+    },
+    {
+      "batch_id": 7,
+      "task_id": 2,
+      "node_id": 1,
+      "target_rp_id": 11,
+      "requires_reconfiguration": false,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 4,
+          "node_id": 1
+        }
+      ],
+      "submit_time": 98498,
+      "config_end_time": 98498,
+      "execution_end_time": 98632
+    },
+    {
+      "batch_id": 8,
+      "task_id": 2,
+      "node_id": 4,
+      "target_rp_id": 10,
+      "requires_reconfiguration": false,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 4,
+          "node_id": 4
+        }
+      ],
+      "submit_time": 99016,
+      "config_end_time": 99016,
+      "execution_end_time": 99076
+    },
+    {
+      "batch_id": 9,
+      "task_id": 2,
+      "node_id": 1,
+      "target_rp_id": 11,
+      "requires_reconfiguration": false,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 5,
+          "node_id": 1
+        }
+      ],
+      "submit_time": 128498,
+      "config_end_time": 128498,
+      "execution_end_time": 128632
+    },
+    {
+      "batch_id": 10,
+      "task_id": 2,
+      "node_id": 4,
+      "target_rp_id": 10,
+      "requires_reconfiguration": true,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 5,
+          "node_id": 4
+        }
+      ],
+      "submit_time": 146943,
+      "config_end_time": 147123,
+      "execution_end_time": 147183
+    },
+    {
+      "batch_id": 11,
+      "task_id": 2,
+      "node_id": 1,
+      "target_rp_id": 11,
+      "requires_reconfiguration": true,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 6,
+          "node_id": 1
+        }
+      ],
+      "submit_time": 173419,
+      "config_end_time": 173594,
+      "execution_end_time": 173728
+    },
+    {
+      "batch_id": 12,
+      "task_id": 2,
+      "node_id": 4,
+      "target_rp_id": 10,
+      "requires_reconfiguration": false,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 6,
+          "node_id": 4
+        }
+      ],
+      "submit_time": 174112,
+      "config_end_time": 174112,
+      "execution_end_time": 174172
+    },
+    {
+      "batch_id": 13,
+      "task_id": 2,
+      "node_id": 1,
+      "target_rp_id": 11,
+      "requires_reconfiguration": false,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 7,
+          "node_id": 1
+        }
+      ],
+      "submit_time": 188498,
+      "config_end_time": 188498,
+      "execution_end_time": 188632
+    },
+    {
+      "batch_id": 14,
+      "task_id": 2,
+      "node_id": 4,
+      "target_rp_id": 10,
+      "requires_reconfiguration": false,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 7,
+          "node_id": 4
+        }
+      ],
+      "submit_time": 189016,
+      "config_end_time": 189016,
+      "execution_end_time": 189076
+    },
+    {
+      "batch_id": 15,
+      "task_id": 2,
+      "node_id": 1,
+      "target_rp_id": 11,
+      "requires_reconfiguration": false,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 8,
+          "node_id": 1
+        }
+      ],
+      "submit_time": 218498,
+      "config_end_time": 218498,
+      "execution_end_time": 218632
+    },
+    {
+      "batch_id": 16,
+      "task_id": 2,
+      "node_id": 4,
+      "target_rp_id": 10,
+      "requires_reconfiguration": false,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 8,
+          "node_id": 4
+        }
+      ],
+      "submit_time": 219016,
+      "config_end_time": 219016,
+      "execution_end_time": 219076
+    },
+    {
+      "batch_id": 17,
+      "task_id": 2,
+      "node_id": 1,
+      "target_rp_id": 11,
+      "requires_reconfiguration": false,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 9,
+          "node_id": 1
+        }
+      ],
+      "submit_time": 248498,
+      "config_end_time": 248498,
+      "execution_end_time": 248632
+    },
+    {
+      "batch_id": 18,
+      "task_id": 2,
+      "node_id": 4,
+      "target_rp_id": 10,
+      "requires_reconfiguration": true,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 9,
+          "node_id": 4
+        }
+      ],
+      "submit_time": 266954,
+      "config_end_time": 267134,
+      "execution_end_time": 267194
+    },
+    {
+      "batch_id": 19,
+      "task_id": 2,
+      "node_id": 1,
+      "target_rp_id": 11,
+      "requires_reconfiguration": true,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 10,
+          "node_id": 1
+        }
+      ],
+      "submit_time": 293430,
+      "config_end_time": 293605,
+      "execution_end_time": 293739
+    },
+    {
+      "batch_id": 20,
+      "task_id": 2,
+      "node_id": 4,
+      "target_rp_id": 10,
+      "requires_reconfiguration": false,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 10,
+          "node_id": 4
+        }
+      ],
+      "submit_time": 294123,
+      "config_end_time": 294123,
+      "execution_end_time": 294183
+    },
+    {
+      "batch_id": 21,
+      "task_id": 2,
+      "node_id": 1,
+      "target_rp_id": 11,
+      "requires_reconfiguration": false,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 11,
+          "node_id": 1
+        }
+      ],
+      "submit_time": 308498,
+      "config_end_time": 308498,
+      "execution_end_time": 308632
+    },
+    {
+      "batch_id": 22,
+      "task_id": 2,
+      "node_id": 4,
+      "target_rp_id": 10,
+      "requires_reconfiguration": false,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 11,
+          "node_id": 4
+        }
+      ],
+      "submit_time": 309016,
+      "config_end_time": 309016,
+      "execution_end_time": 309076
+    },
+    {
+      "batch_id": 23,
+      "task_id": 2,
+      "node_id": 1,
+      "target_rp_id": 11,
+      "requires_reconfiguration": false,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 12,
+          "node_id": 1
+        }
+      ],
+      "submit_time": 338498,
+      "config_end_time": 338498,
+      "execution_end_time": 338632
+    },
+    {
+      "batch_id": 24,
+      "task_id": 2,
+      "node_id": 4,
+      "target_rp_id": 10,
+      "requires_reconfiguration": false,
+      "instances": [
+        {
+          "task_id": 2,
+          "job_id": 12,
+          "node_id": 4
+        }
+      ],
+      "submit_time": 339016,
+      "config_end_time": 339016,
+      "execution_end_time": 339076
+    }
+  ],
+  "soft_reuse_batches": 17,
+  "ledger": [
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 8,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 9,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 10,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 11,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 12,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 13,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 14,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 15,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 24,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 25,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 26,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 27,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 28,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 29,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 30,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 31,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 40,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 41,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 42,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 43,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 44,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 45,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 46,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 47,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 56,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 57,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 58,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 59,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 60,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 61,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 62,
+      "charge": 175,
+      "future": false
+    },
+    {
+      "time": 8498,
+      "kind": "fpga",
+      "task_id": 1,
+      "release": 0,
+      "path_id": 63,
+      "charge": 175,
+      "future": false
+    }
+  ],
+  "npu_actions": [
+    {
+      "time": 8807,
+      "end": 8990,
+      "task_id": 2,
+      "job_id": 1,
+      "node_id": 2,
+      "resource_id": 20
+    },
+    {
+      "time": 53717,
+      "end": 53900,
+      "task_id": 2,
+      "job_id": 2,
+      "node_id": 2,
+      "resource_id": 20
+    },
+    {
+      "time": 68632,
+      "end": 68815,
+      "task_id": 2,
+      "job_id": 3,
+      "node_id": 2,
+      "resource_id": 20
+    },
+    {
+      "time": 98632,
+      "end": 98815,
+      "task_id": 2,
+      "job_id": 4,
+      "node_id": 2,
+      "resource_id": 20
+    },
+    {
+      "time": 128632,
+      "end": 128815,
+      "task_id": 2,
+      "job_id": 5,
+      "node_id": 2,
+      "resource_id": 20
+    },
+    {
+      "time": 173728,
+      "end": 173911,
+      "task_id": 2,
+      "job_id": 6,
+      "node_id": 2,
+      "resource_id": 20
+    },
+    {
+      "time": 188632,
+      "end": 188815,
+      "task_id": 2,
+      "job_id": 7,
+      "node_id": 2,
+      "resource_id": 20
+    },
+    {
+      "time": 218632,
+      "end": 218815,
+      "task_id": 2,
+      "job_id": 8,
+      "node_id": 2,
+      "resource_id": 20
+    },
+    {
+      "time": 248632,
+      "end": 248815,
+      "task_id": 2,
+      "job_id": 9,
+      "node_id": 2,
+      "resource_id": 20
+    },
+    {
+      "time": 293739,
+      "end": 293922,
+      "task_id": 2,
+      "job_id": 10,
+      "node_id": 2,
+      "resource_id": 20
+    },
+    {
+      "time": 308632,
+      "end": 308815,
+      "task_id": 2,
+      "job_id": 11,
+      "node_id": 2,
+      "resource_id": 20
+    },
+    {
+      "time": 338632,
+      "end": 338815,
+      "task_id": 2,
+      "job_id": 12,
+      "node_id": 2,
+      "resource_id": 20
+    }
+  ],
+  "future_path_reservations": {},
+  "coverage_validated": true,
+  "deployment_approved": false,
+  "resource_busy_ticks": {
+    "0": 30274,
+    "1": 155747,
+    "10": 89673,
+    "11": 76534,
+    "20": 5652,
+    "99": 10966
+  },
+  "resource_utilization": {
+    "0": 0.0840942108494143,
+    "1": 0.4326293538073505,
+    "10": 0.24909097474729236,
+    "11": 0.21259385390596136,
+    "20": 0.01569995638901003,
+    "99": 0.03046102649714862
+  },
+  "horizon_complete": true,
+  "npu_ledger_charge_ticks": 0,
+  "charge_scope": "SUM_OVER_PATHS_NOT_SINGLE_PATH_DELAY",
+  "observed_npu_ready_to_start": [
+    {
+      "task": "hard_eo",
+      "job": "1",
+      "node_id": 4,
+      "ready": 5105,
+      "start": 5105,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "1",
+      "node_id": 5,
+      "ready": 5218,
+      "start": 5218,
+      "wait": 0
+    },
+    {
+      "task": "soft_eo",
+      "job": "1",
+      "node_id": 2,
+      "ready": 8807,
+      "start": 8807,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "2",
+      "node_id": 4,
+      "ready": 20112,
+      "start": 20112,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "2",
+      "node_id": 5,
+      "ready": 20225,
+      "start": 20225,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "3",
+      "node_id": 4,
+      "ready": 35119,
+      "start": 35119,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "3",
+      "node_id": 5,
+      "ready": 35232,
+      "start": 35232,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "4",
+      "node_id": 4,
+      "ready": 50126,
+      "start": 50126,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "4",
+      "node_id": 5,
+      "ready": 50239,
+      "start": 50239,
+      "wait": 0
+    },
+    {
+      "task": "soft_eo",
+      "job": "2",
+      "node_id": 2,
+      "ready": 53717,
+      "start": 53717,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "5",
+      "node_id": 4,
+      "ready": 65133,
+      "start": 65133,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "5",
+      "node_id": 5,
+      "ready": 65246,
+      "start": 65246,
+      "wait": 0
+    },
+    {
+      "task": "soft_eo",
+      "job": "3",
+      "node_id": 2,
+      "ready": 68632,
+      "start": 68632,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "6",
+      "node_id": 4,
+      "ready": 80140,
+      "start": 80140,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "6",
+      "node_id": 5,
+      "ready": 80253,
+      "start": 80253,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "7",
+      "node_id": 4,
+      "ready": 95147,
+      "start": 95147,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "7",
+      "node_id": 5,
+      "ready": 95260,
+      "start": 95260,
+      "wait": 0
+    },
+    {
+      "task": "soft_eo",
+      "job": "4",
+      "node_id": 2,
+      "ready": 98632,
+      "start": 98632,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "8",
+      "node_id": 4,
+      "ready": 110154,
+      "start": 110154,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "8",
+      "node_id": 5,
+      "ready": 110267,
+      "start": 110267,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "9",
+      "node_id": 4,
+      "ready": 125161,
+      "start": 125161,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "9",
+      "node_id": 5,
+      "ready": 125274,
+      "start": 125274,
+      "wait": 0
+    },
+    {
+      "task": "soft_eo",
+      "job": "5",
+      "node_id": 2,
+      "ready": 128632,
+      "start": 128632,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "10",
+      "node_id": 4,
+      "ready": 140168,
+      "start": 140168,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "10",
+      "node_id": 5,
+      "ready": 140281,
+      "start": 140281,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "11",
+      "node_id": 4,
+      "ready": 155175,
+      "start": 155175,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "11",
+      "node_id": 5,
+      "ready": 155288,
+      "start": 155288,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "12",
+      "node_id": 4,
+      "ready": 170182,
+      "start": 170182,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "12",
+      "node_id": 5,
+      "ready": 170295,
+      "start": 170295,
+      "wait": 0
+    },
+    {
+      "task": "soft_eo",
+      "job": "6",
+      "node_id": 2,
+      "ready": 173728,
+      "start": 173728,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "13",
+      "node_id": 4,
+      "ready": 185189,
+      "start": 185189,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "13",
+      "node_id": 5,
+      "ready": 185302,
+      "start": 185302,
+      "wait": 0
+    },
+    {
+      "task": "soft_eo",
+      "job": "7",
+      "node_id": 2,
+      "ready": 188632,
+      "start": 188632,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "14",
+      "node_id": 4,
+      "ready": 200196,
+      "start": 200196,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "14",
+      "node_id": 5,
+      "ready": 200309,
+      "start": 200309,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "15",
+      "node_id": 4,
+      "ready": 215203,
+      "start": 215203,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "15",
+      "node_id": 5,
+      "ready": 215316,
+      "start": 215316,
+      "wait": 0
+    },
+    {
+      "task": "soft_eo",
+      "job": "8",
+      "node_id": 2,
+      "ready": 218632,
+      "start": 218632,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "16",
+      "node_id": 4,
+      "ready": 230210,
+      "start": 230210,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "16",
+      "node_id": 5,
+      "ready": 230323,
+      "start": 230323,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "17",
+      "node_id": 4,
+      "ready": 245217,
+      "start": 245217,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "17",
+      "node_id": 5,
+      "ready": 245330,
+      "start": 245330,
+      "wait": 0
+    },
+    {
+      "task": "soft_eo",
+      "job": "9",
+      "node_id": 2,
+      "ready": 248632,
+      "start": 248632,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "18",
+      "node_id": 4,
+      "ready": 260224,
+      "start": 260224,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "18",
+      "node_id": 5,
+      "ready": 260337,
+      "start": 260337,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "19",
+      "node_id": 4,
+      "ready": 275231,
+      "start": 275231,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "19",
+      "node_id": 5,
+      "ready": 275344,
+      "start": 275344,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "20",
+      "node_id": 4,
+      "ready": 290238,
+      "start": 290238,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "20",
+      "node_id": 5,
+      "ready": 290351,
+      "start": 290351,
+      "wait": 0
+    },
+    {
+      "task": "soft_eo",
+      "job": "10",
+      "node_id": 2,
+      "ready": 293739,
+      "start": 293739,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "21",
+      "node_id": 4,
+      "ready": 305245,
+      "start": 305245,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "21",
+      "node_id": 5,
+      "ready": 305358,
+      "start": 305358,
+      "wait": 0
+    },
+    {
+      "task": "soft_eo",
+      "job": "11",
+      "node_id": 2,
+      "ready": 308632,
+      "start": 308632,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "22",
+      "node_id": 4,
+      "ready": 320252,
+      "start": 320252,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "22",
+      "node_id": 5,
+      "ready": 320365,
+      "start": 320365,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "23",
+      "node_id": 4,
+      "ready": 335259,
+      "start": 335259,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "23",
+      "node_id": 5,
+      "ready": 335372,
+      "start": 335372,
+      "wait": 0
+    },
+    {
+      "task": "soft_eo",
+      "job": "12",
+      "node_id": 2,
+      "ready": 338632,
+      "start": 338632,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "24",
+      "node_id": 4,
+      "ready": 350266,
+      "start": 350266,
+      "wait": 0
+    },
+    {
+      "task": "hard_eo",
+      "job": "24",
+      "node_id": 5,
+      "ready": 350379,
+      "start": 350379,
+      "wait": 0
+    }
+  ],
+  "deployment_assessment": {
+    "protocol": "EO15_UNCONSTRAINED_DEPLOYMENT_V1",
+    "checks": {
+      "hard_rta_proven": true,
+      "cpu_computation_observed": true,
+      "rp_computation_observed": true,
+      "npu_computation_observed": true,
+      "different_rm_switch_observed": true,
+      "soft_job_completed": true,
+      "hard_job_completed": true,
+      "no_observed_hard_deadline_miss": true,
+      "requested_horizon_complete": true
+    },
+    "finite_model_evidence_pass": true,
+    "four_rm_coverage_required": false,
+    "used_for_search_feedback": false,
+    "soft_reuse_batches_observed": 17,
+    "scope": "MODEL_CANDIDATE_NOT_BOARD_CERTIFICATION_OR_LONG_TERM_EXACT"
+  }
+}

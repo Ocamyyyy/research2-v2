@@ -1,0 +1,60 @@
+{
+  "schema": "chapter4-eo-priority-study-v1",
+  "purpose": "Frozen EO-high-priority unconstrained main scene; SAR-first paired control; four-RM screening closed",
+  "priorities": [
+    "EO_FIRST",
+    "SAR_FIRST"
+  ],
+  "eo_deadlines_ms": [
+    15000
+  ],
+  "coverage": [
+    false
+  ],
+  "methods": [
+    "QHA",
+    "RANDOM",
+    "LLH_ONLY"
+  ],
+  "search_seeds": [
+    91501,
+    91502
+  ],
+  "unique_budget": 384,
+  "exact_boundaries": 10000,
+  "runtime_ticks": 360001,
+  "runtime_wall_seconds": 900,
+  "soft_periods_ms": [
+    60000,
+    30000,
+    9000
+  ],
+  "search_objective": "BOUND_UPPER",
+  "population": 16,
+  "iterations": 12,
+  "phase_iterations": 1,
+  "elitism_ratio": 0.125,
+  "operators": [
+    "LLH1",
+    "LLH2",
+    "LLH4",
+    "LLH5"
+  ],
+  "operator_selection": "fixed_uniform",
+  "mapping_space": "FULL_ELIGIBLE",
+  "initial_mapping": "execution-time baseline without any RM reservation",
+  "notes": [
+    "The selected mapping minimizes valid BOUND_UPPER among evaluated candidates; no coverage constraint or post-selection replacement.",
+    "Deployment trace evidence: Hard RTA pass; CPU/RP/NPU compute; at least one cross-RM RP switch; admitted Soft Job completion.",
+    "Four-RM coverage and M2 diagnostics are independent hardware studies and do not gate this suite.",
+    "Hard energy search excludes Soft energy; Soft uses the existing nominal-load balance rule.",
+    "Power, execution, reconfiguration, periods, offsets, priorities and search protocol remain frozen.",
+    "PARTIAL and finite mixed-window energy are never reported as long-term EXACT."
+  ],
+  "period_profile": "CUSTOM_COPRIME",
+  "hard_periods_ms": {
+    "hard_eo": 15007,
+    "hard_sar": 120011
+  },
+  "initial_policy": "TIME_FIRST"
+}

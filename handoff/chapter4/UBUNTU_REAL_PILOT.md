@@ -1,5 +1,12 @@
 # Ubuntu 主线②：真实任务候选部署交接
 
+**384候选正式搜索后的推荐接口已更新到 `handoff/chapter4/final_eo15/runtime_interface.json`。**
+独立四RM功能验证接口为 `handoff/chapter4/final_eo15/function_validation/runtime_interface.json`，
+来自Random/91502、Soft周期30s的既有完整Trace；不是能耗主winner，不混用两套映射/RTA/Soft参数。
+请优先读取该目录README和mapping_changes.csv：与下文旧64候选方案相比6个节点变化，
+Hard RTA改为EO14148/SAR114353ms、各路径余量及Soft实现同步更新，在线核心语义不变。
+下文旧候选数值和路径保留为历史对照；新方案仍为模型候选、PARTIAL而非板端认证。
+
 本文件是当前入口，取代旧 TEST_ONLY 交接说明中的正式场景状态。分支：
 `chapter4-real-pilot-handoff-20261228`；仓库：<https://github.com/Ocamyyyy/research2-v2>。
 历史测试配置和筛选结果不删除。当前方案是模型 RTA 与短期混合仿真通过的候选部署映射，

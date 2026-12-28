@@ -1,0 +1,6254 @@
+[
+  {
+    "resource": 1,
+    "start": 0,
+    "end": 5083,
+    "label": [
+      "cpu",
+      0,
+      "1",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 5083,
+    "end": 5093,
+    "label": [
+      "cpu",
+      0,
+      "1",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 5093,
+    "end": 5103,
+    "label": [
+      "cpu",
+      0,
+      "1",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 5103,
+    "end": 5105,
+    "label": [
+      "cpu",
+      0,
+      "1",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 0,
+    "end": 5105,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 5105,
+    "end": 5218,
+    "label": [
+      "npu",
+      0,
+      "1",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 5105,
+    "end": 5249,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 5218,
+    "end": 5249,
+    "label": [
+      "npu",
+      0,
+      "1",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 5249,
+    "end": 5289,
+    "label": [
+      "cpu",
+      0,
+      "1",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 0,
+    "end": 5289,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 0,
+    "end": 5289,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 5289,
+    "end": 5469,
+    "label": [
+      "config",
+      0,
+      "1",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 5289,
+    "end": 5469,
+    "label": [
+      "rec",
+      0,
+      "1",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 5469,
+    "end": 5540,
+    "label": [
+      "fpga",
+      0,
+      "1",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 5289,
+    "end": 5975,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 5975,
+    "end": 6805,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 0,
+    "end": 7300,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 6805,
+    "end": 7635,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 7635,
+    "end": 8465,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 7300,
+    "end": 8498,
+    "label": [
+      "cpu",
+      2,
+      "1",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 8498,
+    "end": 8555,
+    "label": [
+      "cpu",
+      2,
+      "1",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 5249,
+    "end": 8555,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 8465,
+    "end": 8710,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 8555,
+    "end": 8738,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 8555,
+    "end": 8738,
+    "label": [
+      "npu",
+      2,
+      "1",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 8738,
+    "end": 8939,
+    "label": [
+      "cpu",
+      2,
+      "1",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 8710,
+    "end": 8955,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 8955,
+    "end": 9200,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 9200,
+    "end": 9445,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      7,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 9445,
+    "end": 9771,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      28,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 5540,
+    "end": 9771,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 5469,
+    "end": 9771,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 9771,
+    "end": 10136,
+    "label": [
+      "config",
+      1,
+      "1",
+      8,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 9771,
+    "end": 10136,
+    "label": [
+      "rec",
+      1,
+      "1",
+      8,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 8939,
+    "end": 10598,
+    "label": [
+      "cpu",
+      2,
+      "1",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 10598,
+    "end": 10599,
+    "label": [
+      "cpu",
+      2,
+      "1",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 9771,
+    "end": 15007,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 10136,
+    "end": 16056,
+    "label": [
+      "fpga",
+      1,
+      "1",
+      8,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 10136,
+    "end": 16056,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 16056,
+    "end": 16421,
+    "label": [
+      "config",
+      1,
+      "1",
+      9,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 16056,
+    "end": 16421,
+    "label": [
+      "rec",
+      1,
+      "1",
+      9,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 15007,
+    "end": 20090,
+    "label": [
+      "cpu",
+      0,
+      "2",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 20090,
+    "end": 20100,
+    "label": [
+      "cpu",
+      0,
+      "2",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 20100,
+    "end": 20110,
+    "label": [
+      "cpu",
+      0,
+      "2",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 20110,
+    "end": 20112,
+    "label": [
+      "cpu",
+      0,
+      "2",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 8738,
+    "end": 20112,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 20112,
+    "end": 20225,
+    "label": [
+      "npu",
+      0,
+      "2",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 20112,
+    "end": 20256,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      12,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 20225,
+    "end": 20256,
+    "label": [
+      "npu",
+      0,
+      "2",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 20256,
+    "end": 20296,
+    "label": [
+      "cpu",
+      0,
+      "2",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 20296,
+    "end": 20359,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      12,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 20359,
+    "end": 22341,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 16421,
+    "end": 22341,
+    "label": [
+      "fpga",
+      1,
+      "1",
+      9,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 16421,
+    "end": 22341,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 22341,
+    "end": 22521,
+    "label": [
+      "config",
+      0,
+      "2",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 22341,
+    "end": 22521,
+    "label": [
+      "rec",
+      0,
+      "2",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 22341,
+    "end": 22548,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      13,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 22521,
+    "end": 22592,
+    "label": [
+      "fpga",
+      0,
+      "2",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 22521,
+    "end": 22592,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 22592,
+    "end": 22957,
+    "label": [
+      "config",
+      1,
+      "1",
+      10,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 22592,
+    "end": 22957,
+    "label": [
+      "rec",
+      1,
+      "1",
+      10,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 22548,
+    "end": 28877,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 22957,
+    "end": 28877,
+    "label": [
+      "fpga",
+      1,
+      "1",
+      10,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 22957,
+    "end": 28877,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 28877,
+    "end": 29084,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      14,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 28877,
+    "end": 29242,
+    "label": [
+      "config",
+      1,
+      "1",
+      11,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 28877,
+    "end": 29242,
+    "label": [
+      "rec",
+      1,
+      "1",
+      11,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 29084,
+    "end": 30014,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 30014,
+    "end": 35097,
+    "label": [
+      "cpu",
+      0,
+      "3",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 35097,
+    "end": 35107,
+    "label": [
+      "cpu",
+      0,
+      "3",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 35107,
+    "end": 35117,
+    "label": [
+      "cpu",
+      0,
+      "3",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 35117,
+    "end": 35119,
+    "label": [
+      "cpu",
+      0,
+      "3",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 20256,
+    "end": 35119,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 35119,
+    "end": 35162,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 29242,
+    "end": 35162,
+    "label": [
+      "fpga",
+      1,
+      "1",
+      11,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 29242,
+    "end": 35162,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 35119,
+    "end": 35232,
+    "label": [
+      "npu",
+      0,
+      "3",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 35162,
+    "end": 35263,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      15,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 35232,
+    "end": 35263,
+    "label": [
+      "npu",
+      0,
+      "3",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 35263,
+    "end": 35303,
+    "label": [
+      "cpu",
+      0,
+      "3",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 35303,
+    "end": 35409,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      15,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 35162,
+    "end": 35527,
+    "label": [
+      "config",
+      1,
+      "1",
+      16,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 35162,
+    "end": 35527,
+    "label": [
+      "rec",
+      1,
+      "1",
+      16,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 35527,
+    "end": 41571,
+    "label": [
+      "fpga",
+      1,
+      "1",
+      16,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 35527,
+    "end": 41571,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 41571,
+    "end": 41751,
+    "label": [
+      "config",
+      0,
+      "3",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 41571,
+    "end": 41751,
+    "label": [
+      "rec",
+      0,
+      "3",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 41751,
+    "end": 41822,
+    "label": [
+      "fpga",
+      0,
+      "3",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 41751,
+    "end": 41822,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 41822,
+    "end": 42187,
+    "label": [
+      "config",
+      1,
+      "1",
+      17,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 41822,
+    "end": 42187,
+    "label": [
+      "rec",
+      1,
+      "1",
+      17,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 35409,
+    "end": 45021,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 42187,
+    "end": 48231,
+    "label": [
+      "fpga",
+      1,
+      "1",
+      17,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 42187,
+    "end": 48231,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 48231,
+    "end": 48596,
+    "label": [
+      "config",
+      1,
+      "1",
+      18,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 48231,
+    "end": 48596,
+    "label": [
+      "rec",
+      1,
+      "1",
+      18,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 45021,
+    "end": 50104,
+    "label": [
+      "cpu",
+      0,
+      "4",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 50104,
+    "end": 50114,
+    "label": [
+      "cpu",
+      0,
+      "4",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 50114,
+    "end": 50124,
+    "label": [
+      "cpu",
+      0,
+      "4",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 50124,
+    "end": 50126,
+    "label": [
+      "cpu",
+      0,
+      "4",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 35263,
+    "end": 50126,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 50126,
+    "end": 50239,
+    "label": [
+      "npu",
+      0,
+      "4",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 50126,
+    "end": 50270,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 50239,
+    "end": 50270,
+    "label": [
+      "npu",
+      0,
+      "4",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 50270,
+    "end": 50310,
+    "label": [
+      "cpu",
+      0,
+      "4",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 48596,
+    "end": 54640,
+    "label": [
+      "fpga",
+      1,
+      "1",
+      18,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 48596,
+    "end": 54640,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 54640,
+    "end": 54820,
+    "label": [
+      "config",
+      0,
+      "4",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 54640,
+    "end": 54820,
+    "label": [
+      "rec",
+      0,
+      "4",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 54820,
+    "end": 54891,
+    "label": [
+      "fpga",
+      0,
+      "4",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 54820,
+    "end": 54891,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 54891,
+    "end": 55256,
+    "label": [
+      "config",
+      1,
+      "1",
+      19,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 54891,
+    "end": 55256,
+    "label": [
+      "rec",
+      1,
+      "1",
+      19,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 50310,
+    "end": 60028,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 55256,
+    "end": 61300,
+    "label": [
+      "fpga",
+      1,
+      "1",
+      19,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 60028,
+    "end": 65111,
+    "label": [
+      "cpu",
+      0,
+      "5",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 65111,
+    "end": 65121,
+    "label": [
+      "cpu",
+      0,
+      "5",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 65121,
+    "end": 65131,
+    "label": [
+      "cpu",
+      0,
+      "5",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 65131,
+    "end": 65133,
+    "label": [
+      "cpu",
+      0,
+      "5",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 50270,
+    "end": 65133,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 65133,
+    "end": 65246,
+    "label": [
+      "npu",
+      0,
+      "5",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 65133,
+    "end": 65277,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      29,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 65246,
+    "end": 65277,
+    "label": [
+      "npu",
+      0,
+      "5",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 65277,
+    "end": 65317,
+    "label": [
+      "cpu",
+      0,
+      "5",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 61300,
+    "end": 65317,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 55256,
+    "end": 65317,
+    "label": null
+  },
+  {
+    "resource": 0,
+    "start": 10599,
+    "end": 65441,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 65317,
+    "end": 65441,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      29,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 65317,
+    "end": 65497,
+    "label": [
+      "config",
+      0,
+      "5",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 65317,
+    "end": 65497,
+    "label": [
+      "rec",
+      0,
+      "5",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 65497,
+    "end": 65568,
+    "label": [
+      "fpga",
+      0,
+      "5",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 65441,
+    "end": 65593,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      21,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 65441,
+    "end": 65593,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      20,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 65593,
+    "end": 65745,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      22,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 65745,
+    "end": 65897,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      23,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 65568,
+    "end": 65897,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 65497,
+    "end": 65897,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 65897,
+    "end": 66262,
+    "label": [
+      "config",
+      1,
+      "1",
+      27,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 65897,
+    "end": 66262,
+    "label": [
+      "rec",
+      1,
+      "1",
+      27,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 65593,
+    "end": 66496,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      24,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 65897,
+    "end": 67300,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 66496,
+    "end": 67399,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      25,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 67399,
+    "end": 68302,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      26,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 67300,
+    "end": 68498,
+    "label": [
+      "cpu",
+      2,
+      "2",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 68498,
+    "end": 68555,
+    "label": [
+      "cpu",
+      2,
+      "2",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 65277,
+    "end": 68555,
+    "label": null
+  },
+  {
+    "resource": 0,
+    "start": 68555,
+    "end": 68738,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 68555,
+    "end": 68738,
+    "label": [
+      "npu",
+      2,
+      "2",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 68738,
+    "end": 68939,
+    "label": [
+      "cpu",
+      2,
+      "2",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 68939,
+    "end": 70598,
+    "label": [
+      "cpu",
+      2,
+      "2",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 70598,
+    "end": 70599,
+    "label": [
+      "cpu",
+      2,
+      "2",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 68302,
+    "end": 74505,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 66262,
+    "end": 74505,
+    "label": [
+      "fpga",
+      1,
+      "1",
+      27,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 74505,
+    "end": 74732,
+    "label": [
+      "cpu",
+      1,
+      "1",
+      30,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 74732,
+    "end": 75035,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 75035,
+    "end": 80118,
+    "label": [
+      "cpu",
+      0,
+      "6",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 80118,
+    "end": 80128,
+    "label": [
+      "cpu",
+      0,
+      "6",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 80128,
+    "end": 80138,
+    "label": [
+      "cpu",
+      0,
+      "6",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 80138,
+    "end": 80140,
+    "label": [
+      "cpu",
+      0,
+      "6",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 68738,
+    "end": 80140,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 80140,
+    "end": 80253,
+    "label": [
+      "npu",
+      0,
+      "6",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 80140,
+    "end": 80284,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 80253,
+    "end": 80284,
+    "label": [
+      "npu",
+      0,
+      "6",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 80284,
+    "end": 80324,
+    "label": [
+      "cpu",
+      0,
+      "6",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 74505,
+    "end": 80324,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 66262,
+    "end": 80324,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 80324,
+    "end": 80504,
+    "label": [
+      "config",
+      0,
+      "6",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 80324,
+    "end": 80504,
+    "label": [
+      "rec",
+      0,
+      "6",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 80504,
+    "end": 80575,
+    "label": [
+      "fpga",
+      0,
+      "6",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 80324,
+    "end": 90042,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 90042,
+    "end": 95125,
+    "label": [
+      "cpu",
+      0,
+      "7",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 95125,
+    "end": 95135,
+    "label": [
+      "cpu",
+      0,
+      "7",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 95135,
+    "end": 95145,
+    "label": [
+      "cpu",
+      0,
+      "7",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 95145,
+    "end": 95147,
+    "label": [
+      "cpu",
+      0,
+      "7",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 80284,
+    "end": 95147,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 95147,
+    "end": 95260,
+    "label": [
+      "npu",
+      0,
+      "7",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 95147,
+    "end": 95291,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 95260,
+    "end": 95291,
+    "label": [
+      "npu",
+      0,
+      "7",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 95291,
+    "end": 95331,
+    "label": [
+      "cpu",
+      0,
+      "7",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 80575,
+    "end": 95331,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 80504,
+    "end": 95331,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 95331,
+    "end": 95511,
+    "label": [
+      "config",
+      0,
+      "7",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 95331,
+    "end": 95511,
+    "label": [
+      "rec",
+      0,
+      "7",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 95511,
+    "end": 95582,
+    "label": [
+      "fpga",
+      0,
+      "7",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 95331,
+    "end": 105049,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 105049,
+    "end": 110132,
+    "label": [
+      "cpu",
+      0,
+      "8",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 110132,
+    "end": 110142,
+    "label": [
+      "cpu",
+      0,
+      "8",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 110142,
+    "end": 110152,
+    "label": [
+      "cpu",
+      0,
+      "8",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 110152,
+    "end": 110154,
+    "label": [
+      "cpu",
+      0,
+      "8",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 95291,
+    "end": 110154,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 110154,
+    "end": 110267,
+    "label": [
+      "npu",
+      0,
+      "8",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 110154,
+    "end": 110298,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 110267,
+    "end": 110298,
+    "label": [
+      "npu",
+      0,
+      "8",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 110298,
+    "end": 110338,
+    "label": [
+      "cpu",
+      0,
+      "8",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 95582,
+    "end": 110338,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 95511,
+    "end": 110338,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 110338,
+    "end": 110518,
+    "label": [
+      "config",
+      0,
+      "8",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 110338,
+    "end": 110518,
+    "label": [
+      "rec",
+      0,
+      "8",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 110518,
+    "end": 110589,
+    "label": [
+      "fpga",
+      0,
+      "8",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 110338,
+    "end": 120011,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 120011,
+    "end": 120056,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 120056,
+    "end": 125139,
+    "label": [
+      "cpu",
+      0,
+      "9",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 125139,
+    "end": 125149,
+    "label": [
+      "cpu",
+      0,
+      "9",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 125149,
+    "end": 125159,
+    "label": [
+      "cpu",
+      0,
+      "9",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 125159,
+    "end": 125161,
+    "label": [
+      "cpu",
+      0,
+      "9",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 110298,
+    "end": 125161,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 125161,
+    "end": 125274,
+    "label": [
+      "npu",
+      0,
+      "9",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 125161,
+    "end": 125305,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 125274,
+    "end": 125305,
+    "label": [
+      "npu",
+      0,
+      "9",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 125305,
+    "end": 125345,
+    "label": [
+      "cpu",
+      0,
+      "9",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 110589,
+    "end": 125345,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 110518,
+    "end": 125345,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 125345,
+    "end": 125525,
+    "label": [
+      "config",
+      0,
+      "9",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 125345,
+    "end": 125525,
+    "label": [
+      "rec",
+      0,
+      "9",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 125525,
+    "end": 125596,
+    "label": [
+      "fpga",
+      0,
+      "9",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 125345,
+    "end": 125986,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 125986,
+    "end": 126816,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 70599,
+    "end": 127300,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 126816,
+    "end": 127646,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 127646,
+    "end": 128476,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 127300,
+    "end": 128498,
+    "label": [
+      "cpu",
+      2,
+      "3",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 128498,
+    "end": 128555,
+    "label": [
+      "cpu",
+      2,
+      "3",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 125305,
+    "end": 128555,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 128476,
+    "end": 128721,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 128555,
+    "end": 128738,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 128555,
+    "end": 128738,
+    "label": [
+      "npu",
+      2,
+      "3",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 128738,
+    "end": 128939,
+    "label": [
+      "cpu",
+      2,
+      "3",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 128721,
+    "end": 128966,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 128966,
+    "end": 129211,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 129211,
+    "end": 129456,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      7,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 129456,
+    "end": 129782,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      28,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 125596,
+    "end": 129782,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 125525,
+    "end": 129782,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 129782,
+    "end": 130147,
+    "label": [
+      "config",
+      1,
+      "2",
+      8,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 129782,
+    "end": 130147,
+    "label": [
+      "rec",
+      1,
+      "2",
+      8,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 128939,
+    "end": 130598,
+    "label": [
+      "cpu",
+      2,
+      "3",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 130598,
+    "end": 130599,
+    "label": [
+      "cpu",
+      2,
+      "3",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 129782,
+    "end": 135063,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 130147,
+    "end": 136067,
+    "label": [
+      "fpga",
+      1,
+      "2",
+      8,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 130147,
+    "end": 136067,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 136067,
+    "end": 136432,
+    "label": [
+      "config",
+      1,
+      "2",
+      9,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 136067,
+    "end": 136432,
+    "label": [
+      "rec",
+      1,
+      "2",
+      9,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 135063,
+    "end": 140146,
+    "label": [
+      "cpu",
+      0,
+      "10",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 140146,
+    "end": 140156,
+    "label": [
+      "cpu",
+      0,
+      "10",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 140156,
+    "end": 140166,
+    "label": [
+      "cpu",
+      0,
+      "10",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 140166,
+    "end": 140168,
+    "label": [
+      "cpu",
+      0,
+      "10",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 128738,
+    "end": 140168,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 140168,
+    "end": 140281,
+    "label": [
+      "npu",
+      0,
+      "10",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 140168,
+    "end": 140312,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      12,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 140281,
+    "end": 140312,
+    "label": [
+      "npu",
+      0,
+      "10",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 140312,
+    "end": 140352,
+    "label": [
+      "cpu",
+      0,
+      "10",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 140352,
+    "end": 140415,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      12,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 140415,
+    "end": 142352,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 136432,
+    "end": 142352,
+    "label": [
+      "fpga",
+      1,
+      "2",
+      9,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 136432,
+    "end": 142352,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 142352,
+    "end": 142532,
+    "label": [
+      "config",
+      0,
+      "10",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 142352,
+    "end": 142532,
+    "label": [
+      "rec",
+      0,
+      "10",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 142352,
+    "end": 142559,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      13,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 142532,
+    "end": 142603,
+    "label": [
+      "fpga",
+      0,
+      "10",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 142532,
+    "end": 142603,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 142603,
+    "end": 142968,
+    "label": [
+      "config",
+      1,
+      "2",
+      10,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 142603,
+    "end": 142968,
+    "label": [
+      "rec",
+      1,
+      "2",
+      10,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 142559,
+    "end": 148888,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 142968,
+    "end": 148888,
+    "label": [
+      "fpga",
+      1,
+      "2",
+      10,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 142968,
+    "end": 148888,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 148888,
+    "end": 149095,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      14,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 148888,
+    "end": 149253,
+    "label": [
+      "config",
+      1,
+      "2",
+      11,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 148888,
+    "end": 149253,
+    "label": [
+      "rec",
+      1,
+      "2",
+      11,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 149095,
+    "end": 150070,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 150070,
+    "end": 155153,
+    "label": [
+      "cpu",
+      0,
+      "11",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 155153,
+    "end": 155163,
+    "label": [
+      "cpu",
+      0,
+      "11",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 155163,
+    "end": 155173,
+    "label": [
+      "cpu",
+      0,
+      "11",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 149253,
+    "end": 155173,
+    "label": [
+      "fpga",
+      1,
+      "2",
+      11,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 149253,
+    "end": 155173,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 155173,
+    "end": 155175,
+    "label": [
+      "cpu",
+      0,
+      "11",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 140312,
+    "end": 155175,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 155175,
+    "end": 155288,
+    "label": [
+      "npu",
+      0,
+      "11",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 155175,
+    "end": 155319,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      15,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 155288,
+    "end": 155319,
+    "label": [
+      "npu",
+      0,
+      "11",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 155319,
+    "end": 155359,
+    "label": [
+      "cpu",
+      0,
+      "11",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 155359,
+    "end": 155422,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      15,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 155173,
+    "end": 155538,
+    "label": [
+      "config",
+      1,
+      "2",
+      16,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 155173,
+    "end": 155538,
+    "label": [
+      "rec",
+      1,
+      "2",
+      16,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 155538,
+    "end": 161582,
+    "label": [
+      "fpga",
+      1,
+      "2",
+      16,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 155538,
+    "end": 161582,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 161582,
+    "end": 161762,
+    "label": [
+      "config",
+      0,
+      "11",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 161582,
+    "end": 161762,
+    "label": [
+      "rec",
+      0,
+      "11",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 161762,
+    "end": 161833,
+    "label": [
+      "fpga",
+      0,
+      "11",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 161762,
+    "end": 161833,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 161833,
+    "end": 162198,
+    "label": [
+      "config",
+      1,
+      "2",
+      17,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 161833,
+    "end": 162198,
+    "label": [
+      "rec",
+      1,
+      "2",
+      17,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 155422,
+    "end": 165077,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 162198,
+    "end": 168242,
+    "label": [
+      "fpga",
+      1,
+      "2",
+      17,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 162198,
+    "end": 168242,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 168242,
+    "end": 168607,
+    "label": [
+      "config",
+      1,
+      "2",
+      18,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 168242,
+    "end": 168607,
+    "label": [
+      "rec",
+      1,
+      "2",
+      18,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 165077,
+    "end": 170160,
+    "label": [
+      "cpu",
+      0,
+      "12",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 170160,
+    "end": 170170,
+    "label": [
+      "cpu",
+      0,
+      "12",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 170170,
+    "end": 170180,
+    "label": [
+      "cpu",
+      0,
+      "12",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 170180,
+    "end": 170182,
+    "label": [
+      "cpu",
+      0,
+      "12",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 155319,
+    "end": 170182,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 170182,
+    "end": 170295,
+    "label": [
+      "npu",
+      0,
+      "12",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 170182,
+    "end": 170326,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 170295,
+    "end": 170326,
+    "label": [
+      "npu",
+      0,
+      "12",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 170326,
+    "end": 170366,
+    "label": [
+      "cpu",
+      0,
+      "12",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 168607,
+    "end": 174651,
+    "label": [
+      "fpga",
+      1,
+      "2",
+      18,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 168607,
+    "end": 174651,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 174651,
+    "end": 174831,
+    "label": [
+      "config",
+      0,
+      "12",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 174651,
+    "end": 174831,
+    "label": [
+      "rec",
+      0,
+      "12",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 174831,
+    "end": 174902,
+    "label": [
+      "fpga",
+      0,
+      "12",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 174831,
+    "end": 174902,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 174902,
+    "end": 175267,
+    "label": [
+      "config",
+      1,
+      "2",
+      19,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 174902,
+    "end": 175267,
+    "label": [
+      "rec",
+      1,
+      "2",
+      19,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 170366,
+    "end": 180084,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 175267,
+    "end": 181311,
+    "label": [
+      "fpga",
+      1,
+      "2",
+      19,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 180084,
+    "end": 185167,
+    "label": [
+      "cpu",
+      0,
+      "13",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 185167,
+    "end": 185177,
+    "label": [
+      "cpu",
+      0,
+      "13",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 185177,
+    "end": 185187,
+    "label": [
+      "cpu",
+      0,
+      "13",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 185187,
+    "end": 185189,
+    "label": [
+      "cpu",
+      0,
+      "13",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 170326,
+    "end": 185189,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 185189,
+    "end": 185302,
+    "label": [
+      "npu",
+      0,
+      "13",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 185189,
+    "end": 185333,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      29,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 185302,
+    "end": 185333,
+    "label": [
+      "npu",
+      0,
+      "13",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 185333,
+    "end": 185373,
+    "label": [
+      "cpu",
+      0,
+      "13",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 181311,
+    "end": 185373,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 175267,
+    "end": 185373,
+    "label": null
+  },
+  {
+    "resource": 0,
+    "start": 130599,
+    "end": 185497,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 185373,
+    "end": 185497,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      29,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 185373,
+    "end": 185553,
+    "label": [
+      "config",
+      0,
+      "13",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 185373,
+    "end": 185553,
+    "label": [
+      "rec",
+      0,
+      "13",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 185553,
+    "end": 185624,
+    "label": [
+      "fpga",
+      0,
+      "13",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 185497,
+    "end": 185649,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      21,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 185497,
+    "end": 185649,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      20,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 185649,
+    "end": 185801,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      22,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 185801,
+    "end": 185953,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      23,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 185624,
+    "end": 185953,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 185553,
+    "end": 185953,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 185953,
+    "end": 186318,
+    "label": [
+      "config",
+      1,
+      "2",
+      27,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 185953,
+    "end": 186318,
+    "label": [
+      "rec",
+      1,
+      "2",
+      27,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 185649,
+    "end": 186552,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      24,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 185953,
+    "end": 187300,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 186552,
+    "end": 187455,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      25,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 187455,
+    "end": 188358,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      26,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 187300,
+    "end": 188498,
+    "label": [
+      "cpu",
+      2,
+      "4",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 188498,
+    "end": 188555,
+    "label": [
+      "cpu",
+      2,
+      "4",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 185333,
+    "end": 188555,
+    "label": null
+  },
+  {
+    "resource": 0,
+    "start": 188555,
+    "end": 188738,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 188555,
+    "end": 188738,
+    "label": [
+      "npu",
+      2,
+      "4",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 188738,
+    "end": 188939,
+    "label": [
+      "cpu",
+      2,
+      "4",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 188939,
+    "end": 190598,
+    "label": [
+      "cpu",
+      2,
+      "4",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 190598,
+    "end": 190599,
+    "label": [
+      "cpu",
+      2,
+      "4",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 188358,
+    "end": 194561,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 186318,
+    "end": 194561,
+    "label": [
+      "fpga",
+      1,
+      "2",
+      27,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 194561,
+    "end": 194788,
+    "label": [
+      "cpu",
+      1,
+      "2",
+      30,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 194788,
+    "end": 195091,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 195091,
+    "end": 200174,
+    "label": [
+      "cpu",
+      0,
+      "14",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 200174,
+    "end": 200184,
+    "label": [
+      "cpu",
+      0,
+      "14",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 200184,
+    "end": 200194,
+    "label": [
+      "cpu",
+      0,
+      "14",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 200194,
+    "end": 200196,
+    "label": [
+      "cpu",
+      0,
+      "14",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 188738,
+    "end": 200196,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 200196,
+    "end": 200309,
+    "label": [
+      "npu",
+      0,
+      "14",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 200196,
+    "end": 200340,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 200309,
+    "end": 200340,
+    "label": [
+      "npu",
+      0,
+      "14",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 200340,
+    "end": 200380,
+    "label": [
+      "cpu",
+      0,
+      "14",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 194561,
+    "end": 200380,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 186318,
+    "end": 200380,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 200380,
+    "end": 200560,
+    "label": [
+      "config",
+      0,
+      "14",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 200380,
+    "end": 200560,
+    "label": [
+      "rec",
+      0,
+      "14",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 200560,
+    "end": 200631,
+    "label": [
+      "fpga",
+      0,
+      "14",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 200380,
+    "end": 210098,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 210098,
+    "end": 215181,
+    "label": [
+      "cpu",
+      0,
+      "15",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 215181,
+    "end": 215191,
+    "label": [
+      "cpu",
+      0,
+      "15",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 215191,
+    "end": 215201,
+    "label": [
+      "cpu",
+      0,
+      "15",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 215201,
+    "end": 215203,
+    "label": [
+      "cpu",
+      0,
+      "15",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 200340,
+    "end": 215203,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 215203,
+    "end": 215316,
+    "label": [
+      "npu",
+      0,
+      "15",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 215203,
+    "end": 215347,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 215316,
+    "end": 215347,
+    "label": [
+      "npu",
+      0,
+      "15",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 215347,
+    "end": 215387,
+    "label": [
+      "cpu",
+      0,
+      "15",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 200631,
+    "end": 215387,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 200560,
+    "end": 215387,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 215387,
+    "end": 215567,
+    "label": [
+      "config",
+      0,
+      "15",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 215387,
+    "end": 215567,
+    "label": [
+      "rec",
+      0,
+      "15",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 215567,
+    "end": 215638,
+    "label": [
+      "fpga",
+      0,
+      "15",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 215387,
+    "end": 225105,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 225105,
+    "end": 230188,
+    "label": [
+      "cpu",
+      0,
+      "16",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 230188,
+    "end": 230198,
+    "label": [
+      "cpu",
+      0,
+      "16",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 230198,
+    "end": 230208,
+    "label": [
+      "cpu",
+      0,
+      "16",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 230208,
+    "end": 230210,
+    "label": [
+      "cpu",
+      0,
+      "16",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 215347,
+    "end": 230210,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 230210,
+    "end": 230323,
+    "label": [
+      "npu",
+      0,
+      "16",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 230210,
+    "end": 230354,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 230323,
+    "end": 230354,
+    "label": [
+      "npu",
+      0,
+      "16",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 230354,
+    "end": 230394,
+    "label": [
+      "cpu",
+      0,
+      "16",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 215638,
+    "end": 230394,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 215567,
+    "end": 230394,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 230394,
+    "end": 230574,
+    "label": [
+      "config",
+      0,
+      "16",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 230394,
+    "end": 230574,
+    "label": [
+      "rec",
+      0,
+      "16",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 230574,
+    "end": 230645,
+    "label": [
+      "fpga",
+      0,
+      "16",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 230394,
+    "end": 240022,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 240022,
+    "end": 240112,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 240112,
+    "end": 245195,
+    "label": [
+      "cpu",
+      0,
+      "17",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 245195,
+    "end": 245205,
+    "label": [
+      "cpu",
+      0,
+      "17",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 245205,
+    "end": 245215,
+    "label": [
+      "cpu",
+      0,
+      "17",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 245215,
+    "end": 245217,
+    "label": [
+      "cpu",
+      0,
+      "17",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 230354,
+    "end": 245217,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 245217,
+    "end": 245330,
+    "label": [
+      "npu",
+      0,
+      "17",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 245217,
+    "end": 245361,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 245330,
+    "end": 245361,
+    "label": [
+      "npu",
+      0,
+      "17",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 245361,
+    "end": 245401,
+    "label": [
+      "cpu",
+      0,
+      "17",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 230645,
+    "end": 245401,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 230574,
+    "end": 245401,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 245401,
+    "end": 245581,
+    "label": [
+      "config",
+      0,
+      "17",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 245401,
+    "end": 245581,
+    "label": [
+      "rec",
+      0,
+      "17",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 245581,
+    "end": 245652,
+    "label": [
+      "fpga",
+      0,
+      "17",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 245401,
+    "end": 245997,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 245997,
+    "end": 246827,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 190599,
+    "end": 247300,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 246827,
+    "end": 247657,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 247657,
+    "end": 248487,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 247300,
+    "end": 248498,
+    "label": [
+      "cpu",
+      2,
+      "5",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 248498,
+    "end": 248555,
+    "label": [
+      "cpu",
+      2,
+      "5",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 245361,
+    "end": 248555,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 248487,
+    "end": 248732,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 248555,
+    "end": 248738,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 248555,
+    "end": 248738,
+    "label": [
+      "npu",
+      2,
+      "5",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 248738,
+    "end": 248939,
+    "label": [
+      "cpu",
+      2,
+      "5",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 248732,
+    "end": 248977,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 248977,
+    "end": 249222,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 249222,
+    "end": 249467,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      7,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 249467,
+    "end": 249793,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      28,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 245652,
+    "end": 249793,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 245581,
+    "end": 249793,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 249793,
+    "end": 250158,
+    "label": [
+      "config",
+      1,
+      "3",
+      8,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 249793,
+    "end": 250158,
+    "label": [
+      "rec",
+      1,
+      "3",
+      8,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 248939,
+    "end": 250598,
+    "label": [
+      "cpu",
+      2,
+      "5",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 250598,
+    "end": 250599,
+    "label": [
+      "cpu",
+      2,
+      "5",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 249793,
+    "end": 255119,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 250158,
+    "end": 256078,
+    "label": [
+      "fpga",
+      1,
+      "3",
+      8,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 250158,
+    "end": 256078,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 256078,
+    "end": 256443,
+    "label": [
+      "config",
+      1,
+      "3",
+      9,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 256078,
+    "end": 256443,
+    "label": [
+      "rec",
+      1,
+      "3",
+      9,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 255119,
+    "end": 260202,
+    "label": [
+      "cpu",
+      0,
+      "18",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 260202,
+    "end": 260212,
+    "label": [
+      "cpu",
+      0,
+      "18",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 260212,
+    "end": 260222,
+    "label": [
+      "cpu",
+      0,
+      "18",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 260222,
+    "end": 260224,
+    "label": [
+      "cpu",
+      0,
+      "18",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 248738,
+    "end": 260224,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 260224,
+    "end": 260337,
+    "label": [
+      "npu",
+      0,
+      "18",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 260224,
+    "end": 260368,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      12,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 260337,
+    "end": 260368,
+    "label": [
+      "npu",
+      0,
+      "18",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 260368,
+    "end": 260408,
+    "label": [
+      "cpu",
+      0,
+      "18",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 260408,
+    "end": 260471,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      12,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 260471,
+    "end": 262363,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 256443,
+    "end": 262363,
+    "label": [
+      "fpga",
+      1,
+      "3",
+      9,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 256443,
+    "end": 262363,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 262363,
+    "end": 262543,
+    "label": [
+      "config",
+      0,
+      "18",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 262363,
+    "end": 262543,
+    "label": [
+      "rec",
+      0,
+      "18",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 262363,
+    "end": 262570,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      13,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 262543,
+    "end": 262614,
+    "label": [
+      "fpga",
+      0,
+      "18",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 262543,
+    "end": 262614,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 262614,
+    "end": 262979,
+    "label": [
+      "config",
+      1,
+      "3",
+      10,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 262614,
+    "end": 262979,
+    "label": [
+      "rec",
+      1,
+      "3",
+      10,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 262570,
+    "end": 268899,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 262979,
+    "end": 268899,
+    "label": [
+      "fpga",
+      1,
+      "3",
+      10,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 262979,
+    "end": 268899,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 268899,
+    "end": 269106,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      14,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 268899,
+    "end": 269264,
+    "label": [
+      "config",
+      1,
+      "3",
+      11,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 268899,
+    "end": 269264,
+    "label": [
+      "rec",
+      1,
+      "3",
+      11,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 269106,
+    "end": 270126,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 269264,
+    "end": 275184,
+    "label": [
+      "fpga",
+      1,
+      "3",
+      11,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 269264,
+    "end": 275184,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 270126,
+    "end": 275209,
+    "label": [
+      "cpu",
+      0,
+      "19",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 275209,
+    "end": 275219,
+    "label": [
+      "cpu",
+      0,
+      "19",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 275219,
+    "end": 275229,
+    "label": [
+      "cpu",
+      0,
+      "19",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 275229,
+    "end": 275231,
+    "label": [
+      "cpu",
+      0,
+      "19",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 260368,
+    "end": 275231,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 275231,
+    "end": 275344,
+    "label": [
+      "npu",
+      0,
+      "19",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 275231,
+    "end": 275375,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      15,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 275344,
+    "end": 275375,
+    "label": [
+      "npu",
+      0,
+      "19",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 275375,
+    "end": 275415,
+    "label": [
+      "cpu",
+      0,
+      "19",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 275415,
+    "end": 275478,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      15,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 275184,
+    "end": 275549,
+    "label": [
+      "config",
+      1,
+      "3",
+      16,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 275184,
+    "end": 275549,
+    "label": [
+      "rec",
+      1,
+      "3",
+      16,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 275549,
+    "end": 281593,
+    "label": [
+      "fpga",
+      1,
+      "3",
+      16,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 275549,
+    "end": 281593,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 281593,
+    "end": 281773,
+    "label": [
+      "config",
+      0,
+      "19",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 281593,
+    "end": 281773,
+    "label": [
+      "rec",
+      0,
+      "19",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 281773,
+    "end": 281844,
+    "label": [
+      "fpga",
+      0,
+      "19",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 281773,
+    "end": 281844,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 281844,
+    "end": 282209,
+    "label": [
+      "config",
+      1,
+      "3",
+      17,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 281844,
+    "end": 282209,
+    "label": [
+      "rec",
+      1,
+      "3",
+      17,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 275478,
+    "end": 285133,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 282209,
+    "end": 288253,
+    "label": [
+      "fpga",
+      1,
+      "3",
+      17,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 282209,
+    "end": 288253,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 288253,
+    "end": 288618,
+    "label": [
+      "config",
+      1,
+      "3",
+      18,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 288253,
+    "end": 288618,
+    "label": [
+      "rec",
+      1,
+      "3",
+      18,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 285133,
+    "end": 290216,
+    "label": [
+      "cpu",
+      0,
+      "20",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 290216,
+    "end": 290226,
+    "label": [
+      "cpu",
+      0,
+      "20",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 290226,
+    "end": 290236,
+    "label": [
+      "cpu",
+      0,
+      "20",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 290236,
+    "end": 290238,
+    "label": [
+      "cpu",
+      0,
+      "20",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 275375,
+    "end": 290238,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 290238,
+    "end": 290351,
+    "label": [
+      "npu",
+      0,
+      "20",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 290238,
+    "end": 290382,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 290351,
+    "end": 290382,
+    "label": [
+      "npu",
+      0,
+      "20",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 290382,
+    "end": 290422,
+    "label": [
+      "cpu",
+      0,
+      "20",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 288618,
+    "end": 294662,
+    "label": [
+      "fpga",
+      1,
+      "3",
+      18,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 288618,
+    "end": 294662,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 294662,
+    "end": 294842,
+    "label": [
+      "config",
+      0,
+      "20",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 294662,
+    "end": 294842,
+    "label": [
+      "rec",
+      0,
+      "20",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 294842,
+    "end": 294913,
+    "label": [
+      "fpga",
+      0,
+      "20",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 294842,
+    "end": 294913,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 294913,
+    "end": 295278,
+    "label": [
+      "config",
+      1,
+      "3",
+      19,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 294913,
+    "end": 295278,
+    "label": [
+      "rec",
+      1,
+      "3",
+      19,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 290422,
+    "end": 300140,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 295278,
+    "end": 301322,
+    "label": [
+      "fpga",
+      1,
+      "3",
+      19,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 300140,
+    "end": 305223,
+    "label": [
+      "cpu",
+      0,
+      "21",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 305223,
+    "end": 305233,
+    "label": [
+      "cpu",
+      0,
+      "21",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 305233,
+    "end": 305243,
+    "label": [
+      "cpu",
+      0,
+      "21",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 305243,
+    "end": 305245,
+    "label": [
+      "cpu",
+      0,
+      "21",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 290382,
+    "end": 305245,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 305245,
+    "end": 305358,
+    "label": [
+      "npu",
+      0,
+      "21",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 305245,
+    "end": 305389,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      29,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 305358,
+    "end": 305389,
+    "label": [
+      "npu",
+      0,
+      "21",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 305389,
+    "end": 305429,
+    "label": [
+      "cpu",
+      0,
+      "21",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 301322,
+    "end": 305429,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 295278,
+    "end": 305429,
+    "label": null
+  },
+  {
+    "resource": 0,
+    "start": 250599,
+    "end": 305553,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 305429,
+    "end": 305553,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      29,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 305429,
+    "end": 305609,
+    "label": [
+      "config",
+      0,
+      "21",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 305429,
+    "end": 305609,
+    "label": [
+      "rec",
+      0,
+      "21",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 305609,
+    "end": 305680,
+    "label": [
+      "fpga",
+      0,
+      "21",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 305553,
+    "end": 305705,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      21,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 305553,
+    "end": 305705,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      20,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 305705,
+    "end": 305857,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      22,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 305857,
+    "end": 306009,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      23,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 305680,
+    "end": 306009,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 305609,
+    "end": 306009,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 306009,
+    "end": 306374,
+    "label": [
+      "config",
+      1,
+      "3",
+      27,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 306009,
+    "end": 306374,
+    "label": [
+      "rec",
+      1,
+      "3",
+      27,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 305705,
+    "end": 306608,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      24,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 306009,
+    "end": 307300,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 306608,
+    "end": 307511,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      25,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 307511,
+    "end": 308414,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      26,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 307300,
+    "end": 308498,
+    "label": [
+      "cpu",
+      2,
+      "6",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 308498,
+    "end": 308555,
+    "label": [
+      "cpu",
+      2,
+      "6",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 305389,
+    "end": 308555,
+    "label": null
+  },
+  {
+    "resource": 0,
+    "start": 308555,
+    "end": 308738,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 308555,
+    "end": 308738,
+    "label": [
+      "npu",
+      2,
+      "6",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 308738,
+    "end": 308939,
+    "label": [
+      "cpu",
+      2,
+      "6",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 308939,
+    "end": 310598,
+    "label": [
+      "cpu",
+      2,
+      "6",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 310598,
+    "end": 310599,
+    "label": [
+      "cpu",
+      2,
+      "6",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 308414,
+    "end": 314617,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 306374,
+    "end": 314617,
+    "label": [
+      "fpga",
+      1,
+      "3",
+      27,
+      "FFT"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 314617,
+    "end": 314844,
+    "label": [
+      "cpu",
+      1,
+      "3",
+      30,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 314844,
+    "end": 315147,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 315147,
+    "end": 320230,
+    "label": [
+      "cpu",
+      0,
+      "22",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 320230,
+    "end": 320240,
+    "label": [
+      "cpu",
+      0,
+      "22",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 320240,
+    "end": 320250,
+    "label": [
+      "cpu",
+      0,
+      "22",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 320250,
+    "end": 320252,
+    "label": [
+      "cpu",
+      0,
+      "22",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 308738,
+    "end": 320252,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 320252,
+    "end": 320365,
+    "label": [
+      "npu",
+      0,
+      "22",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 320252,
+    "end": 320396,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 320365,
+    "end": 320396,
+    "label": [
+      "npu",
+      0,
+      "22",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 320396,
+    "end": 320436,
+    "label": [
+      "cpu",
+      0,
+      "22",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 314617,
+    "end": 320436,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 306374,
+    "end": 320436,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 320436,
+    "end": 320616,
+    "label": [
+      "config",
+      0,
+      "22",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 320436,
+    "end": 320616,
+    "label": [
+      "rec",
+      0,
+      "22",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 320616,
+    "end": 320687,
+    "label": [
+      "fpga",
+      0,
+      "22",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 320436,
+    "end": 330154,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 330154,
+    "end": 335237,
+    "label": [
+      "cpu",
+      0,
+      "23",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 335237,
+    "end": 335247,
+    "label": [
+      "cpu",
+      0,
+      "23",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 335247,
+    "end": 335257,
+    "label": [
+      "cpu",
+      0,
+      "23",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 335257,
+    "end": 335259,
+    "label": [
+      "cpu",
+      0,
+      "23",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 320396,
+    "end": 335259,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 335259,
+    "end": 335372,
+    "label": [
+      "npu",
+      0,
+      "23",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 335259,
+    "end": 335403,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 335372,
+    "end": 335403,
+    "label": [
+      "npu",
+      0,
+      "23",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 335403,
+    "end": 335443,
+    "label": [
+      "cpu",
+      0,
+      "23",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 320687,
+    "end": 335443,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 320616,
+    "end": 335443,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 335443,
+    "end": 335623,
+    "label": [
+      "config",
+      0,
+      "23",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 335443,
+    "end": 335623,
+    "label": [
+      "rec",
+      0,
+      "23",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 335623,
+    "end": 335694,
+    "label": [
+      "fpga",
+      0,
+      "23",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 335443,
+    "end": 345161,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 345161,
+    "end": 350244,
+    "label": [
+      "cpu",
+      0,
+      "24",
+      0,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 350244,
+    "end": 350254,
+    "label": [
+      "cpu",
+      0,
+      "24",
+      1,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 350254,
+    "end": 350264,
+    "label": [
+      "cpu",
+      0,
+      "24",
+      2,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 350264,
+    "end": 350266,
+    "label": [
+      "cpu",
+      0,
+      "24",
+      3,
+      null
+    ]
+  },
+  {
+    "resource": 20,
+    "start": 335403,
+    "end": 350266,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 350266,
+    "end": 350379,
+    "label": [
+      "npu",
+      0,
+      "24",
+      4,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 350266,
+    "end": 350410,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 350379,
+    "end": 350410,
+    "label": [
+      "npu",
+      0,
+      "24",
+      5,
+      null
+    ]
+  },
+  {
+    "resource": 1,
+    "start": 350410,
+    "end": 350450,
+    "label": [
+      "cpu",
+      0,
+      "24",
+      6,
+      null
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 335694,
+    "end": 350450,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 335623,
+    "end": 350450,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 350450,
+    "end": 350630,
+    "label": [
+      "config",
+      0,
+      "24",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 99,
+    "start": 350450,
+    "end": 350630,
+    "label": [
+      "rec",
+      0,
+      "24",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 10,
+    "start": 350630,
+    "end": 350701,
+    "label": [
+      "fpga",
+      0,
+      "24",
+      7,
+      "NMS"
+    ]
+  },
+  {
+    "resource": 0,
+    "start": 310599,
+    "end": 360001,
+    "label": null
+  },
+  {
+    "resource": 1,
+    "start": 350450,
+    "end": 360001,
+    "label": null
+  },
+  {
+    "resource": 10,
+    "start": 350701,
+    "end": 360001,
+    "label": null
+  },
+  {
+    "resource": 11,
+    "start": 0,
+    "end": 360001,
+    "label": null
+  },
+  {
+    "resource": 20,
+    "start": 350410,
+    "end": 360001,
+    "label": null
+  },
+  {
+    "resource": 99,
+    "start": 350630,
+    "end": 360001,
+    "label": null
+  }
+]

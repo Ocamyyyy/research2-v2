@@ -1,0 +1,27 @@
+{
+  "purpose": "INDEPENDENT_HARDWARE_FUNCTION_VALIDATION_NOT_ENERGY_WINNER",
+  "source_run": "EO_FIRST_d15000_free_RANDOM_s91502",
+  "soft_period_ms": 30000,
+  "hard_energy_bounds": {
+    "lower_mw": 840.8883787553075,
+    "upper_mw": 850.484047786145,
+    "status": "BOUND_ONLY"
+  },
+  "actual_rm_compute_starts": {
+    "NMS": 36,
+    "FFT": 12,
+    "ImageMake": 12,
+    "M2": 3
+  },
+  "actual_rp_switches": {
+    "10": 18,
+    "11": 6
+  },
+  "soft_completed": 12,
+  "soft_release_attempts": 12,
+  "hard_misses": 0,
+  "soft_reuse_batches": 17,
+  "changed_main_winner": false,
+  "coverage_constrained_optimum_claim": false,
+  "board_deployment_approved": false
+}
