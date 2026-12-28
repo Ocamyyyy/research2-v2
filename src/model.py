@@ -18,6 +18,7 @@ class NodeType(Enum):
 
     CPU = "cpu"
     FPGA = "fpga"
+    NPU = "npu"
 
 
 class Criticality(Enum):
@@ -89,6 +90,16 @@ class Node:
     mapped_resource: ResourceId | None = None
     predecessors: set[NodeId] = field(default_factory=set)
     successors: set[NodeId] = field(default_factory=set)
+    minimum_execution_time: int | None = None
+    minimum_reconfiguration_time: int | None = None
+
+    def minimum_occupancy_time(self) -> int:
+        """Necessary work lower bound, distinct from upper processing demand."""
+        execution = self.execution_time if self.minimum_execution_time is None else self.minimum_execution_time
+        rec = self.reconfiguration_time if self.minimum_reconfiguration_time is None else self.minimum_reconfiguration_time
+        if not 0 <= execution <= self.execution_time or not 0 <= rec <= self.reconfiguration_time:
+            raise ValueError('Node duration bounds are inconsistent')
+        return execution + (rec if self.is_fpga() else 0)
 
     def is_cpu(self) -> bool:
         """Return whether this node executes on a CPU resource."""
@@ -308,7 +319,7 @@ class Task:
         return frozenset(node_id for node_id in path if self.nodes[node_id].is_fpga())
 
     def compute_est(self) -> dict[NodeId, float]:
-        """Compute earliest-start-time values over the task DAG."""
+        """Compute earliest-start lower bounds using necessary minimum work."""
 
         self.validate_dag()
         est: dict[NodeId, float] = {}
@@ -318,13 +329,13 @@ class Task:
                 est[node_id] = 0.0
                 continue
             est[node_id] = max(
-                est[predecessor_id] + self.nodes[predecessor_id].occupancy_time()
+                est[predecessor_id] + self.nodes[predecessor_id].minimum_occupancy_time()
                 for predecessor_id in predecessors
             )
         return est
 
     def compute_lb(self) -> dict[NodeId, float]:
-        """Compute longest-suffix lower bounds from each node to a sink."""
+        """Compute longest necessary minimum-work suffixes, including the node."""
 
         self.validate_dag()
         topo_order = self.topological_order()
@@ -334,9 +345,9 @@ class Task:
             node = self.nodes[node_id]
             successors = self.successor_ids(node_id)
             if not successors:
-                lb[node_id] = float(node.occupancy_time())
+                lb[node_id] = float(node.minimum_occupancy_time())
             else:
-                lb[node_id] = float(node.occupancy_time()) + max(
+                lb[node_id] = float(node.minimum_occupancy_time()) + max(
                     lb[successor_id] for successor_id in successors
                 )
 

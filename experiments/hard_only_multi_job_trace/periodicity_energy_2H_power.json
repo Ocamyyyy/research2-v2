@@ -1,0 +1,44 @@
+{
+  "time_unit": "ms",
+  "power_unit": "mW",
+  "energy_unit": "uJ",
+  "parameter_status": "illustrative_not_measured_for_counterexample_nodes",
+  "source": {
+    "idle": "research1/Mao.tex: FPGA idle power mean 24 mW, SD 2 mW",
+    "dynamic": "research1/Mao.tex: FPGA dynamic increment mean 60 mW, SD 20 mW",
+    "unconfigured": "research1/task_definition.py: TaskConfig.RP_P_idle = 0.5"
+  },
+  "semantics": {
+    "idle_power_mw": "resident RM baseline, charged continuously outside reconfiguration including execution",
+    "dynamic_power_mw": "increment above resident baseline, charged only during execution",
+    "reconfiguration": "linear transition from old resident idle power to new resident idle power",
+    "rec_controller": "not charged independently; Rec intervals mirror RP reconfiguration"
+  },
+  "unconfigured_idle_power_mw": 0.5,
+  "initial_rp_states": {
+    "10": null,
+    "11": null
+  },
+  "fpga_profiles": {
+    "0:0": {
+      "idle_power_mw": 22.0,
+      "dynamic_power_mw": 40.0,
+      "selection": "idle mean-SD; dynamic mean-SD"
+    },
+    "1:0": {
+      "idle_power_mw": 24.0,
+      "dynamic_power_mw": 60.0,
+      "selection": "idle mean; dynamic mean"
+    },
+    "2:0": {
+      "idle_power_mw": 26.0,
+      "dynamic_power_mw": 80.0,
+      "selection": "idle mean+SD; dynamic mean+SD"
+    },
+    "3:0": {
+      "idle_power_mw": 24.0,
+      "dynamic_power_mw": 60.0,
+      "selection": "idle mean; dynamic mean"
+    }
+  }
+}

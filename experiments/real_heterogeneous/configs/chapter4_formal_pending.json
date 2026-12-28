@@ -1,0 +1,14 @@
+{
+  "schema": "chapter4-platform-input-v1",
+  "parameter_status": "PENDING",
+  "model_version": "chapter4-api-activity-v1",
+  "tick_ns": 1000,
+  "unresolved": [
+    "Latest Hard EO measurement graph contract and mapping-dependent merge parameters",
+    "Conservative execution upper/lower assumptions, distinct from observed sample maxima",
+    "Per-node compute activity intervals and DPR prepare/transition/restore timing",
+    "Task period, offset, deadline and priority",
+    "Shared DMA/CDMA/DDR/Buffer interference accounting"
+  ],
+  "notes": "This pending input intentionally cannot start a formal optimization. Use chapter4_test.json only with --allow-test-parameters for interface verification. NPU Session residency is not a DPR prohibition."
+}

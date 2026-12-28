@@ -48,6 +48,8 @@ class PathAnalysisResult:
     slack: float
     schedulable: bool
 
+    lp_npu_blocking: float = 0.0
+
 
 @dataclass(slots=True)
 class TaskRTAResult:
@@ -116,6 +118,10 @@ def _require_hard_task(task: Task) -> None:
         raise ValueError(f"Task {task.task_id} must be a hard real-time task.")
     if task.deadline is None:
         raise ValueError(f"Task {task.task_id} must define a hard deadline.")
+    for node in task.nodes.values():
+        if node.node_type is NodeType.NPU and (node.execution_time <= 0 or
+                node.reconfiguration_time != 0 or node.bitstream is not None):
+            raise ValueError("NPU analysis requires positive occupancy, no bitstream and zero configuration time")
 
 
 def _require_mapped_resource(node: Node) -> ResourceId:
@@ -377,6 +383,11 @@ def compute_lp_blocking(
                             and path_node.node_type is NodeType.FPGA
                             and _require_mapped_resource(previous_node) == path_resource
                         )
+                        if any(n.minimum_execution_time is not None or n.minimum_reconfiguration_time is not None
+                               for n in analyzed_task.nodes.values()):
+                            forbid_same_rp_reblock = forbid_same_rp_reblock and (
+                                analyzed_task.predecessor_ids(path_node_id) <=
+                                (ancestor_ids(analyzed_task,previous_node.node_id)|{previous_node.node_id}))
 
                     if (
                         not forbid_same_rp_reblock
@@ -548,6 +559,58 @@ def compute_lp_blocking(
     return blocking
 
 
+def compute_lp_npu_blocking(task, path_analysis, hard_tasks, known_task_response_times):
+    """Chapter 4 dedicated non-preemptive resource blocking (fixed durations).
+
+    A general enumerated path is not necessarily the actual ready critical path.
+    Exclude a reblock only when all other predecessors are guaranteed complete
+    by the previous path node's completion, using DAG ancestry alone.
+    """
+    variables = []
+    positions = {}
+    instances = {}
+    windows = task.require_static_analysis().node_windows
+    for other in hard_tasks:
+        if other.task_id <= task.task_id:
+            continue
+        for node in other.nodes.values():
+            if node.node_type is not NodeType.NPU:
+                continue
+            for instance in range(1, instance_count(task, other, known_task_response_times) + 1):
+                window = _instance_window(base_window=other.require_static_analysis().node_windows[node.node_id],
+                                          period=other.period, instance_no=instance,
+                                          response_upper_bound=float(other.deadline))
+                for index, nid in enumerate(path_analysis.nodes):
+                    target = task.nodes[nid]
+                    if target.node_type is not NodeType.NPU or target.mapped_resource != node.mapped_resource:
+                        continue
+                    if index:
+                        prev = task.nodes[path_analysis.nodes[index - 1]]
+                        if (prev.node_type is NodeType.NPU and prev.mapped_resource == target.mapped_resource
+                                and task.predecessor_ids(nid) <= (ancestor_ids(task, prev.node_id) | {prev.node_id})):
+                            continue
+                    if not intervals_overlap((window.occupancy_start, window.occupancy_end),
+                                             (windows[nid].est, windows[nid].lst)):
+                        continue
+                    k = len(variables)
+                    variables.append(float(node.execution_time))
+                    positions.setdefault(index, []).append(k)
+                    instances.setdefault((other.task_id, node.node_id, instance), []).append(k)
+    if not variables:
+        return 0.0
+    import numpy as np
+    from scipy.optimize import Bounds, LinearConstraint, milp
+    matrix = []
+    for indices in list(positions.values()) + list(instances.values()):
+        row = np.zeros(len(variables)); row[indices] = 1
+        matrix.append(row)
+    result = milp(c=-np.array(variables), integrality=np.ones(len(variables)),
+                  bounds=Bounds(0, 1), constraints=LinearConstraint(np.array(matrix), 0, 1))
+    if not result.success:
+        raise RuntimeError("NPU blocking ILP failed")
+    return float(np.dot(variables, np.rint(result.x)))
+
+
 def analyze_hard_task(
     task: Task,
     hard_tasks: list[Task],
@@ -595,6 +658,7 @@ def analyze_hard_task(
             progress_interval_seconds=ilp_progress_interval_seconds,
         )
 
+        lp_npu_blocking = compute_lp_npu_blocking(task, path_analysis, hard_tasks, known_task_response_times)
         response_time = (
             base_length
             + hp_interference
@@ -602,6 +666,7 @@ def analyze_hard_task(
             + hp_rec_blocking
             + self_rec_blocking
             + lp_blocking
+            + lp_npu_blocking
         )
         slack = float(task.deadline) - response_time
         schedulable = response_time <= float(task.deadline)
@@ -616,6 +681,7 @@ def analyze_hard_task(
             hp_rec_blocking=hp_rec_blocking,
             self_rec_blocking=self_rec_blocking,
             lp_blocking=lp_blocking,
+            lp_npu_blocking=lp_npu_blocking,
             response_time=response_time,
             slack=slack,
             schedulable=schedulable,

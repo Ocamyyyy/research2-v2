@@ -1,0 +1,2375 @@
+{
+  "schema": "chapter4-platform-input-v1",
+  "phase_power_model": "OLD_IDLE_LINEAR_TRANSITION_NEW_IDLE",
+  "parameter_status": "TEST_ONLY",
+  "model_version": "chapter4-api-activity-v1",
+  "tick_ns": 1000000,
+  "sources": [],
+  "resources": {
+    "cpu": [
+      0,
+      1
+    ],
+    "rp": [
+      10,
+      11
+    ],
+    "npu": [
+      20
+    ],
+    "rec": 99,
+    "control_cpu": [
+      2
+    ]
+  },
+  "initial_rp": {
+    "10": {
+      "bitstream": null,
+      "idle_mw": 2
+    },
+    "11": {
+      "bitstream": null,
+      "idle_mw": 2
+    }
+  },
+  "rp_rm_power": {
+    "10": {
+      "FFT": {
+        "idle_mw": 3,
+        "dynamic_increment_mw": 4
+      },
+      "NMS": {
+        "idle_mw": 5,
+        "dynamic_increment_mw": 3
+      }
+    },
+    "11": {
+      "M2": {
+        "idle_mw": 6,
+        "dynamic_increment_mw": 4
+      },
+      "ImageMake": {
+        "idle_mw": 4,
+        "dynamic_increment_mw": 3
+      }
+    }
+  },
+  "npu_pl_resident_mw": {
+    "20": 1
+  },
+  "tasks": [
+    {
+      "name": "Hard SAR",
+      "criticality": "hard",
+      "priority": 0,
+      "period_ticks": 500,
+      "deadline_ticks": 500,
+      "offset_ticks": 0,
+      "nodes": [
+        {
+          "id": "S2_0",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S2_1",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S2_2",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S2_3",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S3_0",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S3_1",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S3_2",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S3_3",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S4",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "S5_0",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S5_1",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S5_2",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S5_3",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S6_0",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S6_1",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S6_2",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S6_3",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S7_0",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S7_1",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S7_2",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S7_3",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S8",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "S9_0",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S9_1",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S9_2",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S9_3",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S10_0",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S10_1",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S10_2",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S10_3",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        }
+      ],
+      "edges": [
+        [
+          "S2_0",
+          "S3_0"
+        ],
+        [
+          "S2_1",
+          "S3_1"
+        ],
+        [
+          "S2_2",
+          "S3_2"
+        ],
+        [
+          "S2_3",
+          "S3_3"
+        ],
+        [
+          "S3_0",
+          "S4"
+        ],
+        [
+          "S3_1",
+          "S4"
+        ],
+        [
+          "S3_2",
+          "S4"
+        ],
+        [
+          "S3_3",
+          "S4"
+        ],
+        [
+          "S4",
+          "S5_0"
+        ],
+        [
+          "S4",
+          "S5_1"
+        ],
+        [
+          "S4",
+          "S5_2"
+        ],
+        [
+          "S4",
+          "S5_3"
+        ],
+        [
+          "S5_0",
+          "S6_0"
+        ],
+        [
+          "S5_1",
+          "S6_1"
+        ],
+        [
+          "S5_2",
+          "S6_2"
+        ],
+        [
+          "S5_3",
+          "S6_3"
+        ],
+        [
+          "S6_0",
+          "S7_0"
+        ],
+        [
+          "S6_1",
+          "S7_1"
+        ],
+        [
+          "S6_2",
+          "S7_2"
+        ],
+        [
+          "S6_3",
+          "S7_3"
+        ],
+        [
+          "S7_0",
+          "S8"
+        ],
+        [
+          "S7_1",
+          "S8"
+        ],
+        [
+          "S7_2",
+          "S8"
+        ],
+        [
+          "S7_3",
+          "S8"
+        ],
+        [
+          "S8",
+          "S9_0"
+        ],
+        [
+          "S8",
+          "S9_1"
+        ],
+        [
+          "S8",
+          "S9_2"
+        ],
+        [
+          "S8",
+          "S9_3"
+        ],
+        [
+          "S9_0",
+          "S10_0"
+        ],
+        [
+          "S9_1",
+          "S10_1"
+        ],
+        [
+          "S9_2",
+          "S10_2"
+        ],
+        [
+          "S9_3",
+          "S10_3"
+        ]
+      ],
+      "graph_status": "CHAPTER4_TOPOLOGY_TEST_PARAMETERS"
+    },
+    {
+      "name": "Hard EO",
+      "criticality": "hard",
+      "priority": 1,
+      "period_ticks": 500,
+      "deadline_ticks": 500,
+      "offset_ticks": 10,
+      "nodes": [
+        {
+          "id": "PREPARE",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "TOP",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "ImageMake",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "BOTTOM",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "ImageMake",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          },
+          "parameter_sharing": "TOP identical test implementation contract"
+        },
+        {
+          "id": "MERGE_UPLOAD",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "NPU",
+          "implementations": {
+            "20": {
+              "kind": "npu",
+              "execution_upper": 5,
+              "execution_lower": 2,
+              "compute_power_mw": 7,
+              "activity": {
+                "api_ticks": 5,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "DECODE",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "NMS",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "NMS",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        }
+      ],
+      "edges": [
+        [
+          "PREPARE",
+          "TOP"
+        ],
+        [
+          "PREPARE",
+          "BOTTOM"
+        ],
+        [
+          "TOP",
+          "MERGE_UPLOAD"
+        ],
+        [
+          "BOTTOM",
+          "MERGE_UPLOAD"
+        ],
+        [
+          "MERGE_UPLOAD",
+          "NPU"
+        ],
+        [
+          "NPU",
+          "DECODE"
+        ],
+        [
+          "DECODE",
+          "NMS"
+        ]
+      ],
+      "graph_status": "CHAPTER4_TOPOLOGY_TEST_PARAMETERS"
+    },
+    {
+      "name": "Soft EO",
+      "criticality": "soft",
+      "period_ticks": 70,
+      "offset_ticks": 20,
+      "deadline_ticks": null,
+      "max_active_jobs": 3,
+      "nodes": [
+        {
+          "id": "E0_PREPARE",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "E1_IMAGEMake",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "ImageMake",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "E2_NPU",
+          "implementations": {
+            "20": {
+              "kind": "npu",
+              "execution_upper": 5,
+              "execution_lower": 2,
+              "compute_power_mw": 7,
+              "activity": {
+                "api_ticks": 5,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "E3_DECODE",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "E4_NMS",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "NMS",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        }
+      ],
+      "edges": [
+        [
+          "E0_PREPARE",
+          "E1_IMAGEMake"
+        ],
+        [
+          "E1_IMAGEMake",
+          "E2_NPU"
+        ],
+        [
+          "E2_NPU",
+          "E3_DECODE"
+        ],
+        [
+          "E3_DECODE",
+          "E4_NMS"
+        ]
+      ],
+      "graph_status": "DAG3_NAMES_AND_CHAPTER4_CHAIN_TEST_PARAMETERS"
+    }
+  ],
+  "handoff_note": "Portable TEST_ONLY interface fixture. No board measurements or formal timing/power parameters."
+}

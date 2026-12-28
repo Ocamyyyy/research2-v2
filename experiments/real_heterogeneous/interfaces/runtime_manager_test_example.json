@@ -1,0 +1,5682 @@
+{
+  "schema": "chapter4-runtime-manager-v1",
+  "parameter_version": "chapter4-portable-test-v1",
+  "tick_ns": 1000000,
+  "assumptions": [],
+  "hard_tasks": [
+    {
+      "id": 0,
+      "T": 500,
+      "D": 500,
+      "O": 0,
+      "priority": 0,
+      "nodes": [
+        {
+          "id": 0,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": []
+        },
+        {
+          "id": 1,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": []
+        },
+        {
+          "id": 2,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": []
+        },
+        {
+          "id": 3,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": []
+        },
+        {
+          "id": 4,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            0
+          ]
+        },
+        {
+          "id": 5,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            1
+          ]
+        },
+        {
+          "id": 6,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            2
+          ]
+        },
+        {
+          "id": 7,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            3
+          ]
+        },
+        {
+          "id": 8,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "id": 9,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            8
+          ]
+        },
+        {
+          "id": 10,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            8
+          ]
+        },
+        {
+          "id": 11,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            8
+          ]
+        },
+        {
+          "id": 12,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            8
+          ]
+        },
+        {
+          "id": 13,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            9
+          ]
+        },
+        {
+          "id": 14,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            10
+          ]
+        },
+        {
+          "id": 15,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            11
+          ]
+        },
+        {
+          "id": 16,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            12
+          ]
+        },
+        {
+          "id": 17,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            13
+          ]
+        },
+        {
+          "id": 18,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            14
+          ]
+        },
+        {
+          "id": 19,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            15
+          ]
+        },
+        {
+          "id": 20,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            16
+          ]
+        },
+        {
+          "id": 21,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "id": 22,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            21
+          ]
+        },
+        {
+          "id": 23,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            21
+          ]
+        },
+        {
+          "id": 24,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            21
+          ]
+        },
+        {
+          "id": 25,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            21
+          ]
+        },
+        {
+          "id": 26,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            22
+          ]
+        },
+        {
+          "id": 27,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            23
+          ]
+        },
+        {
+          "id": 28,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            24
+          ]
+        },
+        {
+          "id": 29,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "T": 500,
+      "D": 500,
+      "O": 10,
+      "priority": 1,
+      "nodes": [
+        {
+          "id": 0,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": []
+        },
+        {
+          "id": 1,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            0
+          ]
+        },
+        {
+          "id": 2,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            0
+          ]
+        },
+        {
+          "id": 3,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": 4,
+          "type": "npu",
+          "e": 5,
+          "r": 0,
+          "minimum_e": 2,
+          "minimum_r": 0,
+          "map": 20,
+          "bit": null,
+          "pred": [
+            3
+          ]
+        },
+        {
+          "id": 5,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            4
+          ]
+        },
+        {
+          "id": 6,
+          "type": "cpu",
+          "e": 4,
+          "r": 0,
+          "minimum_e": 1,
+          "minimum_r": 0,
+          "map": 0,
+          "bit": null,
+          "pred": [
+            5
+          ]
+        }
+      ]
+    }
+  ],
+  "soft_task_ids": [
+    2
+  ],
+  "soft_npu_admission": "UNIFIED_WAIT_WINDOW_RESERVATION_V1",
+  "initial_rp_state": {
+    "10": null,
+    "11": null
+  },
+  "capabilities": [
+    {
+      "task_id": 0,
+      "node_id": 0,
+      "allowed_resources": [
+        0,
+        1,
+        10
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "10": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 1,
+      "allowed_resources": [
+        0,
+        1,
+        10
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "10": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 2,
+      "allowed_resources": [
+        0,
+        1,
+        10
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "10": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 3,
+      "allowed_resources": [
+        0,
+        1,
+        10
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "10": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 4,
+      "allowed_resources": [
+        0,
+        1,
+        11
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "11": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 5,
+      "allowed_resources": [
+        0,
+        1,
+        11
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "11": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 6,
+      "allowed_resources": [
+        0,
+        1,
+        11
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "11": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 7,
+      "allowed_resources": [
+        0,
+        1,
+        11
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "11": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 8,
+      "allowed_resources": [
+        0,
+        1
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 9,
+      "allowed_resources": [
+        0,
+        1,
+        10
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "10": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 10,
+      "allowed_resources": [
+        0,
+        1,
+        10
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "10": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 11,
+      "allowed_resources": [
+        0,
+        1,
+        10
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "10": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 12,
+      "allowed_resources": [
+        0,
+        1,
+        10
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "10": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 13,
+      "allowed_resources": [
+        0,
+        1,
+        11
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "11": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 14,
+      "allowed_resources": [
+        0,
+        1,
+        11
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "11": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 15,
+      "allowed_resources": [
+        0,
+        1,
+        11
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "11": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 16,
+      "allowed_resources": [
+        0,
+        1,
+        11
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "11": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 17,
+      "allowed_resources": [
+        0,
+        1,
+        10
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "10": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 18,
+      "allowed_resources": [
+        0,
+        1,
+        10
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "10": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 19,
+      "allowed_resources": [
+        0,
+        1,
+        10
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "10": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 20,
+      "allowed_resources": [
+        0,
+        1,
+        10
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "10": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 21,
+      "allowed_resources": [
+        0,
+        1
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 22,
+      "allowed_resources": [
+        0,
+        1,
+        11
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "11": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 23,
+      "allowed_resources": [
+        0,
+        1,
+        11
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "11": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 24,
+      "allowed_resources": [
+        0,
+        1,
+        11
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "11": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 25,
+      "allowed_resources": [
+        0,
+        1,
+        11
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "11": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "M2",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 26,
+      "allowed_resources": [
+        0,
+        1,
+        10
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "10": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 27,
+      "allowed_resources": [
+        0,
+        1,
+        10
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "10": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 28,
+      "allowed_resources": [
+        0,
+        1,
+        10
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "10": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 0,
+      "node_id": 29,
+      "allowed_resources": [
+        0,
+        1,
+        10
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "10": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "FFT",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 1,
+      "node_id": 0,
+      "allowed_resources": [
+        0,
+        1
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        }
+      }
+    },
+    {
+      "task_id": 1,
+      "node_id": 1,
+      "allowed_resources": [
+        0,
+        1,
+        11
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "ImageMake",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "11": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "ImageMake",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 1,
+      "node_id": 2,
+      "allowed_resources": [
+        0,
+        1,
+        11
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "ImageMake",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "11": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "ImageMake",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 1,
+      "node_id": 3,
+      "allowed_resources": [
+        0,
+        1
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        }
+      }
+    },
+    {
+      "task_id": 1,
+      "node_id": 4,
+      "allowed_resources": [
+        20
+      ],
+      "parameters": {
+        "npu": {
+          "execution_time": 5,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 0
+        }
+      },
+      "resource_overrides": {
+        "20": {
+          "execution_time": 5,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 0
+        }
+      }
+    },
+    {
+      "task_id": 1,
+      "node_id": 5,
+      "allowed_resources": [
+        0,
+        1
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        }
+      }
+    },
+    {
+      "task_id": 1,
+      "node_id": 6,
+      "allowed_resources": [
+        0,
+        1,
+        10
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "NMS",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "10": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "NMS",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 2,
+      "node_id": 0,
+      "allowed_resources": [
+        0,
+        1
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        }
+      }
+    },
+    {
+      "task_id": 2,
+      "node_id": 1,
+      "allowed_resources": [
+        0,
+        1,
+        11
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "ImageMake",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "11": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "ImageMake",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    },
+    {
+      "task_id": 2,
+      "node_id": 2,
+      "allowed_resources": [
+        20
+      ],
+      "parameters": {
+        "npu": {
+          "execution_time": 5,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 0
+        }
+      },
+      "resource_overrides": {
+        "20": {
+          "execution_time": 5,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 0
+        }
+      }
+    },
+    {
+      "task_id": 2,
+      "node_id": 3,
+      "allowed_resources": [
+        0,
+        1
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        }
+      }
+    },
+    {
+      "task_id": 2,
+      "node_id": 4,
+      "allowed_resources": [
+        0,
+        1,
+        10
+      ],
+      "parameters": {
+        "cpu": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "fpga": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "NMS",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      },
+      "resource_overrides": {
+        "0": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "1": {
+          "execution_time": 4,
+          "reconfiguration_time": 0,
+          "bitstream": null,
+          "minimum_execution_time": 1,
+          "minimum_reconfiguration_time": 0
+        },
+        "10": {
+          "execution_time": 4,
+          "reconfiguration_time": 6,
+          "bitstream": "NMS",
+          "minimum_execution_time": 2,
+          "minimum_reconfiguration_time": 3
+        }
+      }
+    }
+  ],
+  "resources": {
+    "cpu": [
+      0,
+      1
+    ],
+    "rp": [
+      10,
+      11
+    ],
+    "npu": [
+      20
+    ],
+    "rec": 99
+  },
+  "power": {
+    "cpu": {
+      "0:0": 10,
+      "0:1": 10,
+      "0:2": 10,
+      "0:3": 10,
+      "0:4": 10,
+      "0:5": 10,
+      "0:6": 10,
+      "0:7": 10,
+      "0:8": 10,
+      "0:9": 10,
+      "0:10": 10,
+      "0:11": 10,
+      "0:12": 10,
+      "0:13": 10,
+      "0:14": 10,
+      "0:15": 10,
+      "0:16": 10,
+      "0:17": 10,
+      "0:18": 10,
+      "0:19": 10,
+      "0:20": 10,
+      "0:21": 10,
+      "0:22": 10,
+      "0:23": 10,
+      "0:24": 10,
+      "0:25": 10,
+      "0:26": 10,
+      "0:27": 10,
+      "0:28": 10,
+      "0:29": 10,
+      "1:0": 10,
+      "1:1": 10,
+      "1:2": 10,
+      "1:3": 10,
+      "1:5": 10,
+      "1:6": 10
+    },
+    "npu": {
+      "1:4": 7
+    },
+    "npu_resident": {
+      "20": 1
+    },
+    "fpga": {},
+    "initial": {
+      "10": {
+        "profile": null,
+        "idle_power_mw": 2
+      },
+      "11": {
+        "profile": null,
+        "idle_power_mw": 2
+      }
+    },
+    "unconfigured": 0,
+    "source": "TEST_ONLY_PORTABLE_FIXTURE"
+  },
+  "bounds_mw": {
+    "base": {
+      "lower_mw": 7.202000000000002,
+      "upper_mw": 7.202000000000002
+    },
+    "transition_lp": {
+      "lower_mw": 7.202000000000002,
+      "upper_mw": 7.202000000000002
+    },
+    "lp_m3": {
+      "lower_mw": 7.202000000000002,
+      "upper_mw": 7.202000000000002
+    },
+    "lp_m4": {
+      "lower_mw": 7.202000000000002,
+      "upper_mw": 7.202000000000002
+    },
+    "intersection": {
+      "lower_mw": 7.202000000000002,
+      "upper_mw": 7.202000000000002
+    },
+    "response_bounds": [
+      [
+        0,
+        120
+      ],
+      [
+        1,
+        269
+      ]
+    ],
+    "base_seconds": 0.00008640007581561804,
+    "lp_seconds": 0.00010639999527484179,
+    "m3_seconds": 5.00003807246685e-7,
+    "m4_seconds": 3.00002284348011e-7,
+    "m3_certified_fraction": 0,
+    "m4_certified_fraction": 0
+  },
+  "hard_rta": {
+    "0": {
+      "response_ticks": 120,
+      "path_slacks_ticks": {
+        "0": 380,
+        "1": 380,
+        "2": 380,
+        "3": 380,
+        "4": 380,
+        "5": 380,
+        "6": 380,
+        "7": 380,
+        "8": 380,
+        "9": 380,
+        "10": 380,
+        "11": 380,
+        "12": 380,
+        "13": 380,
+        "14": 380,
+        "15": 380,
+        "16": 380,
+        "17": 380,
+        "18": 380,
+        "19": 380,
+        "20": 380,
+        "21": 380,
+        "22": 380,
+        "23": 380,
+        "24": 380,
+        "25": 380,
+        "26": 380,
+        "27": 380,
+        "28": 380,
+        "29": 380,
+        "30": 380,
+        "31": 380,
+        "32": 380,
+        "33": 380,
+        "34": 380,
+        "35": 380,
+        "36": 380,
+        "37": 380,
+        "38": 380,
+        "39": 380,
+        "40": 380,
+        "41": 380,
+        "42": 380,
+        "43": 380,
+        "44": 380,
+        "45": 380,
+        "46": 380,
+        "47": 380,
+        "48": 380,
+        "49": 380,
+        "50": 380,
+        "51": 380,
+        "52": 380,
+        "53": 380,
+        "54": 380,
+        "55": 380,
+        "56": 380,
+        "57": 380,
+        "58": 380,
+        "59": 380,
+        "60": 380,
+        "61": 380,
+        "62": 380,
+        "63": 380
+      }
+    },
+    "1": {
+      "response_ticks": 269,
+      "path_slacks_ticks": {
+        "0": 231,
+        "1": 231
+      }
+    }
+  },
+  "protocol": {
+    "order": [
+      "completion",
+      "release",
+      "hard_dispatch",
+      "soft_fpga",
+      "soft_npu"
+    ],
+    "budget": "current path deduction + future (task,release,path) reservation inherited on renewal",
+    "replan": "preserve running CPU work and nonpreemptive FPGA/NPU occupancies"
+  },
+  "soft_tasks": [
+    {
+      "task_id": 2,
+      "period_ticks": 70,
+      "offset_ticks": 20,
+      "nodes": [
+        {
+          "node_id": 0,
+          "type": "cpu",
+          "resource": null,
+          "execution_ticks": 4,
+          "reconfiguration_ticks": 0,
+          "bitstream": null,
+          "predecessors": []
+        },
+        {
+          "node_id": 1,
+          "type": "fpga",
+          "resource": 11,
+          "execution_ticks": 4,
+          "reconfiguration_ticks": 6,
+          "bitstream": "ImageMake",
+          "predecessors": [
+            0
+          ]
+        },
+        {
+          "node_id": 2,
+          "type": "npu",
+          "resource": 20,
+          "execution_ticks": 5,
+          "reconfiguration_ticks": 0,
+          "bitstream": null,
+          "predecessors": [
+            1
+          ]
+        },
+        {
+          "node_id": 3,
+          "type": "cpu",
+          "resource": null,
+          "execution_ticks": 4,
+          "reconfiguration_ticks": 0,
+          "bitstream": null,
+          "predecessors": [
+            2
+          ]
+        },
+        {
+          "node_id": 4,
+          "type": "fpga",
+          "resource": 10,
+          "execution_ticks": 4,
+          "reconfiguration_ticks": 6,
+          "bitstream": "NMS",
+          "predecessors": [
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "parameter_status": "TEST_ONLY",
+  "sources": [],
+  "model_version": "chapter4-api-activity-v1",
+  "code_sha256": {},
+  "task_contracts": [
+    {
+      "name": "Hard SAR",
+      "criticality": "hard",
+      "priority": 0,
+      "period_ticks": 500,
+      "deadline_ticks": 500,
+      "offset_ticks": 0,
+      "nodes": [
+        {
+          "id": "S2_0",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S2_1",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S2_2",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S2_3",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S3_0",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S3_1",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S3_2",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S3_3",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S4",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "S5_0",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S5_1",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S5_2",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S5_3",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S6_0",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S6_1",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S6_2",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S6_3",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S7_0",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S7_1",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S7_2",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S7_3",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S8",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "S9_0",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S9_1",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S9_2",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S9_3",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "M2",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S10_0",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S10_1",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S10_2",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "S10_3",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "FFT",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        }
+      ],
+      "edges": [
+        [
+          "S2_0",
+          "S3_0"
+        ],
+        [
+          "S2_1",
+          "S3_1"
+        ],
+        [
+          "S2_2",
+          "S3_2"
+        ],
+        [
+          "S2_3",
+          "S3_3"
+        ],
+        [
+          "S3_0",
+          "S4"
+        ],
+        [
+          "S3_1",
+          "S4"
+        ],
+        [
+          "S3_2",
+          "S4"
+        ],
+        [
+          "S3_3",
+          "S4"
+        ],
+        [
+          "S4",
+          "S5_0"
+        ],
+        [
+          "S4",
+          "S5_1"
+        ],
+        [
+          "S4",
+          "S5_2"
+        ],
+        [
+          "S4",
+          "S5_3"
+        ],
+        [
+          "S5_0",
+          "S6_0"
+        ],
+        [
+          "S5_1",
+          "S6_1"
+        ],
+        [
+          "S5_2",
+          "S6_2"
+        ],
+        [
+          "S5_3",
+          "S6_3"
+        ],
+        [
+          "S6_0",
+          "S7_0"
+        ],
+        [
+          "S6_1",
+          "S7_1"
+        ],
+        [
+          "S6_2",
+          "S7_2"
+        ],
+        [
+          "S6_3",
+          "S7_3"
+        ],
+        [
+          "S7_0",
+          "S8"
+        ],
+        [
+          "S7_1",
+          "S8"
+        ],
+        [
+          "S7_2",
+          "S8"
+        ],
+        [
+          "S7_3",
+          "S8"
+        ],
+        [
+          "S8",
+          "S9_0"
+        ],
+        [
+          "S8",
+          "S9_1"
+        ],
+        [
+          "S8",
+          "S9_2"
+        ],
+        [
+          "S8",
+          "S9_3"
+        ],
+        [
+          "S9_0",
+          "S10_0"
+        ],
+        [
+          "S9_1",
+          "S10_1"
+        ],
+        [
+          "S9_2",
+          "S10_2"
+        ],
+        [
+          "S9_3",
+          "S10_3"
+        ]
+      ],
+      "graph_status": "CHAPTER4_TOPOLOGY_TEST_PARAMETERS"
+    },
+    {
+      "name": "Hard EO",
+      "criticality": "hard",
+      "priority": 1,
+      "period_ticks": 500,
+      "deadline_ticks": 500,
+      "offset_ticks": 10,
+      "nodes": [
+        {
+          "id": "PREPARE",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "TOP",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "ImageMake",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "BOTTOM",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "ImageMake",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          },
+          "parameter_sharing": "TOP identical test implementation contract"
+        },
+        {
+          "id": "MERGE_UPLOAD",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "NPU",
+          "implementations": {
+            "20": {
+              "kind": "npu",
+              "execution_upper": 5,
+              "execution_lower": 2,
+              "compute_power_mw": 7,
+              "activity": {
+                "api_ticks": 5,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "DECODE",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "NMS",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "NMS",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        }
+      ],
+      "edges": [
+        [
+          "PREPARE",
+          "TOP"
+        ],
+        [
+          "PREPARE",
+          "BOTTOM"
+        ],
+        [
+          "TOP",
+          "MERGE_UPLOAD"
+        ],
+        [
+          "BOTTOM",
+          "MERGE_UPLOAD"
+        ],
+        [
+          "MERGE_UPLOAD",
+          "NPU"
+        ],
+        [
+          "NPU",
+          "DECODE"
+        ],
+        [
+          "DECODE",
+          "NMS"
+        ]
+      ],
+      "graph_status": "CHAPTER4_TOPOLOGY_TEST_PARAMETERS"
+    },
+    {
+      "name": "Soft EO",
+      "criticality": "soft",
+      "period_ticks": 70,
+      "offset_ticks": 20,
+      "deadline_ticks": null,
+      "max_active_jobs": 3,
+      "nodes": [
+        {
+          "id": "E0_PREPARE",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "E1_IMAGEMake",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "11": {
+              "kind": "fpga",
+              "rm": "ImageMake",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "E2_NPU",
+          "implementations": {
+            "20": {
+              "kind": "npu",
+              "execution_upper": 5,
+              "execution_lower": 2,
+              "compute_power_mw": 7,
+              "activity": {
+                "api_ticks": 5,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "E3_DECODE",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "E4_NMS",
+          "implementations": {
+            "0": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "1": {
+              "kind": "cpu",
+              "execution_upper": 4,
+              "execution_lower": 1,
+              "compute_power_mw": 10,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              }
+            },
+            "10": {
+              "kind": "fpga",
+              "rm": "NMS",
+              "execution_upper": 4,
+              "execution_lower": 2,
+              "dpr_upper": 6,
+              "dpr_lower": 3,
+              "activity": {
+                "api_ticks": 4,
+                "compute_intervals": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "prepare": 2,
+                "transition": 3,
+                "restore": 1
+              }
+            }
+          }
+        }
+      ],
+      "edges": [
+        [
+          "E0_PREPARE",
+          "E1_IMAGEMake"
+        ],
+        [
+          "E1_IMAGEMake",
+          "E2_NPU"
+        ],
+        [
+          "E2_NPU",
+          "E3_DECODE"
+        ],
+        [
+          "E3_DECODE",
+          "E4_NMS"
+        ]
+      ],
+      "graph_status": "DAG3_NAMES_AND_CHAPTER4_CHAIN_TEST_PARAMETERS"
+    }
+  ],
+  "control_cpu": [
+    2
+  ],
+  "resolved_execution_contracts": {
+    "0:0": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:1": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:2": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:3": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:4": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:5": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:6": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:7": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:8": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:9": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:10": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:11": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:12": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:13": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:14": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:15": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:16": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:17": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:18": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:19": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:20": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:21": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:22": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:23": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:24": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:25": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:26": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:27": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:28": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "0:29": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "1:0": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "1:1": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "1:2": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "1:3": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "1:4": {
+      "execution_upper": 5,
+      "execution_lower": 2,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "1:5": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    },
+    "1:6": {
+      "execution_upper": 4,
+      "execution_lower": 1,
+      "dpr_upper": 0,
+      "dpr_lower": 0
+    }
+  },
+  "activity_model": {
+    "0:0": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:1": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:2": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:3": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:4": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:5": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:6": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:7": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:8": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:9": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:10": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:11": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:12": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:13": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:14": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:15": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:16": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:17": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:18": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:19": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:20": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:21": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:22": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:23": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:24": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:25": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:26": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:27": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:28": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "0:29": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "1:0": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "1:1": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "1:2": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "1:3": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "1:4": {
+      "api_ticks": 5,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "1:5": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    },
+    "1:6": {
+      "api_ticks": 4,
+      "compute_intervals": [
+        [
+          1,
+          4
+        ]
+      ],
+      "dpr_prepare": 0,
+      "dpr_transition": 0,
+      "dpr_restore": 0
+    }
+  },
+  "external_node_ids": {
+    "0:0": "S2_0",
+    "0:1": "S2_1",
+    "0:2": "S2_2",
+    "0:3": "S2_3",
+    "0:4": "S3_0",
+    "0:5": "S3_1",
+    "0:6": "S3_2",
+    "0:7": "S3_3",
+    "0:8": "S4",
+    "0:9": "S5_0",
+    "0:10": "S5_1",
+    "0:11": "S5_2",
+    "0:12": "S5_3",
+    "0:13": "S6_0",
+    "0:14": "S6_1",
+    "0:15": "S6_2",
+    "0:16": "S6_3",
+    "0:17": "S7_0",
+    "0:18": "S7_1",
+    "0:19": "S7_2",
+    "0:20": "S7_3",
+    "0:21": "S8",
+    "0:22": "S9_0",
+    "0:23": "S9_1",
+    "0:24": "S9_2",
+    "0:25": "S9_3",
+    "0:26": "S10_0",
+    "0:27": "S10_1",
+    "0:28": "S10_2",
+    "0:29": "S10_3",
+    "1:0": "PREPARE",
+    "1:1": "TOP",
+    "1:2": "BOTTOM",
+    "1:3": "MERGE_UPLOAD",
+    "1:4": "NPU",
+    "1:5": "DECODE",
+    "1:6": "NMS",
+    "2:0": "E0_PREPARE",
+    "2:1": "E1_IMAGEMake",
+    "2:2": "E2_NPU",
+    "2:3": "E3_DECODE",
+    "2:4": "E4_NMS"
+  },
+  "long_term_energy": {
+    "status": "NOT_EVALUATED_FOR_HANDOFF",
+    "average_power_mw": null
+  },
+  "example_only": true,
+  "input_sha256": "090bc3b44b1bb89178743d109169a00c467ad54ce67e767721b041a0cc4c822d"
+}

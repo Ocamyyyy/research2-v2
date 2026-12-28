@@ -152,6 +152,21 @@ class RuntimeState:
     rp_state: dict[ResourceId, BitstreamId | None] = field(default_factory=dict)
     next_batch_id: int = 1
     latest_valid_release_times: dict[TaskId, int | None] = field(default_factory=dict)
+    unified_admission: bool = False
+    soft_npu_ready_queues: dict = field(default_factory=dict)
+    active_soft_npu: dict = field(default_factory=dict)
+    future_path_reservations: dict = field(default_factory=dict)
+    unified_admission_ledger: list = field(default_factory=list)
+    base_path_slacks: dict = field(default_factory=dict)
+    npu_action_history: list = field(default_factory=list)
+
+    def enqueue_soft_npu_node(self, node_ref):
+        key=(node_ref.task_id,node_ref.node_id)
+        queue=self.soft_npu_ready_queues[key]
+        if node_ref in queue:
+            raise ValueError('Duplicate Soft NPU enqueue')
+        index=next((index for index,value in enumerate(queue) if value.job_id>node_ref.job_id),len(queue))
+        queue.insert(index,node_ref)
 
     def is_resource_idle(self, resource_id: ResourceId) -> bool:
         """Return whether the given CPU or RP is currently idle."""

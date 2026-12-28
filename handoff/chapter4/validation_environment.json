@@ -1,0 +1,13 @@
+{
+  "python": "3.11.15",
+  "platform_tested": "Windows PowerShell / local .venv",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2",
+    "networkx": "3.6.1",
+    "scipy": "1.17.1",
+    "pytest": "9.2.0"
+  },
+  "note": "Observed environment only; Ubuntu verification remains required. No virtual environment or wheels included."
+}

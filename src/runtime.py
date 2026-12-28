@@ -135,6 +135,7 @@ class RuntimeStepResult:
     hard_job_completion_events: tuple[HardJobCompletionEvent, ...] = ()
     slack_enabled_batch_admitted: bool = False
     submitted_fpga_instance_wait_times: tuple[int, ...] = ()
+    soft_npu_action: dict | None = None
 
 
 @dataclass(slots=True, frozen=True)
@@ -338,6 +339,11 @@ def initialize_runtime(
         next_batch_id=1,
         latest_valid_release_times={task.task_id: None for task in soft_tasks},
     )
+    runtime_state.unified_admission=any(node.node_type is NodeType.NPU for task in [*hard_tasks,*soft_tasks] for node in task.nodes.values())
+    runtime_state.soft_npu_ready_queues={(task.task_id,node.node_id):deque()
+        for task in soft_tasks for node in task.nodes.values() if node.node_type is NodeType.NPU}
+    runtime_state.base_path_slacks={task_id:dict(result.delta_base)
+        for task_id,result in hard_rta_result.task_results.items()}
     hard_schedule = HardSchedule()
     task_by_id = {task.task_id: task for task in hard_tasks}
 
@@ -592,6 +598,12 @@ def _renew_hard_jobs_stage_with_events(
             release_time=completed_job.release_time + task.period,
             path_slack_template=task_rta_result.delta_base,
         )
+        if runtime_state.unified_admission:
+            for path_id in next_job.path_slack:
+                key=(task.task_id,next_job.release_time,path_id)
+                next_job.path_slack[path_id]-=runtime_state.future_path_reservations.pop(key,0.)
+                if next_job.path_slack[path_id]<-SLACK_TOLERANCE:
+                    raise RuntimeError('Future Job inherited negative path budget')
         new_job_schedules.append(
             HardJobSchedule(
                 job=next_job,
@@ -811,6 +823,8 @@ def _soft_job_arrival_stage_with_events(
                 runtime_state.enqueue_soft_cpu_node(
                     SoftCPUReadyEntry(node=node_ref, remaining_time=node.execution_time)
                 )
+            elif node.node_type is NodeType.NPU:
+                runtime_state.enqueue_soft_npu_node(node_ref)
             else:
                 runtime_state.enqueue_soft_fpga_node(node_ref)
 
@@ -918,6 +932,9 @@ def _select_and_commit_soft_schedule_stage(
 ) -> SoftScheduleCommitResult:
     """Generate candidates, select one soft decision, and commit it."""
 
+    if runtime_state.unified_admission:
+        from src.unified_admission import select_and_commit
+        return select_and_commit(runtime_state,hard_tasks,soft_tasks,platform,policy)
     from src.admission import (
         generate_soft_cpu_action_candidates,
         is_static_window_safe_candidate,
@@ -1502,6 +1519,10 @@ def _snapshot_hard_job_sink_finish_times(
                     "is missing CPU intervals."
                 )
             sink_finish_times[job_key] = sink_entry.cpu_intervals[-1].end
+        elif sink_node.node_type is NodeType.NPU:
+            if sink_entry.npu_interval is None:
+                raise ValueError('Hard NPU sink has no interval')
+            sink_finish_times[job_key]=sink_entry.npu_interval.end
         else:
             if sink_entry.fpga_interval is None:
                 raise ValueError(
@@ -1610,6 +1631,8 @@ def _extract_existing_fpga_future_workload_for_soft_batch_replan(
     """Retain fixed FPGA intervals at ``replan_time`` and re-enqueue strictly future ones."""
     # 已检查
 
+    _extract_npu_workload(existing_job_schedules,hard_task_by_id,temporary_state,auxiliary_state,
+                          fixed_resource_ids,unreleased_job_keys,replan_time,keep_at_boundary=True)
     for job_schedule in existing_job_schedules:
         job = job_schedule.job
         job_key = (job.task_id, job.job_id)
@@ -1760,6 +1783,8 @@ def _propagate_pred_completion_until_replan(
             if node.node_type is NodeType.CPU:
                 if node_entry.cpu_intervals and node_entry.cpu_intervals[-1].end <= replan_time:
                     completed_by_replan = True
+            elif node.node_type is NodeType.NPU and node_entry.npu_interval is not None and node_entry.npu_interval.end<=replan_time:
+                completed_by_replan=True
             elif (
                 node_entry.fpga_interval is not None
                 and node_entry.fpga_interval.execution_end <= replan_time
@@ -1889,6 +1914,31 @@ def _extract_existing_cpu_future_workload(
                     )
 
 
+def _extract_npu_workload(existing, tasks, temp, aux, fixed, unreleased, now,keep_at_boundary):
+    for js in existing:
+        task=tasks[js.job.task_id]
+        for nid,entry in js.node_schedules.items():
+            node=task.nodes[nid]
+            if node.node_type is not NodeType.NPU:
+                continue
+            interval=entry.npu_interval
+            if interval is None:
+                raise ValueError('Missing predicted NPU interval')
+            if interval.end<=now:
+                continue
+            ref=HardNodeRef(task.task_id,js.job.job_id,nid); rid=node.mapped_resource
+            if interval.start<now or (keep_at_boundary and interval.start==now):
+                if temp.resource_execution.get(rid) is not None:
+                    raise ValueError('Conflicting NPU occupancy')
+                temp.resource_execution[rid]=ref; fixed.add(rid)
+                _push_event(temporary_state=temp,auxiliary_state=aux,time=interval.end,
+                            kind=HardScheduleEventKind.NODE_FINISH,node=ref)
+            else:
+                entry.npu_interval=None
+                if (task.task_id,js.job.job_id) not in unreleased and aux.remaining_pred_count[(task.task_id,js.job.job_id)][nid]==0:
+                    _enqueue_ready_node(task=task,node_ref=ref,temporary_state=temp)
+
+
 def _extract_existing_fpga_future_workload(
     *,
     existing_job_schedules: list[HardJobSchedule],
@@ -1901,6 +1951,8 @@ def _extract_existing_fpga_future_workload(
 ) -> None:
     """Recover fixed and replannable existing hard FPGA nodes at ``replan_time``."""
 
+    _extract_npu_workload(existing_job_schedules,hard_task_by_id,temporary_state,auxiliary_state,
+                          fixed_resource_ids,unreleased_job_keys,replan_time,keep_at_boundary=False)
     for job_schedule in existing_job_schedules:
         job = job_schedule.job
         job_key = (job.task_id, job.job_id)
@@ -1983,6 +2035,15 @@ def _restore_active_soft_batches_to_temporary_state(
     """Project active soft FPGA batches at ``replan_time`` into temporary planning state."""
     # 已检查
 
+    for resource, execution in runtime_state.active_soft_npu.items():
+        ref,end=execution
+        if end<=replan_time:
+            continue
+        temporary_ref=TemporarySoftBatchRef(batch_id=-resource-1,target_rp_id=resource)
+        temporary_state.resource_execution[resource]=temporary_ref
+        fixed_resource_ids.add(resource)
+        _push_event(temporary_state=temporary_state,auxiliary_state=auxiliary_state,time=end,
+                    kind=HardScheduleEventKind.SOFT_BATCH_FINISH,batch_id=-resource-1,resource_id=resource)
     for batch in runtime_state.soft_fpga_schedule.active_batches_at(replan_time):
         batch_ref = TemporarySoftBatchRef(
             batch_id=batch.batch_id,
@@ -2050,6 +2111,12 @@ def _restore_runtime_execution_after_immediate_renew(
                     )
                 continue
 
+            if node.node_type is NodeType.NPU:
+                interval=node_entry.npu_interval
+                if mapped_resource not in fixed_resource_ids and interval is not None and interval.start==time:
+                    _require_resource_idle(runtime_state,mapped_resource,time=time)
+                    runtime_state.resource_executions[mapped_resource]=expected_ref
+                continue
             if mapped_resource in fixed_resource_ids or node_entry.fpga_interval is None:
                 continue
             fpga_interval = node_entry.fpga_interval
@@ -2136,6 +2203,17 @@ def _process_hard_schedule_end_boundaries(
                     node_ids_to_delete_in_job.append(node_id)
                 continue
 
+            if node.node_type is NodeType.NPU:
+                interval=node_entry.npu_interval
+                if interval is None:
+                    raise ValueError('Hard NPU node has no interval')
+                if interval.end==time:
+                    _require_execution_ref(runtime_state.resource_executions.get(mapped_resource),expected_ref,
+                                           resource_name=f'NPU {mapped_resource}',time=time)
+                    runtime_state.resource_executions[mapped_resource]=None
+                    _mark_hard_node_completed_in_job(job_schedule.job,task=task,node_id=node_id)
+                    node_ids_to_delete_in_job.append(node_id)
+                continue
             if node_entry.fpga_interval is None:
                 raise ValueError(f"Hard FPGA node {task_id}:{node_id} is missing fpga_interval.")
             fpga_interval = node_entry.fpga_interval
@@ -2198,6 +2276,11 @@ def _process_soft_schedule_end_boundaries(
     del platform
     time = runtime_state.time
 
+    for resource,(ref,end) in list(runtime_state.active_soft_npu.items()):
+        if end==time:
+            _complete_soft_node_instance(runtime_state,node_ref=ref,soft_task_by_id=soft_task_by_id)
+            runtime_state.resource_executions[resource]=None
+            del runtime_state.active_soft_npu[resource]
     finishing_batches = runtime_state.soft_fpga_schedule.batches_finishing_at(time)
     for batch in finishing_batches:
         expected_ref = ExecutionRef.soft_batch(batch.batch_id)
@@ -2266,6 +2349,14 @@ def _process_hard_schedule_start_boundaries(
                 )
                 continue
 
+            if node.node_type is NodeType.NPU:
+                interval=node_entry.npu_interval
+                if interval is None:
+                    raise ValueError('Hard NPU node has no interval')
+                if interval.start==time:
+                    _require_resource_idle(runtime_state,mapped_resource,time=time)
+                    runtime_state.resource_executions[mapped_resource]=expected_ref
+                continue
             if node_entry.fpga_interval is None:
                 raise ValueError(f"Hard FPGA node {task_id}:{node_id} is missing fpga_interval.")
             fpga_interval = node_entry.fpga_interval
@@ -2373,7 +2464,10 @@ def _complete_soft_node_instance(
                 )
             )
             continue
-        runtime_state.enqueue_soft_fpga_node(successor_ref)
+        if successor.node_type is NodeType.NPU:
+            runtime_state.enqueue_soft_npu_node(successor_ref)
+        else:
+            runtime_state.enqueue_soft_fpga_node(successor_ref)
 
 
 def _process_soft_cpu_completion_boundaries(
@@ -2987,4 +3081,6 @@ class RuntimeSimulator:
             hard_job_completion_events=hard_job_completion_events,
             slack_enabled_batch_admitted=commit_result.slack_enabled_batch_admitted,
             submitted_fpga_instance_wait_times=commit_result.submitted_fpga_instance_wait_times,
+            soft_npu_action=(dict(self.state.npu_action_history[-1])
+                if self.state.npu_action_history and self.state.npu_action_history[-1]['time']==current_time else None),
         )

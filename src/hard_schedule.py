@@ -13,7 +13,7 @@ import heapq
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Callable
 
 from src.model import Job, NodeId, NodeType, ResourceId, Task, TaskId
 
@@ -73,6 +73,7 @@ class HardNodeScheduleEntry:
     node_id: NodeId
     cpu_intervals: list[CPUExecutionInterval] = field(default_factory=list)
     fpga_interval: FPGAExecutionInterval | None = None
+    npu_interval: CPUExecutionInterval | None = None
 
 
 @dataclass(slots=True)
@@ -115,6 +116,7 @@ class HardSchedule:
         resource_labels = {
             **{resource_id: f"CPU {resource_id}" for resource_id in sorted(platform.cpu_ids())},
             **{resource_id: f"RP {resource_id}" for resource_id in sorted(platform.rp_ids())},
+            **{resource_id: f"NPU {resource_id}" for resource_id in sorted(platform.npu_ids())},
             platform.rec.resource_id: f"Rec {platform.rec.resource_id}",
         }
 
@@ -150,6 +152,13 @@ class HardSchedule:
                         )
                     continue
 
+                if node.node_type is NodeType.NPU:
+                    interval = node_entry.npu_interval
+                    if mapped_resource not in platform.npus or interval is None:
+                        raise ValueError("NPU plot requires a dedicated resource and interval")
+                    intervals.append(_SchedulePlotInterval(mapped_resource, resource_labels[mapped_resource],
+                        interval.start, interval.end, task_id, job_id, node_id, "npu_execution"))
+                    continue
                 if mapped_resource not in platform.rps:
                     raise ValueError(f"FPGA node {task_id}:{node_id} must be plotted on an RP resource.")
                 if node_entry.fpga_interval is None:
@@ -231,6 +240,7 @@ class HardSchedule:
         resource_order: list[tuple[ResourceId, str]] = [
             *[(resource_id, f"CPU {resource_id}") for resource_id in sorted(platform.cpu_ids())],
             *[(resource_id, f"RP {resource_id}") for resource_id in sorted(platform.rp_ids())],
+            *[(resource_id, f"NPU {resource_id}") for resource_id in sorted(platform.npu_ids())],
             (platform.rec.resource_id, f"Rec {platform.rec.resource_id}"),
         ]
         y_positions = {
@@ -417,6 +427,25 @@ class StaticHardScheduleAuxiliaryState:
     next_event_sequence: int = 0
 
 
+@dataclass(slots=True, frozen=True)
+class HardScheduleObservation:
+    """Borrowed read-only views at a canonical post-dispatch boundary.
+
+    The callback is invoked after all same-time events are handled, CPU
+    dispatch/preemption is complete, and at most one FPGA node is submitted.
+    Observers must not mutate the referenced scheduler objects.
+    """
+
+    current_time: int
+    processed_events: tuple[HardScheduleEvent, ...]
+    temporary_state: StaticHardScheduleTemporaryState
+    auxiliary_state: StaticHardScheduleAuxiliaryState
+    schedule: HardSchedule
+
+
+HardScheduleObserver = Callable[[HardScheduleObservation], None]
+
+
 def generate_static_hard_schedule(
     tasks: dict[TaskId, Task],
     temporary_state: StaticHardScheduleTemporaryState,
@@ -424,6 +453,8 @@ def generate_static_hard_schedule(
     schedule: HardSchedule,
     start_time: int,
     validation_mode: str = "full",
+    observer: HardScheduleObserver | None = None,
+    max_event_boundaries: int | None = None,
 ) -> HardSchedule:
     """Generate or update a static hard schedule from prepared temporary inputs.
 
@@ -445,10 +476,15 @@ def generate_static_hard_schedule(
         if not task.is_hard():
             raise ValueError("generate_static_hard_schedule only accepts hard tasks.")
 
+    if max_event_boundaries is not None and max_event_boundaries < 0:
+        raise ValueError("max_event_boundaries must be non-negative or None.")
     auxiliary_state.current_time = start_time
     heapq.heapify(temporary_state.event_table)
+    processed_boundaries = 0
 
-    while temporary_state.event_table:
+    while temporary_state.event_table and (
+        max_event_boundaries is None or processed_boundaries < max_event_boundaries
+    ):
         # 每次先取“下一个未被取消的最早事件时刻”，再一次性弹出该时刻全部有效事件
         current_time = _pop_next_valid_event_time(
             temporary_state=temporary_state,
@@ -512,6 +548,7 @@ def generate_static_hard_schedule(
             schedule=schedule,
         )
         # 在当前时刻，如果 Rec 空闲，就从所有“当前可提交的 FPGA ready 节点”里选出固定优先级最高的那一个，提交到它映射的 RP 上运行，并同时预约两个未来事件
+        _dispatch_hard_npu_nodes(tasks, temporary_state, auxiliary_state, schedule)
         _submit_one_hard_fpga_node(
             tasks=tasks,
             temporary_state=temporary_state,
@@ -519,7 +556,22 @@ def generate_static_hard_schedule(
             schedule=schedule,
         )
 
-    _validate_static_hard_schedule(tasks=tasks, schedule=schedule, validation_mode=validation_mode)
+        processed_boundaries += 1
+        if observer is not None:
+            observer(
+                HardScheduleObservation(
+                    current_time=current_time,
+                    processed_events=tuple(events),
+                    temporary_state=temporary_state,
+                    auxiliary_state=auxiliary_state,
+                    schedule=schedule,
+                )
+            )
+
+    # Budgeted runs intentionally preserve the event heap for a later call.
+    # Complete/default runs retain the original validation behavior.
+    if not temporary_state.event_table:
+        _validate_static_hard_schedule(tasks=tasks, schedule=schedule, validation_mode=validation_mode)
     return schedule
 
 
@@ -921,6 +973,28 @@ def _submit_one_hard_fpga_node(
     )
 
 
+def _dispatch_hard_npu_nodes(tasks, temporary_state, auxiliary_state, schedule):
+    """Dispatch non-preemptive dedicated nodes after same-time readiness updates."""
+    for resource_id, queue in sorted(temporary_state.ready_queues.items()):
+        if temporary_state.resource_execution.get(resource_id) is not None:
+            continue
+        candidates = [entry for entry in queue
+                      if tasks[entry.node.task_id].nodes[entry.node.node_id].node_type is NodeType.NPU]
+        if not candidates:
+            continue
+        ready = min(candidates, key=lambda entry: _ready_node_sort_key(entry.node))
+        node = tasks[ready.node.task_id].nodes[ready.node.node_id]
+        if node.execution_time <= 0 or node.reconfiguration_time or node.bitstream is not None:
+            raise ValueError("NPU requires positive occupancy, zero reconfiguration and no bitstream")
+        queue.remove(ready)
+        start = auxiliary_state.current_time
+        schedule.get_node_entry(ready.node.task_id, ready.node.job_id, ready.node.node_id).npu_interval = CPUExecutionInterval(start, start + node.execution_time)
+        temporary_state.resource_execution[resource_id] = ready.node
+        _push_event(temporary_state=temporary_state, auxiliary_state=auxiliary_state,
+                    time=start + node.execution_time, kind=HardScheduleEventKind.NODE_FINISH,
+                    node=ready.node, resource_id=resource_id)
+
+
 def _ready_node_sort_key(node_ref: HardNodeRef) -> tuple[int, int, int]:
     """Return the fixed-priority ordering key of one hard ready node."""
     # 表示优先级从高到低依次比较，task_id 更小的 task 优先级更高，同一 task 中 job_id 更小的先，同一 job 中 node_id 更小的先
@@ -987,6 +1061,15 @@ def _validate_static_hard_schedule(
                         (interval.start, interval.end, node_ref)
                     )
             else:
+                if node.node_type is NodeType.NPU:
+                    interval = node_entry.npu_interval
+                    if interval is None or interval.end - interval.start != node.execution_time:
+                        raise ValueError("NPU interval must equal full occupancy")
+                    node_start_times[node_id] = interval.start
+                    node_finish_times[node_id] = interval.end
+                    mapped_resource = _require_mapped_resource(task, node_id)
+                    resource_intervals.setdefault(mapped_resource, []).append((interval.start, interval.end, node_ref))
+                    continue
                 if node_entry.fpga_interval is None:
                     raise ValueError("FPGA node is missing its scheduled FPGA interval.")
                 fpga_interval = node_entry.fpga_interval

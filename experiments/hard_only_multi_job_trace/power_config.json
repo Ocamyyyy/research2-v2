@@ -1,0 +1,28 @@
+{
+  "time_unit": "ms",
+  "power_unit": "mW",
+  "unconfigured_static_power_mw": 0.5,
+  "cpu_dynamic_power_mw": {
+    "0:0": 90.0,
+    "0:2": 90.0,
+    "1:0": 90.0
+  },
+  "fpga_profiles": {
+    "0:1": {
+      "idle_power_mw": 24.0,
+      "dynamic_power_mw": 60.0
+    },
+    "1:1": {
+      "idle_power_mw": 30.0,
+      "dynamic_power_mw": 70.0
+    }
+  },
+  "initial_rp_states": {
+    "10": {
+      "profile": null
+    },
+    "11": {
+      "profile": null
+    }
+  }
+}

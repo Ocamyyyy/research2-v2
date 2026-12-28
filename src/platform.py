@@ -17,6 +17,7 @@ class ResourceType(Enum):
     CPU = "cpu"
     FPGA_RP = "fpga_rp"
     REC = "rec"
+    NPU = "npu"
 
 
 @dataclass(slots=True)
@@ -50,11 +51,35 @@ class Platform:
     rps: dict[ResourceId, Resource]
     rec: Resource
     initial_rp_state: dict[ResourceId, BitstreamId | None] = field(default_factory=dict)
+    npus: dict[ResourceId, Resource] = field(default_factory=dict)
 
     def all_resource_ids(self) -> list[ResourceId]:
         """Return all CPU and RP resource ids."""
 
-        return self.cpu_ids() + self.rp_ids()
+        return self.cpu_ids() + self.rp_ids() + self.npu_ids()
+
+    def npu_ids(self) -> list[ResourceId]:
+        return list(self.npus)
+
+    def validate_resources(self) -> None:
+        groups = (self.cpus, self.rps, self.npus)
+        ids = [key for group in groups for key in group] + [self.rec.resource_id]
+        if len(ids) != len(set(ids)):
+            raise ValueError("Compute and Rec resource IDs must be disjoint")
+        for group, kind in zip(groups, (ResourceType.CPU, ResourceType.FPGA_RP, ResourceType.NPU)):
+            if any(key != resource.resource_id or resource.resource_type is not kind
+                   for key, resource in group.items()):
+                raise ValueError("Resource dictionary and type disagree")
+
+    def validate_resources(self) -> None:
+        groups = (self.cpus, self.rps, self.npus)
+        ids = [key for group in groups for key in group] + [self.rec.resource_id]
+        if len(ids) != len(set(ids)):
+            raise ValueError("Compute and Rec resource IDs must be disjoint")
+        for group, kind in zip(groups, (ResourceType.CPU, ResourceType.FPGA_RP, ResourceType.NPU)):
+            if any(key != resource.resource_id or resource.resource_type is not kind
+                   for key, resource in group.items()):
+                raise ValueError("Resource dictionary and type disagree")
 
     def cpu_ids(self) -> list[ResourceId]:
         """Return all CPU resource ids."""
