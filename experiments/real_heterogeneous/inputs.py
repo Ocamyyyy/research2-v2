@@ -34,10 +34,14 @@ class Chapter4Input:
                 raise ValueError('Formal sources require pinned SHA-256')
             raw=Path(source['path'])
             if not raw.is_absolute(): raw=self.path.parent/raw
-            if not raw.exists():
+            # Normalize before Windows filesystem calls: a relative reference
+            # with many '..' segments can exceed MAX_PATH while its target does
+            # not. Keep the original reference in provenance/cache identity.
+            physical_path=raw.resolve()
+            if not physical_path.exists():
                 if source.get('required',True): raise FileNotFoundError(raw)
                 self.sources.append({**source,'status':'MISSING'}); continue
-            digest=hashlib.sha256(raw.read_bytes()).hexdigest()
+            digest=hashlib.sha256(physical_path.read_bytes()).hexdigest()
             if source.get('sha256') is not None and source['sha256']!=digest:
                 raise ValueError(f'Input source SHA mismatch: {raw}')
             self.sources.append({**source,'path':str(raw),'sha256':digest,'status':'VERIFIED'})
@@ -64,7 +68,7 @@ class Chapter4Input:
             if contract is not None:
                 graph_path=Path(contract['path'])
                 if not graph_path.is_absolute():graph_path=self.path.parent/graph_path
-                graph_bytes=graph_path.read_bytes();digest=hashlib.sha256(graph_bytes).hexdigest()
+                graph_bytes=graph_path.resolve().read_bytes();digest=hashlib.sha256(graph_bytes).hexdigest()
                 if digest!=contract['sha256']:raise ValueError('Graph contract version mismatch')
                 graph=json.loads(graph_bytes)
                 graph_ids={item['id'] for item in graph['nodes']}
