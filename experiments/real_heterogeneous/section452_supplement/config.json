@@ -1,0 +1,19 @@
+{
+  "schema": "chapter4-section452-supplement-v1",
+  "scene": {"eo_period_ms": 15001, "sar_period_ms": 90001, "eo_deadline_ms": 15000, "sar_deadline_ms": 90000},
+  "soft_instances": [{"period_ms": 15000, "offset_ms": 7300}, {"period_ms": 15000, "offset_ms": 14800}],
+  "methods": ["QHA", "RANDOM", "LLH_ONLY"],
+  "search_seeds": [91831, 91832, 91833, 91834, 91835, 91836, 91837, 91838, 91839, 91840],
+  "reuse_seeds": [91831, 91832],
+  "search_unique_budget": 384,
+  "local_candidate_cap": 48,
+  "exact_boundaries": 10000,
+  "frozen_search": {"population": 16, "iterations": 12, "phase_iterations": 1, "elitism_ratio": 0.125, "operators": ["LLH1", "LLH2", "LLH4", "LLH5"], "operator_selection": "fixed_uniform"},
+  "activity_fraction_assumption": 0.5,
+  "coverage_constraint": false,
+  "previous_output": "experiments/real_heterogeneous/output/dual_soft_comparison_001",
+  "deployment_package": "handoff/chapter4/formal_dual_soft_20261229",
+  "font": "Microsoft YaHei",
+  "new_mixed_windows": 0,
+  "deployment_update_allowed": false
+}
