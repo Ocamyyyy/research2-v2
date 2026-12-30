@@ -1,0 +1,16 @@
+{
+  "package_directory": "handoff/chapter4/calibrated_r4_four_rm_single_job_20261230",
+  "package_manifest": "manifest.json",
+  "package_manifest_sha256": "bc67ea6e49a98587a75ade3d1d1fc095307e161816985daf4e8c89ae36e81480",
+  "canonical_archive": {
+    "name": "four_rm_single_job_functional.zip",
+    "sha256": "b5bac779b96a7f2d9523432c3c63184618ddf3add33ab40dd0610f8db99beeaa"
+  },
+  "original_archive": {
+    "name": "source_four_rm_single_job_functional.zip",
+    "sha256": "c6e3f10e9d1e99b1fb9750534532cf46023f1691ba6a0301fc2f5dec686fe719",
+    "scope": "previously generated source archive, retained unchanged; use canonical archive for this frozen release"
+  },
+  "mapping_id": "2a7ede9ec8ea6e45",
+  "tag": "chapter4-four-rm-single-job-calibrated-r4-20261230"
+}
