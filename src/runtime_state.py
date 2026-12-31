@@ -159,6 +159,10 @@ class RuntimeState:
     unified_admission_ledger: list = field(default_factory=list)
     base_path_slacks: dict = field(default_factory=dict)
     npu_action_history: list = field(default_factory=list)
+    # Optional model-feedback certificate. None preserves the frozen protocol.
+    admission_guard: object | None = field(default=None, repr=False)
+    planning_task_provider: object | None = field(default=None, repr=False)
+    admission_diagnostics: dict | None = field(default=None, repr=False)
 
     def enqueue_soft_npu_node(self, node_ref):
         key=(node_ref.task_id,node_ref.node_id)

@@ -3029,6 +3029,8 @@ class RuntimeSimulator:
             )
 
         current_time = self.state.time
+        if getattr(self.state,'admission_diagnostics',None) is not None:
+            self.state.admission_diagnostics.clear()
         self._last_soft_job_completion_events = ()
         self.advance_schedule_stage()
         soft_job_completion_events = self._last_soft_job_completion_events

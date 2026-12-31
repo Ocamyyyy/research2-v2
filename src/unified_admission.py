@@ -63,6 +63,10 @@ def job_paths(state,tasks,end):
 
 
 def charges(state,tasks,kind,resource,duration,rec=0):
+    if getattr(state,'admission_guard',None) is not None and not state.admission_guard(kind,resource,duration,rec):
+        if getattr(state,'admission_diagnostics',None) is not None:
+            state.admission_diagnostics[(kind,resource)]='FEEDBACK_CERTIFICATE_OR_SAFETY_SUSPENSION'
+        return None
     now=state.time; end=now+duration; result=[]
     for task,release,js,windows in job_paths(state,tasks,end):
         for pid,path in task.require_static_analysis().paths.items():
@@ -101,6 +105,8 @@ def charges(state,tasks,kind,resource,duration,rec=0):
                 slack=(js.job.path_slack[pid] if js is not None else
                        state.base_path_slacks[task.task_id][pid]-state.future_path_reservations.get(key,0.))
                 if cost>slack+1e-9:
+                    if getattr(state,'admission_diagnostics',None) is not None:
+                        state.admission_diagnostics[(kind,resource)]='PATH_SLACK_EXHAUSTED'
                     return None
                 result.append((key,cost,js))
     return result
@@ -116,7 +122,9 @@ def deduct(state,items,kind):
             'task_id':key[0],'release':key[1],'path_id':key[2],'charge':cost,'future':js is None})
 
 
-def replan(state,tasks,platform):
+def replan(state,tasks,platform,*,boundary_started=True):
+    if getattr(state,'planning_task_provider',None) is not None:
+        tasks=state.planning_task_provider()
     from src import runtime as rt
     from src.hard_schedule import (StaticHardScheduleTemporaryState,StaticHardScheduleAuxiliaryState,
                                   HardScheduleEventKind,generate_static_hard_schedule)
@@ -135,9 +143,43 @@ def replan(state,tasks,platform):
              auxiliary_state=aux,fixed_resource_ids=fixed,replan_time=state.time)
     args=dict(existing_job_schedules=existing,hard_task_by_id=tasks,temporary_state=temp,
               auxiliary_state=aux,fixed_resource_ids=fixed,unreleased_job_keys=unreleased,replan_time=state.time)
-    rt._extract_existing_cpu_future_workload_for_soft_batch_replan(**args)
-    rt._extract_existing_fpga_future_workload_for_soft_batch_replan(**args)
+    if boundary_started:
+        rt._extract_existing_cpu_future_workload_for_soft_batch_replan(**args)
+        rt._extract_existing_fpga_future_workload_for_soft_batch_replan(**args)
+    else:
+        rt._extract_existing_cpu_future_workload(**args,new_job_schedules=[])
+        rt._extract_existing_fpga_future_workload(**args)
+        # A causal completion can leave ready nodes with no pending event.
+        # A node-less availability boundary only triggers dispatch; it does
+        # not release an occupied Rec (the formal handler leaves it intact).
+        rt._push_event(temporary_state=temp,auxiliary_state=aux,time=state.time,
+                       kind=HardScheduleEventKind.REC_AVAILABLE)
     generate_static_hard_schedule(tasks,temp,aux,state.hard_schedule,start_time=state.time,validation_mode='remaining')
+    if not boundary_started:
+        for js in state.hard_schedule.jobs.values():
+            for nid,entry in js.node_schedules.items():
+                if tasks[js.job.task_id].nodes[nid].is_cpu():
+                    # A CPU preemption generated at this already-consumed
+                    # end boundary leaves a closed prefix in the planner.
+                    # Runtime schedules keep remaining intervals only.
+                    entry.cpu_intervals=[i for i in entry.cpu_intervals if i.end>state.time]
+        # Dispatch may have preempted a previously fixed CPU at this very
+        # boundary. Synchronize from the newly generated formal plan; keep
+        # nonpreemptive RP/NPU restoration on the original path below.
+        for cpu in platform.cpus:
+            owner=None
+            for js in state.hard_schedule.jobs.values():
+                for nid,entry in js.node_schedules.items():
+                    node=tasks[js.job.task_id].nodes[nid]
+                    if node.is_cpu() and node.mapped_resource==cpu and any(i.start<=state.time<i.end for i in entry.cpu_intervals):
+                        owner=ExecutionRef.hard_node(js.job.task_id,js.job.job_id,nid)
+            old=state.resource_executions.get(cpu)
+            if owner is not None:
+                from src.soft_schedule import SoftCPUReadyEntry
+                if isinstance(old,SoftCPUReadyEntry):state.enqueue_soft_cpu_node(old)
+                state.resource_executions[cpu]=owner
+            elif isinstance(old,ExecutionRef):state.resource_executions[cpu]=None
+            fixed.add(cpu)
     rt._restore_runtime_execution_after_immediate_renew(runtime_state=state,hard_task_by_id=tasks,fixed_resource_ids=fixed)
     for js in existing:
         for nid,entry in js.node_schedules.items():

@@ -1,0 +1,19 @@
+{
+  "version": "r22-abstract-model-three-rm-v2-20261231",
+  "parameter_input": "experiments/real_heterogeneous/output/r22_preparation_003/r22_parameter_review/input_A.json",
+  "parameter_input_sha256": "a470710891444d346453b48346a31f02e1a933bcc899afc55132703977b24049",
+  "eo_period": 60001,
+  "eo_deadline": 60000,
+  "sar_period": 180001,
+  "sar_deadline": 180000,
+  "soft_periods": [15000, 60000],
+  "soft_offsets": [7300, 14800],
+  "window_ticks": 300001,
+  "trace_wall_seconds": 240,
+  "minimum_soft_completions_per_stream": 2,
+  "max_soft_npu_ready_wait_ticks": 5000,
+  "runtime_modes": ["BUDGET", "MEASURED_REFERENCE"],
+  "methods": ["QHA", "RANDOM", "LLH_ONLY"],
+  "search_seeds": [92511,92512,92513,92514,92515,92516,92517,92518,92519,92520],
+  "unique_budget": 384
+}

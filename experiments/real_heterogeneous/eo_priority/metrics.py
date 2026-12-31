@@ -13,7 +13,7 @@ def components(record):
     rows = []
     by_rp = build_event_types_by_rp(tasks, power)
     for rp in base.rp_bounds:
-        events = by_rp[rp.resource_id]
+        events = by_rp.get(rp.resource_id, [])
         costs = []
         for old in events:
             row = []
@@ -22,15 +22,15 @@ def components(record):
                 row.append((a.dpr_prepare+a.dpr_transition/2)*old.idle_power_mw
                           +(a.dpr_restore+a.dpr_transition/2)*new.idle_power_mw)
             costs.append(row)
-        transition = solve_rp_transition_bound(rp.resource_id, events, transition_costs=costs)
+        transition = solve_rp_transition_bound(rp.resource_id, events, transition_costs=costs) if events else None
         rows.append({'resource': rp.resource_id,
             'configuration_utilization': rp.configuration_utilization,
             'execution_utilization': rp.execution_utilization, 'gap_utilization': rp.other_utilization,
             'execution_baseline_mw': rp.execution_baseline_mw,
             'resident_baseline_lower_mw': rp.resident_baseline_lower_mw,
             'resident_baseline_upper_mw': rp.resident_baseline_upper_mw,
-            'reconfiguration_lp_lower_mw': transition.lower_mw,
-            'reconfiguration_lp_upper_mw': transition.upper_mw,
+            'reconfiguration_lp_lower_mw': 0. if transition is None else transition.lower_mw,
+            'reconfiguration_lp_upper_mw': 0. if transition is None else transition.upper_mw,
             'fpga_dynamic_increment_mw': rp.dynamic_increment_mw})
     return {'cpu_dynamic_mw': base.cpu_dynamic_mw,
         'npu_pl_resident_and_activity_mw': base.npu_dynamic_mw,

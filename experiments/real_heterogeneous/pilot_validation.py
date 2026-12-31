@@ -82,7 +82,8 @@ def covers(model, mapping):
 
 
 def mixed_trace(record, model, output, ticks, *, soft_mapping='balanced', wall_seconds=30,
-                progress_callback=None, soft_choice_id=None):
+                progress_callback=None, soft_choice_id=None, simulator_class=UnifiedRuntimeSimulator,
+                simulator_options=None, step_callback=None, resume_runtime=False):
     caps = {k: v for k, v in model.capabilities.items() if k[0] >= len(model.hard_tasks)}
     choice, alternatives = choose_soft_mapping(record.mapped_tasks, model.soft_tasks, model.platform, caps)
     if soft_choice_id is not None:
@@ -92,14 +93,44 @@ def mixed_trace(record, model, output, ticks, *, soft_mapping='balanced', wall_s
     if soft_mapping == 'fpga_coverage':
         choice = next((a for a in alternatives if sum(n.node_type is NodeType.FPGA for t in a['tasks'] for n in t.nodes.values()) == 2), None)
         if choice is None: raise ValueError('No legal two-FPGA Soft implementation')
-    sim = UnifiedRuntimeSimulator(record.mapped_tasks, choice['tasks'], model.platform, record.rta_result,
+    sim = simulator_class(record.mapped_tasks, choice['tasks'], model.platform, record.rta_result,
             policy=SoftSchedulingPolicy(1, 1, .5, .5, .25, .25),
-            hard_safety_validation_mode=HardSafetyValidationMode.THEORY_FAIL_FAST)
-    sim.initialize(); traces = []; open_rows = {}; completions = []; soft_completions = []; soft_releases = []
+            hard_safety_validation_mode=HardSafetyValidationMode.THEORY_FAIL_FAST,**(simulator_options or {}))
+    previous=None
+    if resume_runtime and (output/'runtime_checkpoint.pkl').is_file():
+        import pickle
+        sim=pickle.loads((output/'runtime_checkpoint.pkl').read_bytes())
+        previous=read(output/'mixed_runtime.json')
+        def task_identity(tasks):
+            return [(t.task_id,t.period,t.deadline,t.phase,[(n.node_id,n.node_type,n.mapped_resource,n.execution_time,n.reconfiguration_time,n.bitstream) for n in t.nodes.values()]) for t in tasks]
+        if type(sim) is not simulator_class or task_identity(sim.hard_tasks)!=task_identity(record.mapped_tasks) or task_identity(sim.soft_tasks)!=task_identity(choice['tasks']):
+            raise ValueError('Runtime resume task context differs')
+    else:sim.initialize()
+    traces = []; open_rows = {}; completions = []; soft_completions = []; soft_releases = []
+    if step_callback is not None:sim.state.admission_diagnostics={}
     node_tables = {t.task_id: t.nodes for t in [*record.mapped_tasks, *choice['tasks']]}
     identities = set(); rm_counts = Counter(); switches = Counter(); batches = {}; last_rm = {}; rec_ids = set()
+    if previous is not None:
+        traces=read(output/'runtime_trace.json');completions=previous['hard_completions'];soft_completions=previous['soft_completions'];soft_releases=previous['soft_release_attempts']
+        batches={b['batch_id']:b for b in previous['soft_batches']};rm_counts.update(previous['rm_compute_instances_started']);switches.update({int(k):v for k,v in previous['rm_switches_between_compute_instances'].items()})
+        last_compute={}
+        for row in traces:
+            if row['label'] is not None:row['label']=tuple(row['label'])
+            label=row['label']
+            if label and label[0] in ('fpga','rec'):
+                identity=(row['resource'],label[1],label[2],label[3])
+                if label[0]=='fpga':
+                    identities.add(identity)
+                    if row['end']>=last_compute.get(row['resource'],-1):last_compute[row['resource']]=row['end'];last_rm[row['resource']]=label[4]
+                else:rec_ids.add(identity)
+        keep=[]
+        for row in traces:
+            if row['end']==sim.state.time:open_rows[row['resource']]=row
+            else:keep.append(row)
+        traces=keep
+        print('RUNTIME RESUME from saved tick',sim.state.time,'target',ticks,flush=True)
     started = perf_counter()
-    for index in range(ticks):
+    for index in range(sim.state.time,ticks):
         if perf_counter()-started >= wall_seconds:
             break
         try:
@@ -113,6 +144,7 @@ def mixed_trace(record, model, output, ticks, *, soft_mapping='balanced', wall_s
             (output/'runtime_error_checkpoint.pkl').write_bytes(pickle.dumps(sim))
             raise
         snap = event.execution_snapshot
+        if step_callback is not None:step_callback(event,sim)
         completions.extend(asdict(e) for e in event.hard_job_completion_events)
         soft_completions.extend(asdict(e) for e in event.soft_job_completion_events)
         soft_releases.extend(asdict(e) for e in event.soft_job_release_events)
@@ -159,7 +191,7 @@ def mixed_trace(record, model, output, ticks, *, soft_mapping='balanced', wall_s
     (output/'runtime_checkpoint.pkl').write_bytes(pickle.dumps(sim))
     result = {'status': 'FINITE_MODEL_TRACE', 'ticks': sim.state.time, 'requested_ticks': ticks,
               'wall_budget_seconds': wall_seconds, 'tick_ns': model.config['tick_ns'],
-              'seconds': perf_counter()-started, 'hard_completions': completions, 'hard_misses': miss,
+              'seconds': (0 if previous is None else previous['seconds'])+perf_counter()-started, 'hard_completions': completions, 'hard_misses': miss,
               'soft_completions': soft_completions, 'soft_choice': choice['id'],
               'soft_release_attempts': soft_releases,
               'soft_dropped_jobs': sum(e['dropped'] for e in soft_releases),
@@ -172,6 +204,11 @@ def mixed_trace(record, model, output, ticks, *, soft_mapping='balanced', wall_s
               'future_path_reservations': {str(k): v for k, v in sim.state.future_path_reservations.items()},
               'coverage_validated': all(rm_counts.get(rm, 0) > 0 for rm in ('FFT', 'NMS', 'M2', 'ImageMake')),
               'deployment_approved': False}
+    if hasattr(sim,'feedback_log'):
+        save(output/'feedback_ledger.json',sim.feedback_log)
+        save(output/'phase_accounting.json',sim.accounting.events)
+        result.update(feedback_replans=sim.replans,timing_model_violated=sim.had_timing_violation,
+                      feedback_mode='CAUSAL_PHASE_COMPLETION_NOT_ORACLE_PLANNING')
     save(output/'runtime_trace.json', traces); save(output/'mixed_runtime.json', result)
     return result, choice
 
